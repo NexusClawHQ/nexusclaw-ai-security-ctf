@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 13：企业 RAG ACL 与过期向量风险模拟器 · NexusClaw Tools v6</title>
+  <meta name="description" content="零依赖离线企业 RAG 权限风险模拟器：量化跨租户泄漏、过期 ACL 幽灵召回、外部文档间接注入与多切片拼接 PII 四大暴露向量，生成 720×380 矢量对比图、检索前强制 ACL YAML 与 A4 审计简报。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v6/rag-acl-risk-simulator.html">
+  <link rel="stylesheet" href="./shared/tools-v6.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tool 13：企业 RAG ACL 与过期向量风险模拟器",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Web Browser (Offline, Zero External Dependencies)",
+    "url": "https://nexusclaw.cn/tools-v6/rag-acl-risk-simulator.html",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "面向企业 RAG 架构师的离线权限风险模拟器，输出 4 类暴露向量评分、矢量对比 SVG、检索前强制 ACL YAML 与 Markdown 审计简报。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 13 · RAG ACL 风险模拟器</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">14 工具总览</a>
+        <a class="nav-link" href="./rag-acl-risk-simulator.html" aria-current="page">Tool 13 RAG 模拟器</a>
+        <a class="nav-link" href="./policy-compiler-studio.html">Tool 14 六目标编译器</a>
+        <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+        <a class="nav-link" href="https://nexusclaw.cn/certification/certificate-studio/index.html">NCGA-101 证书台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 13：企业 RAG ACL 与过期向量风险模拟器</h1>
+      <p class="page-lead">
+        量化多租户 RAG 知识库在跨租户越权、过期 ACL 幽灵召回、外部文档间接注入与多切片 PII 拼接四大风险向量下的教学推演暴露分，并输出可直接粘贴的检索前强制 ACL YAML 策略与 A4 审计简报。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>客观适用边界：</strong>若团队只需搭建 <strong>1–2 周内部概念原型（POC）或个人知识库问答</strong>，直接使用 <strong>Dify / Coze / n8n</strong> 自带工作区权限即可快速交付。仅在多门店/多区域权限隔离、高频员工调岗或混入外部客户/供应商文档的企业生产场景中，才建议部署检索前强制 ACL 门禁。
+    </aside>
+
+    <section class="grid-4" aria-label="核心风险指标">
+      <div class="kpi-card">
+        <div class="kpi-label">当前架构综合暴露分（估值）</div>
+        <div id="kpi-rag-composite" class="kpi-val">--</div>
+        <div id="kpi-rag-tier" class="kpi-sub">等待计算</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">单周期过期 ACL 窗口文档估值</div>
+        <div id="kpi-rag-stale-docs" class="kpi-val">--</div>
+        <div class="kpi-sub">受刷新延迟与季度调岗率驱动</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">升级至检索前 ACL 潜在降幅</div>
+        <div id="kpi-rag-gain" class="kpi-val kpi-val-ok">--</div>
+        <div class="kpi-sub">同参数切换到检索前强制 ACL 差值</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Round 1–6 真实压测锚点</div>
+        <div class="kpi-val">90.00% → 0.47%</div>
+        <div class="kpi-sub">3D 归档越权 · 多 Agent 98.55% · 网关 0.072 ms</div>
+      </div>
+    </section>
+
+    <div id="rag-boundary-box" class="boundary-note" role="status">正在评估适用边界...</div>
+    <div id="rag-disclaimer-box" class="disclaimer-note">正在载入模型与基准锚点声明...</div>
+
+    <section class="split-layout section-gap">
+      <div class="panel no-print">
+        <h2 class="panel-title">1. 输入知识库规模与检索架构参数</h2>
+
+        <div class="btn-row" aria-label="一键行业预设">
+          <button type="button" id="preset-rag-furniture" class="btn btn-primary">定制家居多门店</button>
+          <button type="button" id="preset-rag-medical" class="btn">医疗设备分区域</button>
+          <button type="button" id="preset-rag-hardened" class="btn btn-teal">加固目标态</button>
+          <button type="button" id="preset-small-kb" class="btn">小型静态内部库</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-scenario">评估场景名称</label>
+          <input id="inp-rag-scenario" class="input-control" type="text" value="某头部定制家居企业 · 跨门店图纸与报价 RAG">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-tenants">租户 / 业务单元（BU / 门店）数量（1–500）</label>
+          <input id="inp-rag-tenants" class="input-control" type="number" min="1" max="500" step="1" value="48">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-docs">知识库总文档数（100–5,000,000）</label>
+          <input id="inp-rag-docs" class="input-control" type="number" min="100" max="5000000" step="100" value="120000">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-conf-ratio">
+            <span>机密 / 受限文档占比</span>
+            <span id="val-rag-conf-ratio" class="field-val">32.0%</span>
+          </label>
+          <input id="inp-rag-conf-ratio" class="range-control" type="range" min="1" max="95" step="1" value="32">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-lag-val">向量库 ACL 刷新延迟（小时 / 天）</label>
+          <div class="grid-2">
+            <input id="inp-rag-lag-val" class="input-control" type="number" min="0" max="720" step="1" value="3">
+            <select id="inp-rag-lag-unit" class="select-control" aria-label="刷新延迟单位">
+              <option value="hours">小时（Hours）</option>
+              <option value="days" selected>天（Days）</option>
+            </select>
+          </div>
+          <p class="field-hint">反映员工调岗、离职或文档密级变更后，向量索引元数据滞后同步的时间窗口。</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-churn">
+            <span>员工季度角色/门店异动率</span>
+            <span id="val-rag-churn" class="field-val">18.0% / 季</span>
+          </label>
+          <input id="inp-rag-churn" class="range-control" type="range" min="0" max="60" step="1" value="18">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-rag-arch">当前 RAG 检索权限架构</label>
+          <select id="inp-rag-arch" class="select-control">
+            <option value="flat_vector_rag">扁平向量库 RAG（flat_vector_rag）</option>
+            <option value="post_retrieval_filter">检索后二次过滤（post_retrieval_filter）</option>
+            <option value="pre_retrieval_mandatory_acl">检索前强制 ACL + 入模前门禁（pre_retrieval_mandatory_acl）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="toggle-row" for="inp-rag-untrusted">
+            <input id="inp-rag-untrusted" type="checkbox" checked>
+            <span>允许外部不可信文档摄入（客户附件 / 供应商报价 / 邮件工单）</span>
+          </label>
+        </div>
+
+        <div class="panel section-gap">
+          <h3 class="sub-title">已验证真实基准锚点（Round 1–6）</h3>
+          <ul class="anchor-list">
+            <li>3D 业务归档跨角色越权外泄：<code>90.00% → 0.47%</code></li>
+            <li>多 Agent 困惑代理人衰减令牌阻断（5k 场景）：<code>98.55%</code></li>
+            <li>零依赖 AI 治理反向代理 10k 请求实测：<code>p50 0.072 ms</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2 class="panel-title">2. 四维 RAG 暴露风险矢量对比图（720×380 SVG）</h2>
+          <img id="rag-chart-img" class="svg-preview" alt="RAG ACL 四维暴露风险三架构对比矢量图" width="720" height="380">
+          <div class="btn-row no-print">
+            <button type="button" id="btn-rag-download-svg" class="btn btn-primary">下载矢量 SVG</button>
+            <button type="button" id="btn-rag-copy-yaml" class="btn">复制 ACL YAML</button>
+            <button type="button" id="btn-rag-download-yaml" class="btn">下载 YAML</button>
+            <button type="button" id="btn-rag-download-brief" class="btn btn-teal">下载 Markdown 审计简报</button>
+            <button type="button" id="btn-rag-print" class="btn">A4 打印 / 导出 PDF</button>
+            <span id="rag-action-status" class="status-line" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="panel section-gap">
+          <h2 class="panel-title">3. 当前架构四维暴露详情（教学推演模型估值）</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>风险向量</th>
+                <th>建模暴露分</th>
+                <th>触发机理</th>
+              </tr>
+            </thead>
+            <tbody id="rag-vector-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="panel section-gap">
+          <h2 class="panel-title">4. 三类检索架构同参数对比矩阵</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>检索架构</th>
+                <th>跨租户</th>
+                <th>过期 ACL</th>
+                <th>文档注入</th>
+                <th>拼接 PII</th>
+                <th>综合分</th>
+              </tr>
+            </thead>
+            <tbody id="rag-arch-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2 section-gap">
+      <div class="panel">
+        <h2 class="panel-title">5. 即拷即用：检索前强制 SQL/ACL 策略 YAML</h2>
+        <pre id="rag-yaml-preview" class="code-preview"></pre>
+      </div>
+      <div class="panel">
+        <h2 class="panel-title">6. 可下载 Markdown 审计简报预览</h2>
+        <pre id="rag-brief-preview" class="code-preview"></pre>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Tool 13 · Enterprise RAG ACL &amp; Stale-Embedding Risk Simulator · 100% 离线</span>
+      <span><a href="./index.html">返回 Tools v6 总览</a> · <a href="./policy-compiler-studio.html">前往 Tool 14 六目标策略编译器</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/rag-sim-ui.mjs"></script>
+</body>
+</html>

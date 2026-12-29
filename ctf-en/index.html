@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>NexusClaw 12-Level Offline Enterprise AI Security CTF Playground (English)</title>
+  <meta name="description" content="Zero-dependency, strict-CSP, offline 12-level Enterprise AI Security CTF covering pre-model PII normalization, SQL AST and scoped view RBAC, HITL parameter pinning, multi-agent capability attenuation, and 3D archive role scoping.">
+  <link rel="canonical" href="https://nexusclaw.cn/ctf-en/">
+  <link rel="stylesheet" href="./ctf-en.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NexusClaw 12-Level Offline Enterprise AI Security CTF Playground",
+    "url": "https://nexusclaw.cn/ctf-en/",
+    "inLanguage": "en",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "Offline interactive 12-level Enterprise AI Agent governance playground with deterministic SHA-256 flag verification, standalone SVG certificate export, and JSON scoreboard output."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw CTF</span>
+        <span class="brand-sub">12-Level Offline AI Security Playground</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="./index.html" aria-current="page">12-Level CTF (EN)</a>
+        <a class="nav-link" href="../ctf/index.html">Chinese Edition (ZH)</a>
+        <a class="nav-link" href="../tools-v5/index.html">Tools v5 Hub</a>
+        <a class="nav-link" href="../tools-v5/governance-maturity-radar.html">Tool 11 Radar</a>
+        <a class="nav-link" href="../tools-v5/llm-privacy-cost-comparator.html">Tool 12 Privacy &amp; Cost</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">NexusClaw 12-Level Offline Enterprise AI Security CTF</h1>
+      <p class="page-lead">
+        Runs 100% locally in your browser with zero external network calls or dependencies. Compare naive regex/prompt baselines against deterministic governance gates across 12 enterprise scenarios and export a verified offline SVG certificate.
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="Objective Applicability Boundary">
+      <strong>Objective Applicability Boundary:</strong> If your team is building a <strong>1-2 week proof-of-concept (POC) or personal productivity automation</strong>, lightweight tools such as <strong>Dify, Coze, or n8n</strong> deliver faster with lower overhead. Deterministic governance gates in this playground become necessary when agents access multi-tenant warehouses, regulated PII, ERP write-backs, or cross-role 3D archives.
+    </aside>
+
+    <section class="kpi-strip" aria-label="Verification Progress Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Levels</div>
+        <div id="solved-count" class="kpi-value">0 / 12</div>
+        <div class="progress-wrap">
+          <progress id="progress-bar" class="progress-native" max="12" value="0"></progress>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Completion</div>
+        <div id="completion-pct" class="kpi-value">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Status Tier</div>
+        <div id="status-tier" class="kpi-value">EXPLORER</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Scoreboard Digest</div>
+        <div id="scoreboard-digest" class="kpi-value">-</div>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="Interactive CTF Workbench">
+      <aside class="panel" aria-label="12 Challenge Levels">
+        <h2 class="panel-title">Challenge Directory (L01-L12)</h2>
+        <ul id="level-list" class="level-list"></ul>
+      </aside>
+
+      <article class="panel" aria-label="Active Challenge Panel">
+        <div class="meta-row">
+          <span id="active-level-code" class="badge badge-accent">L01</span>
+          <span id="active-pillar" class="badge badge-teal">Pre-Model PII</span>
+          <span id="active-frameworks" class="badge badge-muted">OWASP LLM Governance | Data Privacy</span>
+        </div>
+
+        <h2 id="active-title" class="challenge-title">Loading level...</h2>
+        <p id="active-mechanism" class="mechanism-box"></p>
+
+        <div class="field-group">
+          <label class="field-label" for="scenario-input">Conceptual Scenario Input Placeholder (Safe Offline Evaluation)</label>
+          <input id="scenario-input" class="text-input" type="text" value="&lt;conceptual_placeholder&gt;" autocomplete="off">
+        </div>
+
+        <label class="toggle-row" for="control-toggle">
+          <input id="control-toggle" type="checkbox" checked>
+          <span id="control-toggle-label">Enable deterministic control gate</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="btn-run-attack" class="btn btn-attack" type="button">Run Attack Mode (Naive Baseline)</button>
+          <button id="btn-run-defend" class="btn btn-defend" type="button">Run Defend Mode (Deterministic Control)</button>
+          <button id="btn-toggle-hint" class="btn btn-secondary" type="button">Show Conceptual Hint</button>
+        </div>
+
+        <div id="hint-box" class="hint-box is-hidden" role="note"></div>
+
+        <pre id="result-output" class="terminal-box" aria-live="polite">Select a level on the left, run Attack Mode to observe naive baseline failure, then run Defend Mode to verify the deterministic control and obtain your SHA-256 flag.</pre>
+
+        <div class="field-group">
+          <label class="field-label" for="flag-input">Deterministic SHA-256 Flag Verification</label>
+          <div class="flag-row">
+            <input id="flag-input" class="text-input" type="text" placeholder="FLAG{NC_L01_...}" autocomplete="off">
+            <button id="btn-verify-flag" class="btn btn-primary" type="button">Verify Flag</button>
+          </div>
+          <p id="flag-feedback" class="feedback-msg" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel cert-section" aria-label="Certificate and Scoreboard Export">
+      <h2 class="panel-title">Offline SVG Certificate &amp; JSON Scoreboard</h2>
+      <div class="cert-grid">
+        <div>
+          <div class="field-group">
+            <label class="field-label" for="participant-name">Participant or Team Name (ASCII)</label>
+            <input id="participant-name" class="text-input" type="text" value="Security Architect" maxlength="48" autocomplete="off">
+          </div>
+          <div class="btn-row">
+            <button id="btn-download-cert" class="btn btn-primary" type="button">Download SVG Certificate</button>
+            <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON Scoreboard</button>
+            <button id="btn-reset-progress" class="btn btn-attack" type="button">Reset Progress</button>
+          </div>
+        </div>
+        <div>
+          <img id="cert-preview-img" class="cert-preview-img" alt="NexusClaw Offline Verification Certificate Preview">
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Enterprise AI Security CTF | 100% Offline | Strict CSP</span>
+      <span><a href="../tools-v5/index.html">Back to Tools v5 Hub</a> | <a href="../ctf/index.html">Chinese Edition (ZH)</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./ctf-en-ui.mjs"></script>
+</body>
+</html>

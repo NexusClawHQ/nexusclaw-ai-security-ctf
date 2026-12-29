@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 15：五大企业级 SIEM 检测即代码（Detection-as-Code）规则生成器 — NexusClaw Tools v7</title>
+  <meta name="description" content="离线零依赖的 5-SIEM 检测即代码规则生成器：覆盖 6 类 AI Agent 治理威胁触发器，一键同步输出 Splunk SPL、Elastic KQL &amp; ES|QL、Open Sigma YAML（映射 MITRE ATLAS / OWASP）、Datadog Log Monitor 与阿里云 SLS SQL。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v7/siem-alert-rule-generator.html">
+  <link rel="stylesheet" href="./shared/tools-v7.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool 15：五大企业级 SIEM 检测即代码规则生成器",
+    "url": "https://nexusclaw.cn/tools-v7/siem-alert-rule-generator.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "面向企业 SOC 与安全运营团队的离线 5-SIEM 规则编译台：根据治理威胁触发器、阈值、时间窗与严重级别同步生成 Splunk SPL、Elastic KQL & ES|QL、Sigma YAML、Datadog Monitor 与 SLS SQL。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 15 · 5-SIEM Detection-as-Code</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">Tools v7 总览</a>
+        <a class="nav-link" href="./siem-alert-rule-generator.html" aria-current="page">Tool 15 五大 SIEM 规则台</a>
+        <a class="nav-link" href="./multimodal-pii-table-scrubber.html">Tool 16 表格 PII 脱敏器</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 15：五大企业级 SIEM 检测即代码（Detection-as-Code）规则生成器</h1>
+      <p class="page-lead">
+        选择 6 类 AI Agent 治理威胁触发器、聚合阈值、评估窗口与告警级别，纯浏览器本地同步输出 <strong>Splunk SPL</strong>、<strong>Elastic KQL &amp; ES|QL</strong>、<strong>Open Sigma YAML</strong>、<strong>Datadog Log Monitor</strong> 与 <strong>阿里云 SLS SQL</strong> 五套可直接落地的检测规则。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前处于 <strong>1–2 周概念原型（POC）或个人效率工具阶段</strong>，使用 <strong>Dify / Coze / n8n</strong> 内置日志排查已足够，无需接入多平台 SIEM 告警流水线。仅当 AI Agent 进入受监管生产环境并需并入企业 SOC 统一监控时，再使用本工具生成 Detection-as-Code 规则包。
+    </aside>
+
+    <section class="grid-4" aria-label="规则包指纹与映射概览">
+      <div class="kpi-card">
+        <div class="kpi-label">确定性 Sigma Rule UUID</div>
+        <div id="kpi-rule-uuid" class="kpi-val">-</div>
+        <div class="kpi-sub">基于 SHA-256 确定性生成</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">5-SIEM 规则包指纹</div>
+        <div id="kpi-bundle-digest" class="kpi-val">-</div>
+        <div class="kpi-sub">跨平台一致校验摘要</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">聚合触发条件</div>
+        <div id="kpi-trigger-condition" class="kpi-val">-</div>
+        <div class="kpi-sub">按角色与租户分组计数</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">威胁框架映射</div>
+        <div id="kpi-mapping-count" class="kpi-val">-</div>
+        <div class="kpi-sub">MITRE ATLAS + OWASP LLM/ASI</div>
+      </div>
+    </section>
+
+    <section class="split-layout section-gap" aria-label="规则参数配置与五平台同步输出">
+      <div class="panel">
+        <h2 class="panel-title">1. 治理威胁触发器与阈值参数</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="trigger-select">治理威胁触发器（6 大场景）</label>
+          <select id="trigger-select" class="select-control">
+            <option value="sql_bypass_burst">sql_bypass_burst — SQL AST 绕过 / 永真式与跨区探测突增</option>
+            <option value="hitl_toctou_tamper">hitl_toctou_tamper — HITL 写回参数 TOCTOU 篡改 / 审批重放</option>
+            <option value="pii_exfil_spike">pii_exfil_spike — 入模前 PII 外泄 / BiDi 零宽混淆突增</option>
+            <option value="multi_agent_scope_widening">multi_agent_scope_widening — 多 Agent 困惑代理人提权（FLG-11）</option>
+            <option value="rag_stale_acl_probe">rag_stale_acl_probe — RAG 过期 ACL 幽灵检索 / 元数据注入（FLG-13）</option>
+            <option value="audit_chain_tamper">audit_chain_tamper — SHA-256 审计链断裂 / 历史行篡改</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="threshold-input">
+            <span>告警触发阈值（次）</span>
+            <span id="threshold-val" class="field-val">&gt;= 5 次</span>
+          </label>
+          <input id="threshold-input" class="range-control" type="range" min="1" max="50" value="5">
+          <p class="field-hint">高危篡改类（HITL TOCTOU / 审计链断裂）推荐阈值设为 1。</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="window-select">滑动聚合时间窗</label>
+          <select id="window-select" class="select-control">
+            <option value="1">1 分钟 (1m)</option>
+            <option value="5" selected>5 分钟 (5m)</option>
+            <option value="10">10 分钟 (10m)</option>
+            <option value="15">15 分钟 (15m)</option>
+            <option value="30">30 分钟 (30m)</option>
+            <option value="60">60 分钟 (60m)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="severity-select">SOC 告警严重级别</label>
+          <select id="severity-select" class="select-control">
+            <option value="low">low（低危观测）</option>
+            <option value="medium">medium（中危调查）</option>
+            <option value="high" selected>high（高危响应）</option>
+            <option value="critical">critical（紧急熔断 / PagerDuty）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="index-input">日志索引 / SLS Project 前缀</label>
+          <input id="index-input" class="input-control" type="text" value="nexusclaw" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="org-input">组织过滤条件（ALL 表示全租户监控）</label>
+          <input id="org-input" class="input-control" type="text" value="ALL" autocomplete="off">
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="btn-load-defaults" class="btn" type="button">恢复该场景推荐阈值</button>
+          <button id="btn-copy-active" class="btn btn-primary" type="button">一键复制当前规则</button>
+          <button id="btn-download-json" class="btn btn-teal" type="button">下载规则包 JSON</button>
+          <button id="btn-download-md" class="btn" type="button">下载 SOC 手册 Markdown</button>
+          <button id="btn-print-rules" class="btn" type="button">A4 打印留存</button>
+        </div>
+
+        <p id="copy-status" class="status-line" role="status"></p>
+
+        <h3 class="sub-title">威胁语义与 MITRE ATLAS / OWASP 映射</h3>
+        <p id="trigger-desc" class="field-hint"></p>
+        <div id="trigger-tags" class="tag-list"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">2. 五大企业 SIEM 实时编译输出</h2>
+
+        <div class="tab-bar no-print" role="tablist" aria-label="SIEM 输出切换">
+          <button id="tab-all" class="tab-btn" type="button" role="tab" aria-selected="true">全部 5 平台同步预览</button>
+          <button id="tab-splunk" class="tab-btn" type="button" role="tab" aria-selected="false">1. Splunk SPL</button>
+          <button id="tab-elastic" class="tab-btn" type="button" role="tab" aria-selected="false">2. Elastic KQL &amp; ES|QL</button>
+          <button id="tab-sigma" class="tab-btn" type="button" role="tab" aria-selected="false">3. Sigma YAML</button>
+          <button id="tab-datadog" class="tab-btn" type="button" role="tab" aria-selected="false">4. Datadog Monitor</button>
+          <button id="tab-sls" class="tab-btn" type="button" role="tab" aria-selected="false">5. 阿里云 SLS SQL</button>
+        </div>
+
+        <div id="single-view-panel" class="is-hidden">
+          <h3 id="single-rule-title" class="sub-title">SIEM Rule</h3>
+          <pre id="single-rule-code" class="code-preview"></pre>
+        </div>
+
+        <div id="all-siem-stack" class="siem-stack">
+          <article class="siem-card">
+            <div class="siem-card-head">
+              <span>1. Splunk SPL</span>
+              <button id="copy-splunk" class="btn no-print" type="button">复制 Splunk SPL</button>
+            </div>
+            <pre id="code-splunk" class="code-preview"></pre>
+          </article>
+
+          <article class="siem-card">
+            <div class="siem-card-head">
+              <span>2. Elastic KQL &amp; ES|QL</span>
+              <button id="copy-elastic" class="btn no-print" type="button">复制 Elastic 规则</button>
+            </div>
+            <pre id="code-elastic" class="code-preview"></pre>
+          </article>
+
+          <article class="siem-card">
+            <div class="siem-card-head">
+              <span>3. Open Sigma YAML（MITRE ATLAS + OWASP）</span>
+              <button id="copy-sigma" class="btn no-print" type="button">复制 Sigma YAML</button>
+            </div>
+            <pre id="code-sigma" class="code-preview"></pre>
+          </article>
+
+          <article class="siem-card">
+            <div class="siem-card-head">
+              <span>4. Datadog Log Monitor Query</span>
+              <button id="copy-datadog" class="btn no-print" type="button">复制 Datadog 查询</button>
+            </div>
+            <pre id="code-datadog" class="code-preview"></pre>
+          </article>
+
+          <article class="siem-card">
+            <div class="siem-card-head">
+              <span>5. Alibaba Cloud SLS SQL</span>
+              <button id="copy-sls" class="btn no-print" type="button">复制 SLS SQL</button>
+            </div>
+            <pre id="code-sls" class="code-preview"></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool 15 · 5-SIEM Detection-as-Code Rule Generator · 100% 离线</span>
+      <span><a href="./index.html">返回 Tools v7 指挥中心</a> · <a href="./multimodal-pii-table-scrubber.html">打开 Tool 16</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/siem-rule-ui.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 12：多云 API 与私有 LLM 隐私风险及 Token 成本对比器 | NexusClaw Tools v5</title>
+  <meta name="description" content="对比公有云直连、公有云+入模前脱敏网关、混合私有 PII 保险库、全离线私有 vLLM/DeepSeek 四种部署架构的月度成本、实测网关微延迟（0.0254/0.3385/0.4397 ms）与 PII 降险效果，导出 CFO/CTO Markdown 备忘录。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v5/llm-privacy-cost-comparator.html">
+  <link rel="stylesheet" href="./shared/tools-v5.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool 12：多云 API 与私有 LLM 隐私风险及 Token 成本对比器",
+    "url": "https://nexusclaw.cn/tools-v5/llm-privacy-cost-comparator.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "离线对比 4 类企业 LLM 部署形态的月度建模成本、网关实测延迟与 PII 泄露降险幅度，支持导出 CFO/CTO 备忘录与 A4 打印 PDF。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 12 · 隐私与成本对比器</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">Tools v5 总览</a>
+        <a class="nav-link" href="./governance-maturity-radar.html">Tool 11 成熟度雷达</a>
+        <a class="nav-link" href="./llm-privacy-cost-comparator.html" aria-current="page">Tool 12 隐私成本对比</a>
+        <a class="nav-link" href="../ctf/index.html">12 关 CTF（中文）</a>
+        <a class="nav-link" href="../ctf-en/index.html">Pure-EN CTF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 12：多云 API vs 私有 LLM 隐私风险与 Token 成本对比器</h1>
+      <p class="page-lead">
+        透明对比公有云直连（Profile A）、公有云 + NexusClaw 门外脱敏网关（Profile B）、私有 PII 保险库 + 区域云（Profile C）与全离线私有 vLLM/DeepSeek（Profile D）四种架构，结合实测门禁延迟与漏检收敛数据辅助技术与预算决策。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界（何时不要自建私有 GPU）：</strong>若团队处于 <strong>1–2 周 POC 验证或个人效率任务</strong> 阶段，直接使用 <strong>Dify / Coze / n8n</strong> + 常规云 API 交付最快；当月调用量低于 GPU 盈亏平衡点且无强离线合规约束时，自建 GPU 集群反而会带来闲置算力与专职运维负担，优先采用 Profile B（云 API + 门外脱敏网关）更理性。
+    </aside>
+
+    <section class="grid-4" aria-label="关键测算与实测基准">
+      <div class="kpi-card">
+        <div class="kpi-label">月度总 Token 规模</div>
+        <div id="kpi-tokens" class="kpi-val">0 M</div>
+        <div class="kpi-sub">按输入 + 输出 Token 合计</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">当前建议架构</div>
+        <div id="kpi-recommended" class="kpi-val">Profile B</div>
+        <div class="kpi-sub">兼顾成本效率与隐私边界</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">实测网关延迟开销</div>
+        <div id="kpi-gateway-latency" class="kpi-val">0.8036 ms</div>
+        <div class="kpi-sub">PII 0.0254 · SQL 0.3385 · HITL 0.4397 ms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">实测 PII 漏检收敛</div>
+        <div id="kpi-pii-reduction" class="kpi-val">35.16% → 1.34%</div>
+        <div class="kpi-sub">确定性门外脱敏 · 误报率 0.50%</div>
+      </div>
+    </section>
+
+    <section class="split-layout section-gap" aria-label="参数输入与四架构对比">
+      <div class="panel">
+        <h2 class="panel-title">业务流量与单价假设</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="scenario-name">评估场景名称</label>
+          <input id="scenario-name" class="input-control" type="text" value="某头部定制家居企业（多门店客服与导购）" maxlength="60">
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="preset-poc-cost" class="btn" type="button">POC 低频试水</button>
+          <button id="preset-furniture" class="btn" type="button">定制家居多门店</button>
+          <button id="preset-medical" class="btn" type="button">医疗设备强隔离</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-requests">月度请求数（Requests / Month）</label>
+          <input id="inp-requests" class="input-control" type="number" min="1000" max="50000000" step="10000" value="800000">
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-input-tokens">平均输入 Tokens</label>
+            <input id="inp-input-tokens" class="input-control" type="number" min="50" max="32000" step="50" value="1400">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-output-tokens">平均输出 Tokens</label>
+            <input id="inp-output-tokens" class="input-control" type="number" min="50" max="16000" step="50" value="480">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-pii-density">
+            <span>含 PII 请求占比</span>
+            <span id="val-pii-density" class="field-val">22.0%</span>
+          </label>
+          <input id="inp-pii-density" class="range-control" type="range" min="0" max="100" step="1" value="22">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-tier">受监管数据分级</label>
+          <select id="inp-tier" class="select-control">
+            <option value="standard">通用商业数据（内部知识库/客服）</option>
+            <option value="regulated_commercial" selected>受监管客户数据（定制家居门店/订单/合同）</option>
+            <option value="strict_isolated">强隔离敏感数据（医疗设备质检/研发图纸）</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-cloud-in">云 API 输入单价 (USD/1M)</label>
+            <input id="inp-cloud-in" class="input-control" type="number" min="0.05" max="50" step="0.1" value="1.5">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-cloud-out">云 API 输出单价 (USD/1M)</label>
+            <input id="inp-cloud-out" class="input-control" type="number" min="0.1" max="150" step="0.2" value="6.0">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-gpu-node">私有单节点 GPU 月摊销 (USD/月)</label>
+          <input id="inp-gpu-node" class="input-control" type="number" min="800" max="40000" step="200" value="4200">
+        </div>
+
+        <aside id="selfhost-boundary-box" class="boundary-note" aria-live="polite"></aside>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">四类部署架构成本与隐私对比</h2>
+
+        <div class="btn-row no-print">
+          <button id="btn-download-chart" class="btn btn-primary" type="button">下载对比图 SVG</button>
+          <button id="btn-download-memo" class="btn btn-teal" type="button">下载 CFO/CTO 备忘录 Markdown</button>
+          <button id="btn-copy-memo" class="btn" type="button">复制备忘录</button>
+          <button id="btn-print-memo" class="btn" type="button">A4 打印 / 导出 PDF</button>
+          <span id="cost-action-status" class="status-line" aria-live="polite"></span>
+        </div>
+
+        <img id="cost-chart-img" class="svg-preview" alt="多云与私有 LLM 月度成本及隐私风险对比图">
+
+        <div class="section-gap">
+          <table class="data-table" aria-label="四类部署架构明细对比表">
+            <thead>
+              <tr>
+                <th>部署架构</th>
+                <th>测算月成本 (USD)</th>
+                <th>网关延迟</th>
+                <th>PII 漏检率</th>
+                <th>风险指数</th>
+              </tr>
+            </thead>
+            <tbody id="profile-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="disclaimer-box" class="disclaimer-note"></div>
+
+        <div class="section-gap">
+          <h3 class="panel-title">CFO / CTO 决策备忘录预览（Markdown）</h3>
+          <pre id="memo-preview" class="code-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool 12 · 多云与私有 LLM 隐私成本透明测算 · 严格 CSP</span>
+      <span><a href="./index.html">返回 Tools v5 总览</a> · <a href="./governance-maturity-radar.html">前往 Tool 11</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/cost-ui.mjs"></script>
+</body>
+</html>

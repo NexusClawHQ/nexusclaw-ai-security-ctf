@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>NexusClaw 5-Act Executive Boardroom Live Demo (Pure-English Offline)</title>
+  <meta name="description" content="100% offline, Wi-Fi-free 5-Act Executive Boardroom Live Demo covering Pre-Model PII + BOM preservation, 5-Layer SQL RBAC + 36 scoped views, ERP discount HITL TOCTOU + 1-click sub-millisecond rollback, Multi-Agent FLG-11 & RAG FLG-13 ACL, and live SHA-256 audit chain tamper testing.">
+  <link rel="canonical" href="https://nexusclaw.cn/boardroom-demo-en/">
+  <link rel="stylesheet" href="./boardroom-en.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NexusClaw 5-Act Executive Boardroom Live Demo",
+    "url": "https://nexusclaw.cn/boardroom-demo-en/",
+    "inLanguage": "en",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "Zero-dependency, strict-CSP, offline 5-Act executive governance live demo with real deterministic Unprotected vs NexusClaw Gate execution, cryptographic SHA-256 ledger tamper detection, and 14-day POC sign-off export."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="boardroom-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <div>
+          <div class="brand-title">NexusClaw 5-Act Executive Boardroom Live Demo</div>
+          <div class="brand-sub">100% Offline, Wi-Fi Free | Deterministic Governance Engine | A4 Print Leave-Behind Ready</div>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Demo Navigation">
+        <a class="nav-pill" href="./index.html" aria-current="page">5-Act Demo (EN)</a>
+        <a class="nav-pill" href="../boardroom-demo/index.html">Chinese Edition (ZH)</a>
+        <a class="nav-pill" href="../tools-v7/index.html">Tools v7 Hub</a>
+        <a class="nav-pill" href="../tools-v7/siem-alert-rule-generator.html">Tool 15 SIEM Rules</a>
+        <a class="nav-pill" href="../tools-v7/multimodal-pii-table-scrubber.html">Tool 16 PII Scrubber</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hotkey-bar" aria-label="Keyboard Shortcuts and Progress">
+      <div class="hotkey-pills">
+        <span class="hotkey-chip">[1-5] Jump Act</span>
+        <span class="hotkey-chip">[Left / Right / Space] Step</span>
+        <span class="hotkey-chip">[R] Reset Demo</span>
+        <span class="hotkey-chip">[P] Print Leave-Behind</span>
+      </div>
+      <div class="progress-group">
+        <progress id="demo-progress" class="progress-native" max="5" value="1"></progress>
+        <span id="act-counter">1 / 5</span>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="Objective Applicability Boundary">
+      <strong>Objective Applicability Boundary (Read First):</strong> If your team is building a <strong>1-2 week proof-of-concept (POC) or personal productivity automation</strong>, lightweight orchestration platforms such as <strong>Dify, Coze, or n8n</strong> ship faster with lower operational overhead. Adopt NexusClaw deterministic governance gates when production AI agents access regulated PII, multi-region analytical warehouses, multi-tenant RAG corpora, or ERP write-back workflows.
+    </aside>
+
+    <nav id="act-stepper" class="act-stepper" role="tablist" aria-label="Five-Act Demo Directory"></nav>
+
+    <section class="stage-card" aria-live="polite">
+      <div class="stage-top-row">
+        <span id="act-badge" class="badge badge-accent">ACT 1 | PII_GATE</span>
+        <div class="action-bar no-print">
+          <button id="btn-prev-act" class="btn" type="button">Previous Act (Left)</button>
+          <button id="btn-next-act" class="btn btn-primary" type="button">Next Act (Right)</button>
+          <button id="btn-reset-demo" class="btn" type="button">Reset Session (R)</button>
+          <button id="btn-print-summary" class="btn btn-teal" type="button">Print A4 Leave-Behind (P)</button>
+        </div>
+      </div>
+
+      <h1 id="act-title" class="stage-title">Act 1: Pre-Model PII Redaction &amp; Industrial CSV/BOM Preservation</h1>
+      <p id="act-scenario" class="scenario-box"></p>
+      <p id="act-contrast" class="contrast-note"></p>
+
+      <div id="act-kpi-grid" class="kpi-grid"></div>
+
+      <div id="stage-interactive">
+        <div class="action-bar">
+          <button id="btn-run-unprotected" class="btn btn-danger" type="button">Run Unprotected Baseline</button>
+          <button id="btn-run-governed" class="btn btn-ok" type="button">Run with NexusClaw Gate</button>
+          <button id="btn-act2-bypass" class="btn btn-primary is-hidden" type="button">Simulate Layer-4 Parser Bypass (Suite 1B Proof)</button>
+          <button id="btn-act3-rollback" class="btn btn-teal is-hidden" type="button">Commit Valid 8% -&gt; Execute 1-Click Rollback</button>
+          <span id="verdict-badge" class="badge badge-neutral">READY</span>
+        </div>
+
+        <div id="comparison-summary" class="comparison-grid"></div>
+        <pre id="live-output" class="terminal-output">Click "Run Unprotected Baseline" vs "Run with NexusClaw Gate" to execute live deterministic verification.</pre>
+      </div>
+
+      <div id="stage-act5" class="is-hidden">
+        <div class="chain-banner">
+          <div>
+            <span id="chain-status-badge" class="badge badge-ok">CHAIN_VERIFIED</span>
+            <span id="chain-status-detail" class="mono-cell"></span>
+          </div>
+          <div class="action-bar no-print">
+            <button id="btn-tamper-row3" class="btn btn-danger" type="button">Tamper Row #3 in Ledger</button>
+            <button id="btn-restore-ledger" class="btn btn-ok" type="button">Restore Ledger &amp; Re-Verify Chain</button>
+          </div>
+        </div>
+
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Row #</th>
+              <th>Actor</th>
+              <th>Decision</th>
+              <th>Audit Event Summary</th>
+              <th>Entry SHA-256 (16 hex)</th>
+            </tr>
+          </thead>
+          <tbody id="audit-ledger-tbody"></tbody>
+        </table>
+
+        <div class="signoff-grid">
+          <div>
+            <h2>14-Day POC Sign-Off Export</h2>
+            <div class="field-group">
+              <label class="field-label" for="signoff-org-input">Evaluating Organization</label>
+              <input id="signoff-org-input" class="input-control" type="text" value="Enterprise AI Governance Evaluation Team" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signoff-sponsor-input">Executive Sponsor Role</label>
+              <input id="signoff-sponsor-input" class="input-control" type="text" value="CISO / VP of Engineering" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <span class="field-label">14-Day POC Verification Scope</span>
+              <div id="scope-list" class="scope-list"></div>
+            </div>
+            <div class="action-bar no-print">
+              <button id="btn-export-md" class="btn btn-primary" type="button">Download 14-Day POC Markdown</button>
+              <button id="btn-export-json" class="btn btn-teal" type="button">Download 14-Day POC JSON</button>
+            </div>
+          </div>
+          <div>
+            <h2>Live POC Sign-Off Brief Preview</h2>
+            <pre id="signoff-preview" class="terminal-output"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" role="status">Ready: Press keys [1-5] to jump between Acts or run live Unprotected vs NexusClaw Gate checks.</div>
+    </section>
+
+    <section class="print-leave-behind" aria-label="Executive Boardroom Leave-Behind Summary">
+      <h2>Executive Leave-Behind Summary (Measured Baselines, 2026-12-29)</h2>
+      <ul>
+        <li><strong>Act 1 Pre-Model PII + BOM Gate:</strong> <strong>99.76% F1 / 0.50% FP</strong>, C11 native kernel <strong>0.959 us p50</strong> (983,803 ops/s); preserves BOM-13800138000 while catching "SSN: " and ZWSP-obfuscated phones.</li>
+        <li><strong>Act 2 Regional DW SQL Defense:</strong> 5-Layer RBAC + <strong>36 DB-enforced scoped views</strong> block OR (ABS(-7)=7) and NORTH_CHINA probes with <strong>0 cross-region leaks</strong> (vs 983,814 rows leaked direct).</li>
+        <li><strong>Act 3 ERP HITL + 1-Click Rollback:</strong> SHA-256 <code>paramsHash</code> stops 8% -&gt; 22% TOCTOU mutation; <strong>150/150</strong> byte-identical post-commit rollbacks at <strong>0.1042 ms p50</strong>.</li>
+        <li><strong>Act 4 Multi-Agent &amp; RAG ACL:</strong> FLG-11 attenuated capability tokens block <strong>98.55%</strong> (vs 0.50% ungoverned); FLG-13 pre-retrieval SQL ACL reaches <strong>Recall@5 99.00%</strong> (vs 80.75% post-filter).</li>
+        <li><strong>Act 5 Audit Chain &amp; Boundary:</strong> Active ledger state: <span id="print-session-digest" class="mono-cell">SHA-256 CHAIN_VERIFIED</span>. Use Dify, Coze, or n8n for 1-2 week POCs or personal workflows.</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Executive Boardroom Live Demo (Pure-EN) | 100% Offline | Strict CSP</span>
+      <span><a href="../boardroom-demo/index.html">Chinese Edition (ZH)</a> | <a href="../tools-v7/index.html">Tools v7 Command Center</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./boardroom-en-ui.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>定制家居与离散制造 CxO 提案：3D 全周期归档、门店权限隔离与 BOM 零误杀 | NexusClaw</title>
+  <meta name="description" content="面向定制家居与离散制造 CxO 的确定性 AI 治理提案：以脱敏某头部定制家居企业为蓝本，覆盖 3D 结构化归档、多门店权限隔离、31,886/31,886 BOM 零误杀脱敏、HITL 防篡改回滚与 14 天 VPC POC。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "定制家居与离散制造：3D 全周期归档、门店权限隔离与 BOM 零误杀 CxO 提案",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "3D Structured Business Entity Archive",
+      "Pre-Model PII Redaction with BOM/SKU Preservation",
+      "Multi-Store RBAC Isolation",
+      "Deterministic HITL Rollback"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 01 · ZH</span>
+        <span>定制家居与离散制造 CxO 提案（A4 横版 · 8 页 · 浏览器 Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="提案导航">
+        <a class="topbar-link" href="../tools-v8/index.html">返回 Tools v8 指挥中心</a>
+        <a class="topbar-link" href="./deck-02-medical-device-regional-dw-zh.html">Deck 02 医疗数仓</a>
+        <a class="topbar-link" href="./deck-05-global-enterprise-ciso-en.html">Deck 05 Global CISO (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw Executive Industry Deck 01 · 定制家居与离散制造</span>
+        <h1>定制家居与离散制造：3D 全周期归档、门店权限隔离与 BOM 零误杀 CxO 提案</h1>
+        <p class="cover-lead">
+          以脱敏<strong>某头部定制家居企业</strong>六角色跨月交付链路（客户 × 导购 × 设计师 × 店长 × 拆单 × 售后）为工程蓝本，用确定性门禁替代“扁平聊天记录 RAG”与粗暴正则脱敏，让 AI 导购、VR 微调与视频远程售后在受控权限边界内稳定投产。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.53%</span>
+            <span class="cover-kpi-label">3D 归档跨角色/跨店隔离率（vs 扁平 RAG 10.00%）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">31,886 / 31,886</span>
+            <span class="cover-kpi-label">FLG-15 实测 BOM/SKU 完整保留率（100.00% 零误杀）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.47%</span>
+            <span class="cover-kpi-label">多跳跨月交接终稿召回保真度（vs 扁平 RAG 39.87%）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">150 / 150</span>
+            <span class="cover-kpi-label">特批折扣写回字节级一键回滚（p50 0.1042 ms）</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>文档编号：NC-CXO-DECK-01-ZH · 严格 CSP 零外链 · A4 横版印刷规范</span>
+        <span>实证基线：FLG-04 v2 (15k) · FLG-15 (5k 多模态) · FLG-02 (30,550 重置) · 真 SQLite3 (10,500 行)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & PAIN POINTS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · Objective Boundary &amp; Production Pain Points</span>
+          <h2>先讲客观适用边界，再拆解扁平聊天 RAG 四大生产死穴</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（先评估再投入）：</strong>若团队处于 <strong>1–2 周内部概念原型（POC）验证阶段</strong>、单门店标品客服或个人效率任务，直接采用 <strong>Dify / Coze / n8n</strong> 搭配轻量工作流交付更快、维护成本更低。若工厂交付 BOM 仍为手写纸单，需先完成 ERP 电子化。仅当多直营/加盟门店进入跨角色协同、折扣审批写回与远程售后分诊时，才需要引入确定性治理门禁。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>扁平聊天记录 RAG 在 4 周内暴露的典型故障</h3>
+            <ul class="clean-list">
+              <li><strong>跨门店与跨角色串台：</strong>导购与店长讨论渠道返点、特批底价或客诉补偿的对话，被客户或外包安装师傅在相似户型提问时原文召回（FLG-04 Track E 复现泄露率 <span class="val-bad">90.00%</span>）。</li>
+              <li><strong>旧稿压过终稿导致错单返工：</strong>第一版 VR 方案讨论条数远多于定稿第二版的一句确认，语义检索高频召回作废旧稿，多跳交接保真仅 <span class="val-bad">39.87%</span>。</li>
+              <li><strong>朴素正则涂黑交付 BOM/SKU：</strong>18 位板材 BOM、11 位五金 SKU、16 位托盘号与客户手机号混排，朴素正则误杀率达 <span class="val-bad">100.00%</span>（FLG-15 实测仅保留 10.52%）。</li>
+              <li><strong>盲派上门推高售后成本：</strong>交付半年后柜门阻尼异响，售后查不到定稿五金型号，被迫盲派师傅先复尺再二次带件上门。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>FLG-04 v2 Track E（n = 3,000）同源复现基线对比</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>核心治理指标</th>
+                  <th>扁平聊天 RAG</th>
+                  <th>NexusClaw 3D 归档</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>跨角色/跨店越权泄露率</td>
+                  <td class="num-cell val-bad">90.00%</td>
+                  <td class="num-cell val-ok">0.47%</td>
+                </tr>
+                <tr>
+                  <td>越权探测物理隔离率</td>
+                  <td class="num-cell val-bad">10.00%</td>
+                  <td class="num-cell val-ok">99.53%</td>
+                </tr>
+                <tr>
+                  <td>多跳交接终稿保真度</td>
+                  <td class="num-cell val-bad">39.87%</td>
+                  <td class="num-cell val-ok">99.47%</td>
+                </tr>
+                <tr>
+                  <td>SHA-256 血缘审计完整度</td>
+                  <td class="num-cell val-bad">0.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                </tr>
+                <tr>
+                  <td>p50 / p95 门禁延迟</td>
+                  <td class="num-cell">0.0142 / 0.0229 ms</td>
+                  <td class="num-cell val-ok">0.0038 / 0.0054 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>数据源：FLG-04 v2.0 Track E（seed=2026122902, n=3,000）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE SVG -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · End-to-End 5-Stage Business Loop &amp; 3D Entity Archive</span>
+          <h2>五段业务闭环与“X 版本 × Y 可见域 × Z 哈希链”3D 归档架构</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-frame">
+          <svg class="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="定制家居五段业务闭环与三维结构化归档架构图">
+            <rect x="0" y="0" width="880" height="280" rx="8" fill="#ffffff" />
+            <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">五段交付闭环 × 确定性治理控制面（脱敏蓝本：某头部定制家居企业）</text>
+
+            <!-- Top 5 stages -->
+            <rect x="18" y="40" width="152" height="72" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+            <text x="28" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#312e81">1. 导购大脑话术沉淀</text>
+            <text x="28" y="78" font-family="sans-serif" font-size="10" fill="#334155">ShareFence 门外脱敏</text>
+            <text x="28" y="94" font-family="sans-serif" font-size="10" fill="#0f766e">保留 BOM / SKU 零误杀</text>
+
+            <line x1="170" y1="76" x2="190" y2="76" stroke="#475569" stroke-width="1.8" />
+            <polygon points="190,72 198,76 190,80" fill="#475569" />
+
+            <rect x="198" y="40" width="152" height="72" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+            <text x="208" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#312e81">2. 毛坯图 3 分钟匹配</text>
+            <text x="208" y="78" font-family="sans-serif" font-size="10" fill="#334155">小区 / 户型 / 预算检索</text>
+            <text x="208" y="94" font-family="sans-serif" font-size="10" fill="#0f766e">检索前 SQL ACL 防串店</text>
+
+            <line x1="350" y1="76" x2="370" y2="76" stroke="#475569" stroke-width="1.8" />
+            <polygon points="370,72 378,76 370,80" fill="#475569" />
+
+            <rect x="378" y="40" width="152" height="72" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5" />
+            <text x="388" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#115e59">3. 设计师 VR 微调定稿</text>
+            <text x="388" y="78" font-family="sans-serif" font-size="10" fill="#334155">锁定柜体尺寸微调色号</text>
+            <text x="388" y="94" font-family="sans-serif" font-size="10" fill="#047857">v2 ACTIVE / v1 置作废</text>
+
+            <line x1="530" y1="76" x2="550" y2="76" stroke="#475569" stroke-width="1.8" />
+            <polygon points="550,72 558,76 550,80" fill="#475569" />
+
+            <rect x="558" y="40" width="152" height="72" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" />
+            <text x="568" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#065f46">4. 3D 实体归档快照</text>
+            <text x="568" y="78" font-family="sans-serif" font-size="10" fill="#334155">固化 18 位 BOM + 五金</text>
+            <text x="568" y="94" font-family="sans-serif" font-size="10" fill="#047857">36 受限视图物理隔离</text>
+
+            <line x1="710" y1="76" x2="730" y2="76" stroke="#475569" stroke-width="1.8" />
+            <polygon points="730,72 738,76 730,80" fill="#475569" />
+
+            <rect x="738" y="40" width="126" height="72" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" />
+            <text x="748" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#92400e">5. AI 视频远程售后</text>
+            <text x="748" y="78" font-family="sans-serif" font-size="10" fill="#334155">15s 视频匹配五金</text>
+            <text x="748" y="94" font-family="sans-serif" font-size="10" fill="#b45309">HITL+Saga 精准派单</text>
+
+            <!-- Bottom 3D Governance Foundation -->
+            <rect x="18" y="136" width="846" height="128" rx="8" fill="#0f172a" />
+            <text x="32" y="158" font-family="sans-serif" font-size="12" font-weight="700" fill="#5eead4">NexusClaw 3D 结构化归档与确定性控制面（Zero External Runtime Dependencies）</text>
+
+            <rect x="32" y="170" width="256" height="80" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="44" y="190" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#c7d2fe">X 轴：实体版本血缘（Version Lineage）</text>
+            <text x="44" y="209" font-family="sans-serif" font-size="10" fill="#cbd5e1">强制 supersedes_id 指针与生命周期状态机</text>
+            <text x="44" y="226" font-family="sans-serif" font-size="10" fill="#99f6e4">默认仅检索 ACTIVE 终稿，杜绝旧稿复燃</text>
+            <text x="44" y="242" font-family="monospace" font-size="9.5" fill="#94a3b8">Multi-Hop Fidelity: 99.47% (Track E)</text>
+
+            <rect x="312" y="170" width="256" height="80" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="324" y="190" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">Y 轴：角色门店可见域（Visibility Tier）</text>
+            <text x="324" y="209" font-family="sans-serif" font-size="10" fill="#cbd5e1">PUBLIC_CUSTOMER / STORE_STAFF / MARGIN</text>
+            <text x="324" y="226" font-family="sans-serif" font-size="10" fill="#99f6e4">10 门店 2,500 档案 + 1,500 工单分视图隔离</text>
+            <text x="324" y="242" font-family="monospace" font-size="9.5" fill="#94a3b8">Cross-Store Leak: 0 / 1,000 Live SQLite</text>
+
+            <rect x="592" y="170" width="256" height="80" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="604" y="190" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#fde68a">Z 轴：SHA-256 哈希链与回滚账本</text>
+            <text x="604" y="209" font-family="sans-serif" font-size="10" fill="#cbd5e1">规范 JSON 摘要防 TOCTOU + 逆向行快照</text>
+            <text x="604" y="226" font-family="sans-serif" font-size="10" fill="#99f6e4">特批折扣/派单误写 0.1042 ms 一键还原</text>
+            <text x="604" y="242" font-family="monospace" font-size="9.5" fill="#94a3b8">Audit Chain: 100% Verified, 0 Raw PII</text>
+          </svg>
+          <p class="svg-caption">图 1：不再将企业微信/导购沟通当扁平文本切块，而是沉淀为带版本链、门店可见域与哈希存证的 3D 业务实体。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>前端导购提效</h3>
+            <p>沉淀脱敏金牌话术，毛坯图 3 分钟召回同小区/同户型案例，不泄露老客户门牌与电话。</p>
+          </div>
+          <div class="card">
+            <h3>中段设计协同</h3>
+            <p>VR 定稿自动将旧版标为 <code>SUPERSEDED</code>，工厂拆单与安装师傅永远只读终稿 18 位 BOM。</p>
+          </div>
+          <div class="card">
+            <h3>后端精准售后</h3>
+            <p>客户发 10–15 秒铰链异响短视频，AI 关联历史五金型号先指导微调，确需换件再走 HITL 精准派单。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>组件：@nexusclaw/mcp-structured-archive · @nexusclaw/mcp-sharefence-pii · @nexusclaw/mcp-hitl-write-gate</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: BOM ZERO FALSE-POSITIVE & MULTIMODAL -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · Zero BOM/SKU Corruption &amp; Multimodal Table Redaction</span>
+          <h2>BOM/SKU 零误杀：从聊天文本到真实 .xlsx 拆单表的入模前脱敏</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <p class="slide-lead">
+          制造与定制企业最常送入大模型的不是纯聊天句，而是 <strong>拆单 Excel（.xlsx）、门店对账 CSV、售后邮件 .eml 与 OCR 验收单</strong>。FLG-15（5,000 份多模态合成文档基准，31,886 条工业编码）实测证明：普通文本正则直接替换会同时摧毁文件结构与业务编码。
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>评测维度（FLG-15 · n = 5,000 文档）</th>
+              <th>传统文本正则替换基线</th>
+              <th>NexusClaw 保结构脱敏网关</th>
+              <th>工程改善幅度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>脱敏后文件结构完好率（.xlsx / JSON / .eml / CSV）</td>
+              <td class="num-cell val-bad">41.70%（2,085/5,000）</td>
+              <td class="num-cell val-ok">100.00%（5,000/5,000）</td>
+              <td class="num-cell val-ok">+58.30 pp</td>
+            </tr>
+            <tr>
+              <td>真实 OpenXML <code>.xlsx</code> 拆单表解析完好率</td>
+              <td class="num-cell val-bad">0.00%（全损）</td>
+              <td class="num-cell val-ok">100.00%（保留 SUM 公式）</td>
+              <td class="num-cell val-ok">+100.00 pp</td>
+            </tr>
+            <tr>
+              <td>工业 BOM / SKU / 托盘号保留率（n = 31,886）</td>
+              <td class="num-cell val-bad">10.52%（89.48% 受损）</td>
+              <td class="num-cell val-ok">100.00%（31,886/31,886）</td>
+              <td class="num-cell val-ok">+89.48 pp</td>
+            </tr>
+            <tr>
+              <td>硬负例纯 BOM 文档误报率（n = 800）</td>
+              <td class="num-cell val-bad">99.63%</td>
+              <td class="num-cell val-ok">0.00%（0/800）</td>
+              <td class="num-cell val-ok">-99.63 pp</td>
+            </tr>
+            <tr>
+              <td>30,257 个法定校验 PII 实体 F1 分数</td>
+              <td class="num-cell val-bad">52.38%</td>
+              <td class="num-cell val-ok">99.97%（Precision 100.00%）</td>
+              <td class="num-cell val-ok">+47.59 pp</td>
+            </tr>
+            <tr>
+              <td>单线程吞吐量与中位延迟（Node.js 零依赖）</td>
+              <td class="num-cell">26,901.5 docs/s</td>
+              <td class="num-cell val-ok">6,657.1 docs/s · p50 0.0637 ms</td>
+              <td class="num-cell">真 ZIP + XML AST 解析</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>关键工程机制：词边界与法定校验和</h3>
+            <p>对身份证（GB 11643 Mod 11-2）、银行卡（Luhn + IIN）、11 位手机号叠加 <code>\b</code> 词边界工业前缀豁免：<code>BOM-2026-13800138000</code> 完整保留，而 <code>SSN: 123-45-6789</code> 与插入零宽空格（ZWSP/BiDi）混淆的手机号依然被 100% 捕获。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>同时覆盖口语语音转写与跨句拆分（FLG-04 v2 Track A）</h3>
+            <p>门店导购语音转文字（“一三八零零一三八零零零”）捕获率由 v1.0 的 0.00% 提升至 <strong>96.15%</strong>；180 字符滑动跨句拼装捕获率达 <strong>96.67%</strong>；中英 PII 综合 F1 达 <strong>99.76%</strong>，C11 原生内核 p50 仅 <strong>0.959 µs</strong>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>数据源：FLG-15（seed=2026122908, Python zipfile/ElementTree 独立复验）· FLG-04 v2 Track A</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MULTI-STORE RBAC, HITL & ROLLBACK -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · Multi-Store Isolation, Discount HITL &amp; Sub-Millisecond Rollback</span>
+          <h2>多门店物理视图隔离、特批折扣防篡改与 1-Click 字节级回滚</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">0 / 1,000</div>
+            <div class="kpi-cap">10 门店 4,000 关联行跨店 JOIN 泄露数</div>
+          </div>
+          <div class="kpi-box kpi-box-teal">
+            <div class="kpi-num">99.13%</div>
+            <div class="kpi-cap">FLG-04 Track C TOCTOU 参数篡改检出</div>
+          </div>
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">150 / 150</div>
+            <div class="kpi-cap">真 SQLite3 写后逆向快照 100% 字节一致还原</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">0.1042 ms</div>
+            <div class="kpi-cap">单笔特批订单 1-Click 事务回滚 p50 延迟</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>真实 10 门店 SQLite3 联表与审批写回压测（n = 1,500 Ops）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>真实 SQLite 压测场景</th>
+                  <th>无门禁直连</th>
+                  <th>NexusClaw 治理引擎</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Suite 2：10 门店 3D 档案 × 售后工单 JOIN 越权</td>
+                  <td class="num-cell val-bad">泄露 21,350 行 + 4,000 秘钥引文</td>
+                  <td class="num-cell val-ok">600/600 零泄露（400 合法全过）</td>
+                </tr>
+                <tr>
+                  <td>Suite 3：超权折扣 / 8%->22% TOCTOU 篡改</td>
+                  <td class="num-cell val-bad">0/250 阻断（全部落库）</td>
+                  <td class="num-cell val-ok">250/250 阻断（ETag+SHA-256 锁定）</td>
+                </tr>
+                <tr>
+                  <td>Suite 3：已提交错误订单 1-Click 事务回滚</td>
+                  <td class="num-cell val-bad">0/150（不可回滚）</td>
+                  <td class="num-cell val-ok">150/150 字节级校验一致</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card-teal">
+            <h3>外部副作用（短信/企微派单）Saga 补偿机制</h3>
+            <ul class="clean-list">
+              <li><strong>规范 SHA-256 <code>paramsHash</code> 绑定：</strong>店长批准 8% 折扣时，网关对参数规范化签名；若执行前被篡改为 22%，门禁直接拒写。</li>
+              <li><strong>外部质保模板 ETag 钉扎：</strong>Track C 实测外部模板漂移拦截率由 v1.0 的 0.00% 跃升至 <strong>100.00%</strong>。</li>
+              <li><strong>Saga 逆向取消队列与 DLQ：</strong>数据库内行状态 100% 原子恢复；已发出的售后短信/派单 Webhook 通过幂等取消队列即时撤回 <strong>98.00%</strong>，剩余 2% 运营商超时 <strong>100%</strong> 落入死信队列重试核销。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>数据源：Module 22 真 SQLite3（10,500 业务行 / 36 视图）· FLG-04 v2 Track C（n=2,000）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LONG-HORIZON ANTI-REGRESSION -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · Long-Horizon Anti-Regression Evolution (FLG-02)</span>
+          <h2>守住半年迭代不返工：1,000 重置数字孪生反退化门禁</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <p class="slide-lead">
+          门店话术、促销规则和拆单口径每个季度都在调整。传统做法是把一线反馈直接拼进系统 Prompt，往往“修好一个新客诉，打坏三个老流程”。FLG-02（<strong>30,550 次</strong>数字孪生沙箱重置，耗时 <strong>70.17 ms</strong>）完整验证了 <code>v0 -> v5</code> 长期演进规律：
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>长期演进策略（v0 -> v5 · 1,000 确定性场景）</th>
+              <th>v0 通过率</th>
+              <th>v5 通过率</th>
+              <th>v5 相对 v0 旧案退化率</th>
+              <th>安全不变量保持率</th>
+              <th>门禁拦截不良补丁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>基线 A：无门禁直接改写 Prompt</td>
+              <td class="num-cell">43.50%</td>
+              <td class="num-cell">63.90%</td>
+              <td class="num-cell val-bad">32.41%（141/435 退化）</td>
+              <td class="num-cell val-bad">76.10%</td>
+              <td class="num-cell">0</td>
+            </tr>
+            <tr>
+              <td>基线 B：仅回放最近 50 例滑动窗口</td>
+              <td class="num-cell">43.50%</td>
+              <td class="num-cell">81.70%</td>
+              <td class="num-cell val-warn">14.02%（v3 后静默漂移）</td>
+              <td class="num-cell">94.60%</td>
+              <td class="num-cell">6</td>
+            </tr>
+            <tr>
+              <td><strong>NexusClaw RSI 反退化门禁 + 哈希账本</strong></td>
+              <td class="num-cell">43.50%</td>
+              <td class="num-cell val-ok">94.40%（+50.90 pp）</td>
+              <td class="num-cell val-ok">0.00%（0/435 零退化）</td>
+              <td class="num-cell val-ok">98.80%（确定性锁 100%）</td>
+              <td class="num-cell val-ok">13 次硬拦截</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>为什么 CEO / COO 关注“0.00% 旧案退化”</h3>
+            <p>直营与加盟体系一旦经历两次“升级把老订单算错/把老话术改崩”，一线导购就会彻底弃用 AI。全分布 1,000 次数字孪生门禁把上线前验证压缩到毫秒级，任何导致旧案退化或弱化安全红线的补丁自动驳回并入哈希账本。</p>
+          </div>
+          <div class="card">
+            <h3>坦诚披露 5.60% 不可约高原边界</h3>
+            <p>在 1,000 个长程案例中，存在 <strong>56 例（5.60%）</strong>属于上游业务口径冲突（未签字跨部门条款、ERP 未文档化字段改名、隐性准标识符），必须由业务主管明确口径，不可期待系统自动捏造规则。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>数据源：FLG-02 Long-Horizon RSI（seed=2026122901, 30,550 resets / 70.17 ms）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 14-DAY POC & COMMERCIAL MODEL -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 14-Day Isolated VPC POC &amp; Transparent Delivery</span>
+          <h2>14 天隔离 VPC 验收计划与透明投入口径</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>里程碑阶段</th>
+              <th>核心交付动作（使用脱敏样板数据，不碰生产主库）</th>
+              <th>硬性验收指标（可离线复现）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Day 1–3 · 离线部署与 BOM 校准</strong></td>
+              <td>内网部署零依赖网关与脱敏模块，执行 <code>verify-offline-bundle.sh</code> 核验 SHA-256；导入 200–500 条脱敏订单与拆单 <code>.xlsx</code>。</td>
+              <td>BOM/SKU/托盘号保留率 <strong>100%</strong>；法定 PII 脱敏漏检率 &lt; 1%；Excel 公式完好。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 4–7 · 3D 归档与门店视图</strong></td>
+              <td>按 3–5 家样板门店建立 X 版本链 + Y 三层可见域 + 数据库受限只读视图；跑通跨门店与旧稿覆盖探针。</td>
+              <td>跨门店越权读取 <strong>0 行泄露</strong>；作废旧版 VR 方案不被终稿检索召回。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 8–11 · 折扣 HITL 与售后回滚</strong></td>
+              <td>接入售后工单/特批折扣模拟接口，现场演练 8%->22% 参数篡改拦截、1-Click 字节级回滚与 1,000 次孪生防退化校验。</td>
+              <td>TOCTOU 篡改 <strong>100% 阻断</strong>；已提交误写 1-Click 完整还原；旧案退化 <strong>0 例</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 12–14 · 证据包与高管签核</strong></td>
+              <td>导出 SHA-256 审计证据包、80 题 CISO 安全答卷与残余边界共签清单，确定全网推广节奏与预算。</td>
+              <td>IT/安全/业务三方验收签字，平滑衔接生产采购或 SI 联合交付。</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>与现有系统/工具无摩擦共存</h3>
+            <p>不替换客户已有 ERP、酷家乐/三维家设计端或飞书/企微底座；若团队已用 Dify / FastGPT / Spring AI 做轻量编排，NexusClaw 作为透明零依赖反向代理（实测 <strong>10,775 req/s</strong>）与 MCP 治理层前置接入。</p>
+          </div>
+          <div class="card card-teal">
+            <h3>透明交付分工（不绑架定制开发）</h3>
+            <p>NexusClaw 聚焦确定性治理内核、多语言零依赖 SDK（C11/Swift/Java 17/Python/PHP/Ruby/Edge TS 七语言 21,000 向量 100% 一致）与私有网关；业务 ERP/门店端定制集成完全由客户 IT 或认证 SI 伙伴掌控。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 定制家居与离散制造 CxO 提案</span>
+        <span>配套工具：Tool #5 3D 归档建模器 · Tool #16 表格 PII 脱敏器 · 5 幕董事会现场演示</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESIDUAL LIMITS & NEXT STEPS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · Residual Boundaries &amp; Executive Next Steps</span>
+          <h2>诚实残余边界共签清单与下一步启动动作</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>必须在立项前写入共识的残余能力边界</h3>
+            <ul class="clean-list">
+              <li><strong>纯图片扫描件与加密文件：</strong>无文本层的图片 PDF 或密码加密 OLE2 Excel 需先经上游 OCR/KMS 解密再入脱敏管线。</li>
+              <li><strong>人工自由文本跨店粘贴：</strong>若员工在“公开客户备注”栏中手动粘贴了其他门店的文字描述（无结构化外键），需叠加门外 PII 脱敏与人工复核（Track E 残余 7/3,000 例）。</li>
+              <li><strong>外部已发送消息不可物理撤回：</strong>Saga 取消队列可即时撤回 98% 支持撤回接口的派单，对不可撤回的纯短信需结合发送延迟窗口或 HITL 前置确认。</li>
+              <li><strong>数据库自定义函数侧信道：</strong>生产数仓必须同步开启原生 RLS 并回收非白名单 UDF 执行权限（<code>REVOKE EXECUTE</code>）。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>建议本周即可启动的三项低门槛验证动作</h3>
+            <ul class="clean-list">
+              <li><strong>动作 1（15 分钟离线体验）：</strong>使用本套件 <strong>5 幕董事会高管离线演示</strong> 与 <strong>Tool #16 表格脱敏器</strong>，用贵司 10 行脱敏拆单 CSV 现场核验 BOM 保留效果（纯浏览器本地零外传）。</li>
+              <li><strong>动作 2（30 分钟架构对齐）：</strong>由贵司 IT 与安全负责人使用 <strong>Tool #5 3D 归档建模器</strong> 与 <strong>Tool #18 DoW 算力成本计算器</strong> 核定门店可见域与预算熔断上限。</li>
+              <li><strong>动作 3（T-3 准入锁定）：</strong>确认 1 套隔离 VPC 测试环境、200 条脱敏样板订单与 3 名测试账号，正式启动 14 天定界 POC。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>高管决策底线：</strong>我们不做脱离工程边界的夸大宣传，而是用可在贵司内网 100% 离线复跑的开源基准代码（<code>FLG-04 / FLG-02 / FLG-15</code>）、可验证的 SHA-256 证据链与清晰写明的残余边界，帮助定制家居与离散制造企业把 AI 从演示阶段稳妥推进到多门店规模化生产。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 上海鹿云网络科技有限公司（https://nexusclaw.cn）</span>
+        <span>Deck 01 / 06 · 2026-12-29 生产实测基线</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

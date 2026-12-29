@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 16：纯浏览器离线 CSV / JSON / 邮件入模前 PII 结构化脱敏器 — NexusClaw Tools v7</title>
+  <meta name="description" content="100% 浏览器本地离线运行、零网络上传的 CSV（保 RFC-4180 列数与引号）/ JSON（保 JSON.parse 语法）/ 邮件 .eml / OCR 文本入模前 PII 脱敏器，内置法定校验和、BiDi/零宽字符剥离与词边界 BOM/SKU 保护。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v7/multimodal-pii-table-scrubber.html">
+  <link rel="stylesheet" href="./shared/tools-v7.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool 16：纯浏览器离线 CSV / JSON / 邮件入模前 PII 结构化脱敏器",
+    "url": "https://nexusclaw.cn/tools-v7/multimodal-pii-table-scrubber.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "零网络请求、严格 CSP 的本地入模前 PII 脱敏工具，保持 RFC-4180 CSV 列完整性与合法 JSON 语法，支持 CN_ID、CN_PHONE、BANK_CARD、IBAN、US_SSN、EMAIL 法定校验与工业 BOM/SKU 误报防护。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 16 · Offline CSV / JSON / Email PII Scrubber</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">Tools v7 总览</a>
+        <a class="nav-link" href="./siem-alert-rule-generator.html">Tool 15 五大 SIEM 规则台</a>
+        <a class="nav-link" href="./multimodal-pii-table-scrubber.html" aria-current="page">Tool 16 表格 PII 脱敏器</a>
+        <a class="nav-link" href="../boardroom-demo/index.html">5 幕高管演示（中文）</a>
+        <a class="nav-link" href="../boardroom-demo-en/index.html">5-Act Demo (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 16：纯浏览器离线 CSV / JSON / 邮件入模前 PII 结构化脱敏器</h1>
+      <p class="page-lead">
+        100% 浏览器本地离线计算（零网络请求、严格 CSP）。在把企业 CSV 报价表、工单 JSON、售后邮件 <code>.eml</code> 或 OCR 文本送入大模型前，自动完成 <strong>CN_ID / CN_PHONE / BANK_CARD / IBAN / US_SSN / EMAIL</strong> 法定校验和脱敏与 BiDi/零宽字符剥离，同时严格保留 RFC-4180 CSV 引号列数、合法 JSON 结构及工业 BOM/SKU 编码。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队仅需处理 <strong>1–2 周个人效率脚本或公开非敏数据 POC</strong>，直接使用 <strong>Dify / Coze / n8n</strong> 更轻量敏捷。仅当日常业务表格、工单 JSON 或客户邮件包含真实个人敏感信息且需送往外部 LLM 推理时，才建议使用本离线入模脱敏器或接入 NexusClaw 网关。
+    </aside>
+
+    <aside class="privacy-banner" aria-label="零网络本地执行声明">
+      <strong>100% 客户端离线执行保证：</strong>页面启用严格 CSP（<code>default-src 'self'</code>），不发起任何外联 API 请求，所有法定校验与 SHA-256 临时令牌映射均在当前浏览器内存中完成。
+    </aside>
+
+    <section class="grid-4" aria-label="脱敏结果概览">
+      <div class="kpi-card">
+        <div class="kpi-label">已脱敏敏感实体</div>
+        <div id="kpi-total-redacted" class="kpi-val">0</div>
+        <div class="kpi-sub">确定性 SHA-256 临时令牌</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">工业 BOM / SKU 零误杀</div>
+        <div id="kpi-bom-preserved" class="kpi-val kpi-val-ok">0</div>
+        <div class="kpi-sub">词边界 \b 保护不误放 SSN:</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">捕获混淆字符（BiDi/全角）</div>
+        <div id="kpi-obfuscation-caught" class="kpi-val kpi-val-warn">0</div>
+        <div class="kpi-sub">零宽/BiDi 剥离与全角归一</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">脱敏回执 SHA-256</div>
+        <div id="kpi-receipt-digest" class="kpi-val">-</div>
+        <div class="kpi-sub">可供审计核验的摘要指纹</div>
+      </div>
+    </section>
+
+    <section class="split-layout section-gap" aria-label="输入预设与结构化脱敏工作台">
+      <div class="panel">
+        <h2 class="panel-title">1. 内置 4 套脱敏样例或粘贴原始文件</h2>
+
+        <div class="btn-row no-print">
+          <button id="preset-furniture-csv" class="btn btn-primary" type="button">预设 1：定制家居 BOM CSV</button>
+          <button id="preset-medical-json" class="btn btn-teal" type="button">预设 2：医疗设备工单 JSON</button>
+          <button id="preset-support-eml" class="btn" type="button">预设 3：售后支持邮件 .eml</button>
+          <button id="preset-mixed-ocr" class="btn" type="button">预设 4：混合 OCR 巡检单</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="format-select">结构化解析模式</label>
+          <select id="format-select" class="select-control">
+            <option value="auto">auto（自动识别 CSV / JSON / Email / Text）</option>
+            <option value="csv" selected>csv（严格 RFC-4180 保引号与列数）</option>
+            <option value="json">json（递归值脱敏，严格保 JSON.parse() 合法）</option>
+            <option value="email">email（RFC-5322 邮件头 + 正文分层脱敏）</option>
+            <option value="text">text（纯文本 / OCR 混排脱敏）</option>
+          </select>
+        </div>
+
+        <label class="toggle-row" for="toggle-bom-protect">
+          <input id="toggle-bom-protect" type="checkbox" checked>
+          <span>启用词边界 \b 工业 BOM / SKU / SN 保护（绝不误放 "SSN: "）</span>
+        </label>
+
+        <label class="toggle-row" for="toggle-strip-obfuscation">
+          <input id="toggle-strip-obfuscation" type="checkbox" checked>
+          <span>启用 BiDi / ZWSP 零宽剥离与全角/长破折号归一</span>
+        </label>
+
+        <div class="field-group">
+          <span class="field-label">启用法定校验实体集合（6 类）</span>
+          <div id="entity-checklist" class="pill-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-textarea">原始待脱敏内容（100% 本地粘贴，不上传服务器）</label>
+          <textarea id="input-textarea" class="textarea-control" spellcheck="false"></textarea>
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="btn-run-scrub" class="btn btn-primary" type="button">立即执行本地脱敏</button>
+          <button id="btn-copy-output" class="btn" type="button">复制脱敏结果</button>
+          <button id="btn-download-scrubbed" class="btn btn-teal" type="button">一键下载脱敏文件</button>
+          <button id="btn-download-receipt" class="btn" type="button">下载审计回执 JSON</button>
+          <button id="btn-print-scrubber" class="btn" type="button">A4 打印报告</button>
+        </div>
+
+        <p id="scrub-status" class="status-line" role="status"></p>
+      </div>
+
+      <div class="panel">
+        <div class="flex-between">
+          <h2 class="panel-title">2. 结构完整度校验与脱敏后输出</h2>
+          <span id="validity-badge" class="badge badge-ok">VALID_CSV</span>
+        </div>
+        <p id="structure-summary" class="field-hint"></p>
+
+        <h3 class="sub-title">已完整保留的工业 BOM / SKU / SN 编码（零误报）</h3>
+        <div id="preserved-codes-list" class="tag-list"></div>
+
+        <h3 class="sub-title">安全脱敏输出（可直接送入外部 LLM 或保存）</h3>
+        <pre id="scrubbed-output" class="code-preview"></pre>
+
+        <h3 class="sub-title">实体识别分类统计（法定校验和明细）</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>实体类型</th>
+              <th>中文名称</th>
+              <th>法定校验算法</th>
+              <th>命中次数</th>
+            </tr>
+          </thead>
+          <tbody id="entity-breakdown-tbody"></tbody>
+        </table>
+
+        <h3 class="sub-title">本地临时密文令牌库预览（Redacted Token Vault）</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>临时密文令牌</th>
+              <th>实体类型</th>
+              <th>掩码对照预览</th>
+              <th>复用次数</th>
+            </tr>
+          </thead>
+          <tbody id="vault-preview-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool 16 · Offline Client-Side CSV/JSON/Email Pre-Model PII Scrubber · 100% 离线</span>
+      <span><a href="./index.html">返回 Tools v7 指挥中心</a> · <a href="./siem-alert-rule-generator.html">打开 Tool 15</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/table-scrub-ui.mjs"></script>
+</body>
+</html>

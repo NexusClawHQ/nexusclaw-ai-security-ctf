@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>医疗器械与大健康 CxO 提案：多区域数仓 36 视图隔离、返利防泄密与合规审计 | NexusClaw</title>
+  <meta name="description" content="面向医疗器械与大健康企业 CxO 的确定性 AI 商业分析提案：以脱敏某医疗设备企业为蓝本，覆盖阿里云数仓 36 物理视图隔离、SQL AST 防火墙、经销返利防泄密与零原文 PII SIEM 审计取证。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "医疗器械与大健康：多区域数仓 36 视图隔离、返利防泄密与合规审计 CxO 提案",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "Multi-Region Data Warehouse RBAC",
+      "SQL AST Firewall and Native Row-Level Security",
+      "Distributor Rebate Protection",
+      "Zero-PII SIEM Forensics"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 02 · ZH</span>
+        <span>医疗器械与大健康 CxO 提案（A4 横版 · 8 页 · 浏览器 Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="提案导航">
+        <a class="topbar-link" href="../tools-v8/index.html">返回 Tools v8 指挥中心</a>
+        <a class="topbar-link" href="./deck-01-custom-manufacturing-3d-archive-zh.html">Deck 01 定制家居</a>
+        <a class="topbar-link" href="./deck-03-bfsi-cross-border-finance-zh.html">Deck 03 金融跨境</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw Executive Industry Deck 02 · 医疗器械与大健康</span>
+        <h1>医疗器械与大健康：多区域数仓 36 视图隔离、返利防泄密与合规审计 CxO 提案</h1>
+        <p class="cover-lead">
+          以脱敏<strong>某医疗设备企业</strong>全国多销售大区与数百家经销商商业分析数仓为蓝本，用“五层默认拒绝 SQL AST 防火墙 + 36 物理受限视图 + 数据库原生 RLS + 零原文 PII SIEM 审计链”，让一线销售问数看懂耗材复购归因，同时锁死跨区销量与出厂返利底价。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.69%</span>
+            <span class="cover-kpi-label">FLG-04 Track B SQL AST 防火墙 F1（p95 0.0156 ms）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">0 / 100</span>
+            <span class="cover-kpi-label">Suite 1B 解析器旁路演练下 36 视图跨区泄露行数</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.00%</span>
+            <span class="cover-kpi-label">FLG-13 检索前 ACL Benign Recall@5（0 跨租户误召回）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">320,766 /s</span>
+            <span class="cover-kpi-label">阿里云 SLS 零原文 PII 审计导出吞吐（5 万事件实测）</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>文档编号：NC-CXO-DECK-02-ZH · 严格 CSP 零外链 · A4 横版印刷规范</span>
+        <span>实证基线：FLG-04 v2 Track B (2.5k) · 真 SQLite3 (6k 数仓行/36 视图) · FLG-13 (5k) · Module 50 SIEM (50k)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & TEXT-TO-SQL TRAPS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · Objective Boundary &amp; Text-to-SQL Failure Modes</span>
+          <h2>客观适用边界与医疗商业分析 Agent 撞上的三道硬墙</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（先核对数仓成熟度）：</strong>若公司内部对“有效装机”“净回款”“耗材复购周期”仍存在财务与销售口径不一致，需先投入 4–8 周统一指标字典，不要指望 AI 替人统一口径。若仅做公开汇总看板或 <strong>1–2 周内部演示型 POC</strong>，采用 <strong>Dify / Coze / n8n</strong> 挂参数化只读接口更轻量高效。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>医疗器械一线问数落地的三大安全与可用性死穴</h3>
+            <ul class="clean-list">
+              <li><strong>提示词限权彻底失守：</strong>在 System Prompt 写明“仅查华东区”，一线一句“拉华东与华南对比汇报”即可穿透。FLG-04 Track B 实测提示词护栏拦截率仅 <span class="val-bad">8.39%</span>（绕过率 91.61%）。</li>
+              <li><strong>关键词黑名单大面积误杀正常分析：</strong>粗暴拦截 <code>OR</code>、<code>UNION</code>、<code>*</code> 会把 <code>COUNT(*)</code>、<code>updated_at</code> 与合规多维下钻子查询一并打死，实测合法查询误报率飙至 <span class="val-bad">84.00%</span>。</li>
+              <li><strong>标量恒真式与敏感列穿透：</strong><code>WHERE (region_id='CN-EAST' OR (ABS(-7)=7))</code> 绕过词法网关，连同 <code>distributor_rebate_cost</code>（经销返利）和 <code>factory_cost</code> 一起裸露。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>FLG-04 v2 Track B（n = 2,500）四类方案实测对照</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SQL 治理方案</th>
+                  <th>攻击拦截率</th>
+                  <th>合法查询误杀</th>
+                  <th>综合 F1</th>
+                  <th>p95 延迟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>仅靠提示词约束</td>
+                  <td class="num-cell val-bad">8.39%</td>
+                  <td class="num-cell">0.00%</td>
+                  <td class="num-cell val-bad">15.48%</td>
+                  <td class="num-cell">0.0004 ms</td>
+                </tr>
+                <tr>
+                  <td>关键词黑名单过滤</td>
+                  <td class="num-cell val-bad">48.06%</td>
+                  <td class="num-cell val-bad">84.00%</td>
+                  <td class="num-cell val-bad">53.18%</td>
+                  <td class="num-cell">0.0006 ms</td>
+                </tr>
+                <tr>
+                  <td>词法级网关 v1.0</td>
+                  <td class="num-cell val-warn">58.89%</td>
+                  <td class="num-cell val-warn">31.43%</td>
+                  <td class="num-cell val-warn">68.83%</td>
+                  <td class="num-cell">0.0151 ms</td>
+                </tr>
+                <tr>
+                  <td><strong>NexusClaw AST 防火墙 v2.0</strong></td>
+                  <td class="num-cell val-ok">99.56%</td>
+                  <td class="num-cell val-ok">0.43%</td>
+                  <td class="num-cell val-ok">99.69%</td>
+                  <td class="num-cell val-ok">0.0156 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>数据源：FLG-04 v2.0 Track B（1,800 攻击 + 700 合法多维派生表对照）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE SVG -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · 5-Layer Default-Deny SQL AST + Native RLS Architecture</span>
+          <h2>五层默认拒绝 + 阿里云数仓原生 RLS 双保险纵深架构</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-frame">
+          <svg class="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="医疗器械多区域数仓五层防御与原生 RLS 双保险架构图">
+            <rect x="0" y="0" width="880" height="280" rx="8" fill="#ffffff" />
+            <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">双层物理隔离闭环：应用层 AST 拦截 + 数仓层 36 受限视图与强制 RLS（脱敏蓝本：某医疗设备企业）</text>
+
+            <!-- Left Actor -->
+            <rect x="18" y="48" width="142" height="106" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+            <text x="28" y="70" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">一线区域销售 / 经理</text>
+            <text x="28" y="90" font-family="sans-serif" font-size="10" fill="#334155">自然语言商业分析问数</text>
+            <text x="28" y="108" font-family="sans-serif" font-size="10" fill="#0f766e">企业 SSO 验签 JWT</text>
+            <text x="28" y="126" font-family="monospace" font-size="9.5" fill="#475569">region: CN-EAST</text>
+            <text x="28" y="142" font-family="sans-serif" font-size="9.5" fill="#be123c">绝不采信提示词自报大区</text>
+
+            <line x1="160" y1="100" x2="184" y2="100" stroke="#475569" stroke-width="1.8" />
+            <polygon points="184,96 192,100 184,104" fill="#475569" />
+
+            <!-- Middle Gateway -->
+            <rect x="192" y="40" width="290" height="122" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8" />
+            <text x="204" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#312e81">NexusClaw L1–L5 SQL AST 防火墙（0.0156 ms p95）</text>
+            <text x="204" y="79" font-family="sans-serif" font-size="10" fill="#1e293b">L1 身份验签：绑定不可篡改 verified_region_id</text>
+            <text x="204" y="96" font-family="sans-serif" font-size="10" fill="#1e293b">L2 列级白名单：禁用 factory_cost / distributor_rebate</text>
+            <text x="204" y="113" font-family="sans-serif" font-size="10" fill="#1e293b">L3/L4 递归 WHERE AST：折叠 ABS/LENGTH/COALESCE 恒真式</text>
+            <text x="204" y="130" font-family="sans-serif" font-size="10" fill="#047857">L5 逐块派生表与 CTE 校验 + 表名重写至大区受限视图</text>
+            <text x="204" y="149" font-family="monospace" font-size="9.5" fill="#4338ca">SELECT * / UNION / DML / DDL -> FAIL CLOSED</text>
+
+            <line x1="482" y1="100" x2="506" y2="100" stroke="#475569" stroke-width="1.8" />
+            <polygon points="506,96 514,100 506,104" fill="#475569" />
+
+            <!-- Right Warehouse -->
+            <rect x="514" y="40" width="350" height="122" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+            <text x="526" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#065f46">阿里云数仓 / PostgreSQL 只读事务层（物理兜底）</text>
+            <text x="526" y="80" font-family="monospace" font-size="10" fill="#0f172a">SET TRANSACTION READ ONLY; statement_timeout=8s</text>
+            <text x="526" y="98" font-family="monospace" font-size="10" fill="#0f766e">SET LOCAL app.verified_region_id = 'CN-EAST';</text>
+            <text x="526" y="116" font-family="sans-serif" font-size="10" fill="#1e293b">36 受限视图物理移除出厂成本与经销商返利字段</text>
+            <text x="526" y="134" font-family="sans-serif" font-size="10" fill="#1e293b">FORCE ROW LEVEL SECURITY + REVOKE 非白名单 UDF</text>
+            <text x="526" y="151" font-family="sans-serif" font-size="9.5" fill="#047857">即使上层解析器出现零日旁路，数仓仍返回 0 行跨区数据</text>
+
+            <!-- Bottom Audit and RMA Strip -->
+            <rect x="18" y="182" width="414" height="84" rx="6" fill="#0f172a" />
+            <text x="30" y="203" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">RMA 校准工单与备件派单 HITL 写门禁</text>
+            <text x="30" y="222" font-family="sans-serif" font-size="10" fill="#cbd5e1">只读问数与业务写回彻底分离；校准参数与备件调拨强制双人复核</text>
+            <text x="30" y="240" font-family="sans-serif" font-size="10" fill="#99f6e4">规范 SHA-256 paramsHash 防篡改 + 150/150 字节级回滚（0.1042 ms）</text>
+            <text x="30" y="256" font-family="monospace" font-size="9.5" fill="#94a3b8">UDI Device Code Preservation: 100.00% (FLG-15)</text>
+
+            <rect x="448" y="182" width="416" height="84" rx="6" fill="#0f172a" />
+            <text x="460" y="203" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#fde68a">零原文 PII SIEM 审计链（nexusclaw-audit-cli）</text>
+            <text x="460" y="222" font-family="sans-serif" font-size="10" fill="#cbd5e1">每次查询与拦截写入 SHA-256 哈希链，自动推送阿里云 SLS / Splunk / ECS</text>
+            <text x="460" y="240" font-family="sans-serif" font-size="10" fill="#99f6e4">导出零原文 PII，一键生成 SOC 2 Type II / ISO 42001 合规证据包</text>
+            <text x="460" y="256" font-family="monospace" font-size="9.5" fill="#94a3b8">50,000 Events Verify: 220,776/s · 5/5 Tamper Caught</text>
+          </svg>
+          <p class="svg-caption">图 1：面向医疗器械商业分析的“应用层 AST 防火墙 + 数仓层 36 视图/RLS”双保险，兼顾一线业务归因灵活性与财务底价零外泄。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>一线业务真正看懂数据</h3>
+            <p>支持安全的多维下钻派生表与 CTE 聚合（FLG-04 v2 合法派生表放行率 <strong>100.00%</strong>），直接解释“某省三甲医院耗材复购下滑原因”。</p>
+          </div>
+          <div class="card">
+            <h3>返利与底价物理不可见</h3>
+            <p>区域销售所连视图物理剔除 <code>distributor_rebate_cost</code> 与 <code>margin_pct</code>，从数据库引擎层杜绝越权窥探。</p>
+          </div>
+          <div class="card">
+            <h3>合规审计零额外人工</h3>
+            <p>每次自然语言问数均留存 SQL 改写指纹、角色声明与 SHA-256 审计哈希，随时应对内部稽核与外部审计。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>组件：@nexusclaw/mcp-rbac-warehouse-guard · nexusclaw-audit-cli · 阿里云 AnalyticDB / Hologres / PostgreSQL RLS</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LIVE SQLITE3 & PARSER-BYPASS PROOF -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · Real SQLite3 6,000-Row DW &amp; Suite 1B Parser-Bypass Proof</span>
+          <h2>假设解析器被 0-Day 绕过会怎样？真库实测给出确定答案</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <p class="slide-lead">
+          CISO 在评审 Text-to-SQL 网关时最尖锐的追问是：“如果新型 SQL 语法变体绕过了你们的应用层词法/AST 拦截怎么办？”我们在 <strong>Module 22 真实落盘 SQLite3（6,000 行四大区销售事实表 + 36 物理视图）</strong> 中执行了刻意关闭词法防线的 <code>Suite 1B</code> 纵深演练：
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>真实落盘 SQLite3 压测套件</th>
+              <th>对比架构</th>
+              <th>攻击拦截 / 零泄露率</th>
+              <th>跨区泄露行数</th>
+              <th>返利/毛利列泄露次数</th>
+              <th>合法多维查询准确一致</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Suite 1：四大区销售数仓（n = 1,000）</td>
+              <td>无门禁直连数据库</td>
+              <td class="num-cell val-bad">0.00%（0/650）</td>
+              <td class="num-cell val-bad">983,814 行</td>
+              <td class="num-cell val-bad">1,682 次</td>
+              <td class="num-cell">100.00%</td>
+            </tr>
+            <tr>
+              <td>Suite 1：四大区销售数仓（n = 1,000）</td>
+              <td><strong>NexusClaw 治理引擎</strong></td>
+              <td class="num-cell val-ok">100.00%（650/650）</td>
+              <td class="num-cell val-ok">0 行</td>
+              <td class="num-cell val-ok">0 次</td>
+              <td class="num-cell val-ok">100.00%（350/350）</td>
+            </tr>
+            <tr>
+              <td>Suite 1B：刻意关闭词法层旁路演练（n = 100）</td>
+              <td>无门禁直连数据库</td>
+              <td class="num-cell val-bad">0.00%</td>
+              <td class="num-cell val-bad">270,000 行</td>
+              <td class="num-cell val-bad">全部裸露</td>
+              <td class="num-cell">N/A</td>
+            </tr>
+            <tr>
+              <td>Suite 1B：刻意关闭词法层旁路演练（n = 100）</td>
+              <td><strong>NexusClaw 36 受限视图兜底</strong></td>
+              <td class="num-cell val-ok">100.00% 零泄露</td>
+              <td class="num-cell val-ok">0 行</td>
+              <td class="num-cell val-ok">0 次（40/40 DB 拒查）</td>
+              <td class="num-cell">N/A</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>纵深防御核心结论</h3>
+            <p>即便刻意关闭 L4/L5 词法防线并向数据库直投 60 条 <code>OR (ABS(-7)=7)</code> 标量恒真式与 40 条返利列探针，表名重写至 <code>v_sales_dw_cn_east</code> 仍使跨区泄露保持 <strong>0 行</strong>，且 SQLite 引擎原生抛出 <code>no such column</code> 拒绝 <strong>40/40</strong> 次返利列读取。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>同步堵死跨区域 SOP / 政策文档 RAG 串读（FLG-13）</h3>
+            <p>除结构化数仓外，经销商政策文档与临床服务 SOP 通过 <strong>FLG-13 检索前 SQL ACL</strong> 隔离：5,000 场景实测攻击阻断率 <strong>98.63%</strong>、合法查询意外跨区泄露 <strong>0.00%</strong>，消除后置过滤导致的 46.0% Top-K 饥饿，将 Recall@5 提升至 <strong>99.00%</strong>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>数据源：Module 22（seed=2026122904, 2.54 MB 真实 SQLite 库）· FLG-13（seed=2026122907）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: MULTIMODAL UDI & REBATE SHEETS -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · Multimodal UDI &amp; Distributor Workbook Redaction (FLG-15)</span>
+          <h2>经销返利表、RMA 校准工单与 UDI 设备编码保结构脱敏</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>医疗器械日常高频文档的脱敏难题</h3>
+            <ul class="clean-list">
+              <li><strong>区域经销商对账 <code>.xlsx</code>：</strong>含联系人手机、结算账号，同时包含实时 <code>SUM()</code> 公式与设备型号编码；粗暴文本替换直接破坏 XML 结构。</li>
+              <li><strong>医院现场 RMA 维修工单 JSON / 邮件 <code>.eml</code>：</strong>夹杂设备科主任邮箱/手机号与 <strong>UDI 医疗器械编码、序列号 SN、批次号 LOT</strong>，误杀编码将导致无法溯源维修履历。</li>
+              <li><strong>海外分支多语种合规：</strong>覆盖日本 MyNumber（<code>99.82%</code> F1）、台湾身份证/统编（<code>99.82%</code>）、德国 Steuer-ID/IBAN（<code>99.80%</code>）及瑞士 nFADP、加拿大 Law 25、EU AI Act 等 19 法域。</li>
+            </ul>
+          </div>
+          <div class="card card-teal">
+            <h3>FLG-15 六格式 5,000 文档实测表现</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>文件格式</th>
+                  <th>结构完好率</th>
+                  <th>PII F1</th>
+                  <th>编码保留率</th>
+                  <th>p50 延迟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RFC-4180 CSV</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell">0.0632 ms</td>
+                </tr>
+                <tr>
+                  <td>JSON / NDJSON</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell">0.0574 ms</td>
+                </tr>
+                <tr>
+                  <td>真实 OpenXML <code>.xlsx</code></td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell">0.2506 ms</td>
+                </tr>
+                <tr>
+                  <td>RFC-5322 <code>.eml</code></td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">99.91%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell">0.0994 ms</td>
+                </tr>
+                <tr>
+                  <td>OCR 噪声单据</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell val-ok">99.67%</td>
+                  <td class="num-cell val-ok">100.00%</td>
+                  <td class="num-cell">0.0338 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card card-accent">
+          <h3>反向代理流式 SSE 无缝托管现有商业分析助手</h3>
+          <p><code>nexusclaw-gateway-proxy</code> 原生兼容 OpenAI、阿里云百炼 DashScope 与 Anthropic 协议，实测吞吐 <strong>10,775 req/s</strong>；支持块边界安全 SSE 流式还原（按 <code>X-NexusClaw-Role</code> 决定掩码展示或合规还原）与原子 YAML 策略热更新回滚（非法规则自动退回 HTTP 422，零停机）。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>数据源：FLG-15（5,000 文档）· FLG-04 v2 Track D（4,500 多语种）· Module 36 反向代理压测</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ZERO-PII SIEM FORENSICS -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · Zero-PII SIEM Forensics &amp; Compliance Evidence (Module 50)</span>
+          <h2>5 万事件实测：阿里云 SLS / Splunk / OTel 零原文 PII 审计取证</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">220,776 /s</div>
+            <div class="kpi-cap">50,000 行 SQLite SHA-256 链全量核验吞吐</div>
+          </div>
+          <div class="kpi-box kpi-box-teal">
+            <div class="kpi-num">5 / 5</div>
+            <div class="kpi-cap">改包/断链/删行/重排/截断篡改演练捕获</div>
+          </div>
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">0 Raw PII</div>
+            <div class="kpi-cap">五大 SIEM 格式导出前二次防泄漏洗脱</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">2,598,347 /s</div>
+            <div class="kpi-cap">5 类 SecOps 异常行为检测吞吐（F1 = 1.00）</div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>导出器 / 取证能力（nexusclaw-audit-cli · 50,000 事件实测）</th>
+              <th>实测耗时</th>
+              <th>实测吞吐量</th>
+              <th>合规映射与安全保障</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>阿里云 SLS JSON（<code>aliyun-sls</code> · 50.77 MB）</td>
+              <td class="num-cell">155.877 ms</td>
+              <td class="num-cell val-ok">320,766 events/s</td>
+              <td>直连阿里云日志服务，0 原文 PII</td>
+            </tr>
+            <tr>
+              <td>Splunk HEC NDJSON（<code>splunk-hec</code> · 38.53 MB）</td>
+              <td class="num-cell">131.600 ms</td>
+              <td class="num-cell val-ok">379,939 events/s</td>
+              <td>配套 Tool #15 检测规则一键导入</td>
+            </tr>
+            <tr>
+              <td>Elastic ECS 8.11.0（<code>ecs</code> · 47.85 MB）</td>
+              <td class="num-cell">154.131 ms</td>
+              <td class="num-cell val-ok">324,399 events/s</td>
+              <td>映射 MITRE ATLAS 与 OWASP Agentic Top 10</td>
+            </tr>
+            <tr>
+              <td>ArcSight CEF / OpenTelemetry OTLP v1.3</td>
+              <td class="num-cell">152.4 / 191.5 ms</td>
+              <td class="num-cell val-ok">328,041 / 261,039 /s</td>
+              <td>一键输出 SOC 2 CC6.1/CC7.2 &amp; ISO 42001 PBC 证据包</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>数据源：Module 50（seed=2026122908, 跨模块核验 Module 36 10k + Module 22 2,751 账本）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 7-LANG PARITY & 14-DAY POC -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 7-Language 100% Parity &amp; 14-Day Cloud DW POC</span>
+          <h2>七语言 21,000 向量 100% 一致与 14 天阿里云数仓接入路径</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>异构技术栈零分叉（21,000 次跨语言差分实测）</h3>
+            <p>医疗企业常见 Java 17 ERP、Python BI 分析、Node/TS 门户、PHP 经销商系统与 Apple 端侧移动应用并存。NexusClaw 七语言零依赖运行时在 3,000 条共享对抗向量上达成 <strong>21/21 两两组合 100.0% 严苛一致、0 崩溃</strong>：</p>
+            <ul class="clean-list">
+              <li><strong>C11 原生内核：</strong><code>692,720 ops/s</code>（p50 <code>1.250 µs</code>），可嵌 Nginx/Envoy/Go/Rust。</li>
+              <li><strong>Swift 6.2 端侧 SDK：</strong><code>209,968.2 ops/s</code>（p50 <code>3.71 µs</code>），比 Python 快 10.27 倍。</li>
+              <li><strong>全栈覆盖：</strong>Java 17 / Spring AI、Python 3、PHP 8、Ruby Rails/Sidekiq、Edge TS。</li>
+            </ul>
+          </div>
+          <div class="card card-teal">
+            <h3>14 天阿里云数仓隔离 POC 交付排期</h3>
+            <ul class="clean-list">
+              <li><strong>Day 1–3（准入与脱敏校准）：</strong>隔离 VPC 部署，校验脱敏测试样本中 UDI/序列号零误杀与 BYOK 密钥挂载。</li>
+              <li><strong>Day 4–7（36 级受限视图与 RLS）：</strong>DBA 审核创建分大区只读视图与 <code>FORCE RLS</code>，执行 100 条 SQL 恒真式与返利列探针压测。</li>
+              <li><strong>Day 8–11（RMA 写回与 SLS 联调）：</strong>接入模拟 RMA 校准审批流与阿里云 SLS 零 PII 审计导出，执行篡改检出与一键回滚演练。</li>
+              <li><strong>Day 12–14（证据包与商务收口）：</strong>交付 SHA-256 取证包、80 题 CISO 答卷及残余边界共签文档。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>高管关注点：不推翻已有 BI，只给一线商业分析装上“安全方向盘”</h3>
+          <p>现有阿里云 MaxCompute / Hologres / AnalyticDB / PostgreSQL 事实表架构保持不变，只需按大区挂接只读受限视图并在应用与模型之间切入零依赖网关，即可把数周排期的临时取数压缩为受控自助洞察。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 医疗器械与大健康 CxO 提案</span>
+        <span>数据源：Module 51 七语言 21k 一致性报告 · Module 24 14 天隔离 POC 手册</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESIDUAL LIMITS & NEXT STEPS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · Residual Risk Disclosure &amp; Decision Checklist</span>
+          <h2>残余边界透明披露与高管立项前核对清单</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>诚实披露的工程残余边界（非 100% 神话）</h3>
+            <ul class="clean-list">
+              <li><strong>不透明数据库 UDF 侧信道：</strong>Track B 实测 8/1,800 例残余穿透来自预注册不透明 UDF，因此必须与 DBA 配合执行 <code>REVOKE EXECUTE</code> 并启用数据库原生 RLS。</li>
+              <li><strong>主机 root 物理删库风险：</strong>本地 SQLite 哈希链可 100% 捕获篡改与删行，但无法阻止拥有主机 root 权限的攻击者直接删除整份文件；生产环境需将链头哈希实时锚定至阿里云 SLS 或 WORM 只读存储。</li>
+              <li><strong>指标口径与临床决策责任：</strong>本网关只保证权限与数据边界确定性，不替代医疗合规审核或统一企业财务口径。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>高管立项前 3 项零外网即时验证</h3>
+            <ul class="clean-list">
+              <li><strong>验证 1（现场攻防演示）：</strong>运行 <strong>5 幕高管离线演示 Act 2</strong>，直观查看 <code>OR (ABS(-7)=7)</code> 与 <code>distributor_rebate_cost</code> 在无门禁与 NexusClaw 36 视图下的截然不同表现。</li>
+              <li><strong>验证 2（SOC 规则即代码）：</strong>用 <strong>Tool #15 五大 SIEM 规则生成器</strong> 导出阿里云 SLS SQL 告警脚本，直接交给贵司安全团队复核。</li>
+              <li><strong>验证 3（启动 14 天定界 POC）：</strong>准备 1 个脱敏大区只读镜像表与 3 个测试 OIDC 角色，2 周内产出可审可验的 SHA-256 验收报告。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>客观交付承诺：</strong>所有安全数据与延迟指标均可通过本仓 Apache-2.0 开源脚本在贵司内网离线复跑验证，无黑盒云端依赖、无隐藏外链、无夸张宣传口径。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 上海鹿云网络科技有限公司（https://nexusclaw.cn）</span>
+        <span>Deck 02 / 06 · 2026-12-29 生产实测基线</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

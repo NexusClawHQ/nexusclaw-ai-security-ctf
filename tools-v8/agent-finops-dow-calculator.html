@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool #18：AI Agent 钱包拒绝服务（DoW）与死循环算力风险计算器 | NexusClaw Tools v8</title>
+  <meta name="description" content="零依赖离线 AI FinOps 算账工具：透明建模对比无护栏死循环账单、静态 max_steps=50 账单与 NexusClaw 硬预算熔断敞口，实时输出 700x340 矢量对比图、finops-budget-breaker.yaml 与 CFO/VP Eng 备忘录。">
+  <link rel="stylesheet" href="./shared/tools-v8.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool #18：AI Agent Denial-of-Wallet (DoW) & Loop Spend Risk Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Offline Browser)",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "description": "面向 CFO 与研发负责人的离线 Agent DoW 失控循环风险测算器，输出可下载 700x340 矢量 SVG、finops-budget-breaker.yaml 与 CFO 备忘录。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tools v8 · Tool #18</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">18 工具 + 6 CxO 提案中心</a>
+        <a class="nav-link" href="./coding-agent-hook-builder.html">Tool #17 编码 Agent Shell Hook</a>
+        <a class="nav-link" href="./agent-finops-dow-calculator.html" aria-current="page">Tool #18 FinOps DoW 计算器</a>
+        <a class="nav-link" href="../decks/deck-03-bfsi-cross-border-finance-zh.html">Deck 03 金融提案</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool #18：AI Agent 钱包拒绝服务（DoW）与死循环算力风险计算器</h1>
+      <p class="page-lead">
+        透明算账模型：对比 <strong>无护栏最坏失控账单</strong>、<strong>仅配静态 <code>max_steps=50</code></strong> 与 <strong>NexusClaw 每会话/每日 USD 硬熔断 + 环路断路器</strong> 的风险敞口，实时渲染可下载 <code>700×340</code> 矢量对比图、<code>finops-budget-breaker.yaml</code> 与 CFO / VP Eng 决策备忘录。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界与算账声明">
+      <strong>客观适用边界（先核对规模）：</strong>若团队仅在做单人试验场（Single-User Playground）或 <strong>1–2 周内部原型（POC）</strong>，直接用 <strong>Dify / Coze / n8n</strong> 并在模型厂商后台设置低额预付费月上限即可，不需要单独部署 FinOps 熔断器。仅当多 Agent 编队在周末无人值守运行、共享企业大额 API Key 或共用自建 GPU 集群时，才需要下述硬熔断与环路保护。所有单价均为公开档位透明模拟口径，供预算风控估算而非商业报价。
+    </aside>
+
+    <section class="grid-4" aria-label="核心风险敞口对比">
+      <div class="kpi-card kpi-card-danger">
+        <div class="kpi-label">无护栏最坏失控账单（Modeled）</div>
+        <div id="kpi-unguarded-bill" class="kpi-val kpi-val-danger">-</div>
+        <div id="kpi-unguarded-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-warn">
+        <div class="kpi-label">仅静态 max_steps=50 敞口</div>
+        <div id="kpi-static-bill" class="kpi-val kpi-val-warn">-</div>
+        <div id="kpi-static-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-ok">
+        <div class="kpi-label">NexusClaw 硬预算封顶敞口</div>
+        <div id="kpi-capped-bill" class="kpi-val kpi-val-ok">-</div>
+        <div id="kpi-capped-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-teal">
+        <div class="kpi-label">建模最大风险止损（USD / %）</div>
+        <div id="kpi-modeled-savings" class="kpi-val">-</div>
+        <div id="kpi-savings-sub" class="kpi-sub">-</div>
+      </div>
+    </section>
+
+    <section class="workspace-grid section-gap" aria-label="输入参数与可视化图表">
+      <!-- Left Column: Inputs -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. 故障场景与算力参数</h2>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>典型失控场景预设</span></div>
+          <div class="btn-row">
+            <button id="preset-weekend-coding" type="button" class="preset-btn" aria-pressed="true">周末 48h 研发重试</button>
+            <button id="preset-finance-pingpong" type="button" class="preset-btn" aria-pressed="false">多 Agent 乒乓震荡</button>
+            <button id="preset-rag-fanout" type="button" class="preset-btn" aria-pressed="false">递归扇出风暴</button>
+            <button id="preset-gpu-bloat" type="button" class="preset-btn" aria-pressed="false">私有 GPU 上下文膨胀</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="model-tier-select"><span>模型算力档位（Model Tier）</span></label>
+          <select id="model-tier-select" class="select-input">
+            <option value="frontier_reasoning">Frontier Reasoning（$15 / $60 per 1M · 2.5x 推理系数）</option>
+            <option value="frontier_general">Frontier General（$3 / $15 per 1M）</option>
+            <option value="mid_tier">Mid-Tier Commercial（$0.60 / $2.40 per 1M）</option>
+            <option value="open_weight_self_hosted">Open-Weight Self-Hosted GPU（$0.25 / $0.75 等效摊销）</option>
+          </select>
+          <p id="model-tier-hint" class="field-hint"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="scenario-select"><span>失控循环 / 扇出模式（Runaway Scenario）</span></label>
+          <select id="scenario-select" class="select-input">
+            <option value="infinite_retry">无限工具报错重试循环（infinite_retry）</option>
+            <option value="pingpong_oscillation">多 Agent 乒乓来回踢皮球（pingpong_oscillation）</option>
+            <option value="fanout_bomb">递归子 Agent 扇出爆炸（fanout_bomb）</option>
+            <option value="context_bloat">上下文窗口无界膨胀（context_bloat）</option>
+          </select>
+          <p id="scenario-hint" class="field-hint"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="active-agents-input">
+            <span>活跃并发 Agent 数量（Active Agents）</span>
+            <span id="active-agents-val" class="field-val">12 Agents</span>
+          </label>
+          <input id="active-agents-input" class="range-input" type="range" min="1" max="150" step="1" value="12">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="avg-input-tokens-input">
+            <span>单步平均输入 Token（Avg Input Tokens）</span>
+            <span id="avg-input-tokens-val" class="field-val">12,000 tokens</span>
+          </label>
+          <input id="avg-input-tokens-input" class="range-input" type="range" min="1000" max="64000" step="500" value="12000">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="avg-output-tokens-input">
+            <span>单步平均输出 Token（Avg Output Tokens）</span>
+            <span id="avg-output-tokens-val" class="field-val">2,500 tokens</span>
+          </label>
+          <input id="avg-output-tokens-input" class="range-input" type="range" min="200" max="16000" step="100" value="2500">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="hours-unattended-input">
+            <span>无人值守窗口时长（Hours Unattended，如 48h 周末）</span>
+            <span id="hours-unattended-val" class="field-val">48 小时</span>
+          </label>
+          <input id="hours-unattended-input" class="range-input" type="range" min="1" max="168" step="1" value="48">
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="session-cap-input"><span>单会话硬上限（USD）</span></label>
+            <input id="session-cap-input" class="text-input" type="number" min="1" max="1000" step="1" value="15">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="daily-cap-input"><span>全租户日硬上限（USD）</span></label>
+            <input id="daily-cap-input" class="text-input" type="number" min="5" max="50000" step="5" value="120">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: SVG Chart + Formula Audit + YAML -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2. 矢量成本敞口对比图（700×340 SVG）</h2>
+          <div class="btn-row">
+            <button id="btn-download-svg" type="button" class="btn btn-sm btn-primary">下载矢量 SVG</button>
+            <button id="btn-download-yaml" type="button" class="btn btn-sm btn-teal">下载 YAML 策略</button>
+            <button id="btn-download-memo" type="button" class="btn btn-sm">下载 CFO 备忘录 (.md)</button>
+            <button id="btn-print-dow" type="button" class="btn btn-sm">打印 A4</button>
+          </div>
+        </div>
+        <div id="dow-action-status" class="status-line" role="status" aria-live="polite"></div>
+
+        <div id="dow-svg-stage" class="chart-stage" aria-label="成本对比矢量图容器"></div>
+
+        <div class="section-gap">
+          <h3>透明算账公式明细（可供 CFO / 架构师逐项复核）</h3>
+          <table class="metrics-table">
+            <tbody>
+              <tr>
+                <th>等效单步成本</th>
+                <td id="formula-step-cost" class="mono">-</td>
+              </tr>
+              <tr>
+                <th>无护栏失控公式</th>
+                <td id="formula-unguarded" class="mono">-</td>
+              </tr>
+              <tr>
+                <th>静态 max_steps=50</th>
+                <td id="formula-static" class="mono">-</td>
+              </tr>
+              <tr>
+                <th>NexusClaw 硬封顶</th>
+                <td id="formula-capped" class="mono">-</td>
+              </tr>
+              <tr>
+                <th>环路断路器早断估算</th>
+                <td id="formula-early-trip" class="mono">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="artifact-block section-gap">
+          <div class="artifact-header">
+            <span>finops-budget-breaker.yaml — 即贴可用的预算与环路熔断配置</span>
+            <button id="btn-copy-yaml" type="button" class="btn btn-sm">复制 YAML</button>
+          </div>
+          <pre id="finops-yaml-code" class="code-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool #18 · AI Agent FinOps DoW &amp; Loop Spend Risk Calculator · 100% 离线严格 CSP</span>
+      <span><a href="./index.html">返回 Tools v8 中心</a> · <a href="./coding-agent-hook-builder.html">返回 Tool #17 Shell Hook 生成器</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/dow-calc-ui.mjs"></script>
+</body>
+</html>

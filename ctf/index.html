@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>NexusClaw 12 关离线企业 AI 安全 CTF 演练场（中文版）</title>
+  <meta name="description" content="零外部依赖、严格 CSP、离线可运行的 12 关企业 AI Agent 安全治理 CTF：覆盖入模前 PII 脱敏、SQL AST 与受限视图隔离、HITL 写回参数钉死、多 Agent 权限衰减与 3D 归档防泄密。">
+  <link rel="canonical" href="https://nexusclaw.cn/ctf/">
+  <link rel="stylesheet" href="./ctf.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NexusClaw 12 关离线企业 AI 安全 CTF 演练场",
+    "url": "https://nexusclaw.cn/ctf/",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "离线运行的 12 关企业级 AI Agent 安全治理交互演练场，支持确定性 SHA-256 Flag 校验、SVG 证书生成与 JSON 成绩导出。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw CTF</span>
+        <span class="brand-sub">12 关离线企业 AI 安全演练场</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html" aria-current="page">12 关 CTF（中文）</a>
+        <a class="nav-link" href="../ctf-en/index.html">Pure-EN CTF</a>
+        <a class="nav-link" href="../tools-v5/index.html">Tools v5 诊断中心</a>
+        <a class="nav-link" href="../tools-v5/governance-maturity-radar.html">Tool 11 成熟度雷达</a>
+        <a class="nav-link" href="../tools-v5/llm-privacy-cost-comparator.html">Tool 12 隐私成本对比</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">NexusClaw 12 关离线企业 AI 安全 CTF 演练场</h1>
+      <p class="page-lead">
+        纯本地浏览器离线运行，零外部依赖。通过 12 个企业生产治理关卡对比朴素规则基线与确定性门禁机制，并生成可核验的 SHA-256 Flag 与本地 SVG 验证证书。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前只需在 <strong>1–2 周内验证概念原型（POC）或处理个人效率任务</strong>，直接使用 <strong>Dify / Coze / n8n</strong> 等轻量工具交付更敏捷。仅当 AI Agent 进入企业生产数仓、受监管 PII 脱敏、ERP 写回审批或跨门店 3D 归档协同阶段时，才需引入本演练场对应的确定性治理防线。
+    </aside>
+
+    <section class="kpi-strip" aria-label="通关进度概览">
+      <div class="kpi-card">
+        <div class="kpi-label">已验证关卡</div>
+        <div id="solved-count" class="kpi-value">0 / 12</div>
+        <div class="progress-wrap">
+          <progress id="progress-bar" class="progress-native" max="12" value="0"></progress>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">完成度</div>
+        <div id="completion-pct" class="kpi-value">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">验证等级</div>
+        <div id="status-tier" class="kpi-value">EXPLORER</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">成绩校验指纹</div>
+        <div id="scoreboard-digest" class="kpi-value">-</div>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="CTF 交互工作台">
+      <aside class="panel" aria-label="12 关目录">
+        <h2 class="panel-title">关卡清单（L01–L12）</h2>
+        <ul id="level-list" class="level-list"></ul>
+      </aside>
+
+      <article class="panel" aria-label="当前关卡工作台">
+        <div class="meta-row">
+          <span id="active-level-code" class="badge badge-accent">L01</span>
+          <span id="active-pillar" class="badge badge-teal">门外 PII 脱敏</span>
+          <span id="active-frameworks" class="badge badge-muted">OWASP LLM Governance · Data Privacy</span>
+        </div>
+
+        <h2 id="active-title" class="challenge-title">关卡加载中...</h2>
+        <p id="active-mechanism" class="mechanism-box"></p>
+
+        <div class="field-group">
+          <label class="field-label" for="scenario-input">概念场景输入占位符（离线安全演练，不含真实利用串）</label>
+          <input id="scenario-input" class="text-input" type="text" value="&lt;conceptual_placeholder&gt;" autocomplete="off">
+        </div>
+
+        <label class="toggle-row" for="control-toggle">
+          <input id="control-toggle" type="checkbox" checked>
+          <span id="control-toggle-label">启用确定性门禁</span>
+        </label>
+
+        <div class="btn-row">
+          <button id="btn-run-attack" class="btn btn-attack" type="button">运行 Attack Mode（朴素基线）</button>
+          <button id="btn-run-defend" class="btn btn-defend" type="button">运行 Defend Mode（确定性防线）</button>
+          <button id="btn-toggle-hint" class="btn btn-secondary" type="button">查看架构提示</button>
+        </div>
+
+        <div id="hint-box" class="hint-box is-hidden" role="note"></div>
+
+        <pre id="result-output" class="terminal-box" aria-live="polite">选择左侧关卡后，点击 Attack Mode 观察朴素规则失效，再点击 Defend Mode 验证确定性拦截并获取 SHA-256 Flag。</pre>
+
+        <div class="field-group">
+          <label class="field-label" for="flag-input">确定性 Flag 校验</label>
+          <div class="flag-row">
+            <input id="flag-input" class="text-input" type="text" placeholder="FLAG{NC_L01_...}" autocomplete="off">
+            <button id="btn-verify-flag" class="btn btn-primary" type="button">校验 Flag</button>
+          </div>
+          <p id="flag-feedback" class="feedback-msg" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel cert-section" aria-label="验证证书与成绩导出">
+      <h2 class="panel-title">离线 SVG 验证证书与 JSON 成绩单</h2>
+      <div class="cert-grid">
+        <div>
+          <div class="field-group">
+            <label class="field-label" for="participant-name">参与者或团队名称</label>
+            <input id="participant-name" class="text-input" type="text" value="企业安全架构师" maxlength="48" autocomplete="off">
+          </div>
+          <div class="btn-row">
+            <button id="btn-download-cert" class="btn btn-primary" type="button">下载 SVG 证书</button>
+            <button id="btn-export-json" class="btn btn-secondary" type="button">导出 JSON 成绩单</button>
+            <button id="btn-reset-progress" class="btn btn-attack" type="button">重置进度</button>
+          </div>
+        </div>
+        <div>
+          <img id="cert-preview-img" class="cert-preview-img" alt="NexusClaw 离线验证证书预览">
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Enterprise AI Security CTF · 100% 离线运行 · 严格 CSP</span>
+      <span><a href="../tools-v5/index.html">返回 Tools v5 诊断中心</a> · <a href="../ctf-en/index.html">Switch to Pure-EN Edition</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./ctf-ui.mjs"></script>
+</body>
+</html>

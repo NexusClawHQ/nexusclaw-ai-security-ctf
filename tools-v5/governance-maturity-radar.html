@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 11：企业 AI 治理成熟度评级与六维雷达图工作室 | NexusClaw Tools v5</title>
+  <meta name="description" content="覆盖 6 大企业 AI 治理维度与 18 项 CMMI L1–L5 评估指标，实时生成可下载 640×520 矢量雷达 SVG、90 天整改路线图 Markdown 并支持 A4 打印导出 PDF。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v5/governance-maturity-radar.html">
+  <link rel="stylesheet" href="./shared/tools-v5.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool 11：企业 AI 治理成熟度评级与六维雷达图工作室",
+    "url": "https://nexusclaw.cn/tools-v5/governance-maturity-radar.html",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "零外部依赖离线运行的企业 AI Agent 治理成熟度评级与 640×520 矢量雷达 SVG 生成工具。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 11 · 治理成熟度雷达</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">Tools v5 总览</a>
+        <a class="nav-link" href="./governance-maturity-radar.html" aria-current="page">Tool 11 成熟度雷达</a>
+        <a class="nav-link" href="./llm-privacy-cost-comparator.html">Tool 12 隐私成本对比</a>
+        <a class="nav-link" href="../ctf/index.html">12 关 CTF（中文）</a>
+        <a class="nav-link" href="../ctf-en/index.html">Pure-EN CTF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 11：企业 AI 治理成熟度评级与六维雷达图工作室</h1>
+      <p class="page-lead">
+        围绕门外 PII 脱敏、SQL/数仓 RBAC、写回 HITL 与回滚、多 Agent 隔离、审计合规映射与防回归演进 6 大维度（18 项 CMMI L1–L5 指标），实时渲染可下载矢量雷达 SVG 与 90 天修复路线图。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前处于 <strong>1–2 周概念验证（POC）或个人效率脚本</strong> 阶段，直接使用 <strong>Dify / Coze / n8n</strong> 等轻量编排工具更具性价比。仅当企业 AI Agent 涉及跨区域数仓、受监管客户 PII 出域或 ERP/CRM 写回审批时，才建议对照本雷达推进 L3–L5 确定性治理。
+    </aside>
+
+    <section class="grid-3" aria-label="当前成熟度摘要">
+      <div class="kpi-card">
+        <div class="kpi-label">综合成熟度得分（CMMI L1–L5）</div>
+        <div id="overall-score" class="kpi-val">2.00 / 5.00</div>
+        <div id="overall-tier" class="kpi-sub">L2 Managed（基础受控级）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">优先加固维度（第 1–30 天）</div>
+        <div id="top-priority" class="kpi-val">-</div>
+        <div class="kpi-sub">按当前分值与生产基线差距排序</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">阶段建议</div>
+        <div id="poc-callout" class="kpi-sub">根据 18 项自评结果自动给出阶段投入建议。</div>
+      </div>
+    </section>
+
+    <section class="split-layout section-gap" aria-label="18 项成熟度评估与雷达输出">
+      <div class="panel">
+        <h2 class="panel-title">18 项 CMMI L1–L5 诊断滑块</h2>
+
+        <div class="field-group">
+          <label class="field-label" for="org-name">组织或业务线名称</label>
+          <input id="org-name" class="input-control" type="text" value="某头部定制家居企业（多门店试点期）" maxlength="60">
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="preset-poc" class="btn" type="button">载入 POC 探索基线</button>
+          <button id="preset-growth" class="btn" type="button">载入定制家居试点</button>
+          <button id="preset-regulated" class="btn" type="button">载入医疗设备生产态</button>
+        </div>
+
+        <div id="maturity-controls"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">640×520 矢量雷达图与 90 天修复路线图</h2>
+
+        <div class="btn-row no-print">
+          <button id="btn-download-radar" class="btn btn-primary" type="button">下载雷达图 SVG</button>
+          <button id="btn-download-md" class="btn btn-teal" type="button">下载 90 天路线图 Markdown</button>
+          <button id="btn-copy-md" class="btn" type="button">复制 Markdown</button>
+          <button id="btn-print-pdf" class="btn" type="button">A4 打印 / 导出 PDF</button>
+          <span id="action-status" class="status-line" aria-live="polite"></span>
+        </div>
+
+        <img id="radar-preview-img" class="svg-preview" alt="企业 AI 治理成熟度六维雷达图">
+
+        <div class="section-gap">
+          <table class="data-table" aria-label="六维成熟度得分表">
+            <thead>
+              <tr>
+                <th>治理维度</th>
+                <th>当前得分</th>
+                <th>生产基线</th>
+                <th>差距</th>
+              </tr>
+            </thead>
+            <tbody id="dim-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-gap">
+          <h3 class="panel-title">90 天整改路线图预览（Markdown）</h3>
+          <pre id="roadmap-preview" class="code-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool 11 · 离线 CMMI L1–L5 雷达评估 · 严格 CSP</span>
+      <span><a href="./index.html">返回 Tools v5 总览</a> · <a href="./llm-privacy-cost-comparator.html">前往 Tool 12</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/maturity-ui.mjs"></script>
+</body>
+</html>

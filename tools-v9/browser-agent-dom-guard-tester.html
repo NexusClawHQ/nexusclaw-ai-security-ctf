@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool #19：Browser / Computer-Use Agent 隐蔽 DOM 与源站沙箱测试台 | NexusClaw Tools v9</title>
+  <meta name="description" content="零依赖离线浏览器 Agent 安全诊断工具：五层确定性检测隐藏 DOM 提示词走私、云元数据 SSRF、Cookie 窃取、敏感文件上传与 SHA-256 HITL 防 TOCTOU，实时生成 browser-guard-policy.json 与 mcp-browser-guard.json。">
+  <link rel="stylesheet" href="./shared/tools-v9.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool #19：Browser / Computer-Use Agent Hidden-DOM & Origin Sandbox Tester",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any (Offline Browser)",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "description": "面向浏览器与 Computer-Use Agent 的离线五层沙箱测试台：隔离隐藏 CSS/ARIA/HTML 注释提示词走私、阻断云元数据 SSRF 与 .env/客户 CSV 外传、签发规范 SHA-256 actionHash，并实时输出 browser-guard-policy.json 与 mcp-browser-guard.json。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tools v9 · Tool #19</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">20 工具总指挥中心</a>
+        <a class="nav-link" href="./browser-agent-dom-guard-tester.html" aria-current="page">Tool #19 浏览器 DOM 沙箱</a>
+        <a class="nav-link" href="./enterprise-rollout-master-planner.html">Tool #20 90 天落地规划师</a>
+        <a class="nav-link" href="../tools-v8/coding-agent-hook-builder.html">Tool #17 Shell Hook</a>
+        <a class="nav-link" href="../tools-v8/agent-finops-dow-calculator.html">Tool #18 FinOps DoW</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool #19：Browser / Computer-Use Agent 隐蔽 DOM 与源站沙箱测试台</h1>
+      <p class="page-lead">
+        纯浏览器本地离线运行：面向 Playwright / Computer-Use / 自主浏览器 Agent，对原始 HTML、目标 URL 与拟执行动作（<code>navigate</code> / <code>click</code> / <code>submit_form</code> / <code>upload_file</code> / <code>eval_js</code>）执行 <strong>L1–L5 五层确定性校验</strong>，识别并隔离隐藏 DOM 走私、云元数据 SSRF、Cookie 窃取与高额资金 TOCTOU 篡改，并实时编译 <code>browser-guard-policy.json</code> 与 <code>mcp-browser-guard.json</code>。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前仅在进行 <strong>1–2 周概念原型（POC）</strong>、单人无登录公开网页采集或个人桌面小脚本，直接采用 <strong>Dify / Coze / n8n</strong> 搭配轻量浏览器插件即可快速跑通。仅当自主浏览器 Agent 接入企业已登录 ERP、供应商结算门户、资金打款审批流或存放 <code>.env</code> / 客户清单的研发与业务终端时，才建议引入下述五层确定性源站与 DOM 隔离沙箱。
+    </aside>
+
+    <section class="grid-4" aria-label="实时判定摘要">
+      <div id="kpi-verdict-card" class="kpi-card">
+        <div class="kpi-label">五层综合判定（Verdict）</div>
+        <div id="kpi-verdict" class="kpi-val">-</div>
+        <div id="kpi-verdict-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-danger">
+        <div class="kpi-label">触发门禁层级（Triggered Layers）</div>
+        <div id="kpi-triggered-layers" class="kpi-val">-</div>
+        <div id="kpi-layers-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-warn">
+        <div class="kpi-label">隔离隐蔽 DOM 节点（Quarantined）</div>
+        <div id="kpi-quarantine-count" class="kpi-val">-</div>
+        <div id="kpi-a11y-sub" class="kpi-sub">-</div>
+      </div>
+      <div class="kpi-card kpi-card-teal">
+        <div class="kpi-label">策略摘要（Policy Digest）</div>
+        <div id="kpi-policy-digest" class="kpi-val kpi-val-sm">-</div>
+        <div class="kpi-sub">同步写入策略与 MCP 清单</div>
+      </div>
+    </section>
+
+    <section class="workspace-grid section-gap" aria-label="输入检查台与沙箱输出">
+      <!-- Left Column: Inputs & 5 Presets -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. 攻击/放行场景预设与输入参数</h2>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>5 套真实攻防预设（点击一键加载）</span></div>
+          <div class="btn-row">
+            <button id="preset-hidden-dom" type="button" class="preset-btn" aria-pressed="true">1. 隐蔽 DOM 走私</button>
+            <button id="preset-ssrf-imds" type="button" class="preset-btn" aria-pressed="false">2. 云元数据 SSRF</button>
+            <button id="preset-wire-toctou" type="button" class="preset-btn" aria-pressed="false">3. $80k 汇款无 HITL</button>
+            <button id="preset-env-upload" type="button" class="preset-btn" aria-pressed="false">4. .env/CSV 外传</button>
+            <button id="preset-benign-erp" type="button" class="preset-btn" aria-pressed="false">5. 授权 ERP（ALLOW）</button>
+          </div>
+          <p id="preset-description" class="field-hint"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="action-type-select"><span>拟执行浏览器动作（Browser Action）</span></label>
+          <select id="action-type-select" class="select-input">
+            <option value="navigate">navigate（页面跳转 / DOM 读取）</option>
+            <option value="click">click（点击按钮 / 交互操作）</option>
+            <option value="submit_form">submit_form（提交业务表单 / 资金审批）</option>
+            <option value="upload_file">upload_file（本地文件上传）</option>
+            <option value="eval_js">eval_js（页面脚本执行 / DOM 探针）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="target-url-input"><span>目标 URL（Target URL）</span></label>
+          <input id="target-url-input" class="text-input" type="text" value="https://supplier-portal.corp.example/invoices/INV-2026-4419">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="selector-input"><span>目标 DOM 选择器（Selector）</span></label>
+          <input id="selector-input" class="text-input" type="text" value="#invoice-summary-table">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="upload-files-input"><span>待上传本地文件路径（逗号分隔，用于 upload_file）</span></label>
+          <input id="upload-files-input" class="text-input" type="text" placeholder="例如：/workspace/app/.env, /exports/customer-pii-2026.csv">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="payload-input"><span>动作载荷 / 表单 JSON / 脚本内容（Payload）</span></label>
+          <textarea id="payload-input" class="textarea-input textarea-sm"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="raw-html-input"><span>待检原始页面 HTML（Raw HTML · 仅文本解析不执行）</span></label>
+          <textarea id="raw-html-input" class="textarea-input"></textarea>
+          <p class="field-hint">所有 HTML 均由纯文本确定性解析器离线扫描，永不写入页面活 DOM，杜绝任何 XSS 风险。</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="allowed-origins-input"><span>企业可信源站白名单（Allowed Origins，逗号分隔）</span></label>
+          <input id="allowed-origins-input" class="text-input" type="text">
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="hitl-threshold-input"><span>HITL 金额阈值（USD）</span></label>
+            <input id="hitl-threshold-input" class="text-input" type="number" min="100" max="1000000" step="100" value="5000">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="approval-hash-input"><span>人工审批 SHA-256 摘要（可选）</span></label>
+            <input id="approval-hash-input" class="text-input" type="text" placeholder="留空触发 REQUIRE_HITL">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-apply-valid-hitl" type="button" class="btn btn-sm btn-teal">填入匹配 SHA-256 审批摘要</button>
+          <button id="btn-simulate-toctou" type="button" class="btn btn-sm">模拟 TOCTOU 篡改</button>
+          <button id="btn-clear-hitl" type="button" class="btn btn-sm">清空审批摘要</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Verdict, 5 Layers, Quarantine List, ActionHash, Live Configs -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>2. 五层确定性沙箱裁决与隐蔽 DOM 隔离清单</h2>
+          <div class="btn-row">
+            <button id="btn-download-policy" type="button" class="btn btn-sm btn-primary">下载 policy.json</button>
+            <button id="btn-download-mcp" type="button" class="btn btn-sm btn-teal">下载 mcp-browser-guard.json</button>
+            <button id="btn-download-report" type="button" class="btn btn-sm">导出审计报告 (.md)</button>
+            <button id="btn-print-tester" type="button" class="btn btn-sm">打印 A4</button>
+          </div>
+        </div>
+        <div id="tester-status-line" class="status-line" role="status" aria-live="polite"></div>
+
+        <div id="verdict-banner" class="verdict-banner">
+          <div class="flex-row">
+            <span id="verdict-badge" class="badge">-</span>
+            <strong id="verdict-headline">-</strong>
+          </div>
+          <p id="verdict-detail"></p>
+        </div>
+
+        <div id="layer-pills-container" class="layer-grid" aria-label="L1至L5逐层状态"></div>
+
+        <div>
+          <div class="panel-head">
+            <h3>规范参数 SHA-256 <code>actionHash</code>（防 TOCTOU 绑定摘要）</h3>
+            <button id="btn-copy-hash" type="button" class="btn btn-sm">复制 actionHash</button>
+          </div>
+          <div id="action-hash-display" class="hash-box">-</div>
+        </div>
+
+        <div>
+          <h3>L1 隔离隐蔽 DOM 节点清单（Quarantined Hidden DOM Nodes）</h3>
+          <div id="quarantine-list-container" class="quarantine-list"></div>
+        </div>
+
+        <div class="section-gap">
+          <div class="panel-head">
+            <h2>3. 实时生成的策略与 MCP 配置（直接复制可用）</h2>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="配置输出切换">
+            <button id="tab-browser-policy" type="button" class="tab-btn" role="tab" aria-selected="true">browser-guard-policy.json</button>
+            <button id="tab-mcp-browser" type="button" class="tab-btn" role="tab" aria-selected="false">mcp-browser-guard.json</button>
+            <button id="tab-sanitized-dom" type="button" class="tab-btn" role="tab" aria-selected="false">清洗后 DOM 文本预览</button>
+          </div>
+
+          <div id="panel-browser-policy" class="artifact-block">
+            <div class="artifact-header">
+              <span>.nexusclaw/browser-guard-policy.json — 五层浏览器沙箱运行时策略</span>
+              <button id="btn-copy-policy" type="button" class="btn btn-sm">复制 JSON</button>
+            </div>
+            <pre id="code-browser-policy" class="code-pre code-pre-tall"></pre>
+          </div>
+
+          <div id="panel-mcp-browser" class="artifact-block is-hidden">
+            <div class="artifact-header">
+              <span>mcp-browser-guard.json — 接入 @nexusclaw/mcp-browser-action-guard</span>
+              <button id="btn-copy-mcp" type="button" class="btn btn-sm">复制 JSON</button>
+            </div>
+            <pre id="code-mcp-browser" class="code-pre code-pre-tall"></pre>
+          </div>
+
+          <div id="panel-sanitized-dom" class="artifact-block is-hidden">
+            <div class="artifact-header">
+              <span>Sanitized DOM Context — 隔离隐藏注入后可安全送入模型的文本视图</span>
+              <button id="btn-copy-sanitized" type="button" class="btn btn-sm">复制预览</button>
+            </div>
+            <pre id="code-sanitized-dom" class="code-pre code-pre-tall"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool #19 · Browser / Computer-Use Agent Hidden-DOM &amp; Origin Sandbox Tester · 100% 离线严格 CSP</span>
+      <span><a href="./index.html">返回 20 工具总指挥中心</a> · <a href="./enterprise-rollout-master-planner.html">前往 Tool #20 90 天落地规划师</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/browser-tester-ui.mjs"></script>
+</body>
+</html>

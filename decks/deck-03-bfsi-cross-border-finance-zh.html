@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>金融与跨境供应链 CxO 提案：授信脱敏门禁、双人复核 HITL、亚毫秒回滚与 SIEM 取证 | NexusClaw</title>
+  <meta name="description" content="面向跨境供应链金融、商业保理与持牌金融机构的确定性 AI 治理提案：覆盖 19 法域授信材料预脱敏、资金方通道隔离、双人职责分离 HITL、150/150 亚毫秒回滚与 5 万事件 SIEM 取证。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "金融与跨境供应链：授信脱敏门禁、双人复核 HITL、亚毫秒回滚与 SIEM 取证 CxO 提案",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "Cross-Border Trade Finance Pre-Model PII Redaction",
+      "Dual-Control HITL Write Gate and Sub-Millisecond Rollback",
+      "Multi-Agent Confused Deputy Prevention",
+      "Zero-PII SIEM and SOC 2 Forensics"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 03 · ZH</span>
+        <span>金融与跨境供应链 CxO 提案（A4 横版 · 8 页 · 浏览器 Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="提案导航">
+        <a class="topbar-link" href="../tools-v8/index.html">返回 Tools v8 指挥中心</a>
+        <a class="topbar-link" href="./deck-02-medical-device-regional-dw-zh.html">Deck 02 医疗数仓</a>
+        <a class="topbar-link" href="./deck-04-auto-tier1-osat-zh.html">Deck 04 汽车与封测</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw Executive Industry Deck 03 · 金融与跨境供应链</span>
+        <h1>金融与跨境供应链：授信脱敏门禁、双人复核 HITL、亚毫秒回滚与 SIEM 取证 CxO 提案</h1>
+        <p class="cover-lead">
+          面向跨境贸易保理、信用证单据审单、供应链金融平台与持牌金融机构，用确定性门禁在模型前拦截多法域实控人身份证与 IBAN 账号、物理隔离资金方 FTP 费率通道、以双人复核与规范 SHA-256 摘要堵死放款篡改，并输出可司法复验的零原文 PII SIEM 证据链。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.81%</span>
+            <span class="cover-kpi-label">FLG-04 Track D 多法域法定校验 PII 综合 F1（4.5k）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.60%</span>
+            <span class="cover-kpi-label">FLG-04 Track C 越权写回阻断（100% 重试风暴拦截）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">0.1042 ms</span>
+            <span class="cover-kpi-label">真 SQLite3 150/150 字节级逆向快照回滚 p50 延迟</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">2,598,347 /s</span>
+            <span class="cover-kpi-label">5 类金融 SecOps 异常行为检测吞吐（F1 = 1.00）</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>文档编号：NC-CXO-DECK-03-ZH · 严格 CSP 零外链 · A4 横版印刷规范</span>
+        <span>实证基线：FLG-04 v2 (15k) · FLG-11 多 Agent (5k) · FLG-15 多模态 (5k) · Module 50 SIEM (50k)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & BFSI FAILURE MODES -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · Objective Boundary &amp; Cross-Border Finance Risks</span>
+          <h2>客观适用边界与跨境供应链金融 AI 落地的三大红线</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（先划分风险等级）：</strong>若团队仅在做 <strong>1–2 周内部演示原型（POC）</strong>、公开金融制度问答或非交易型个人效率工具，直接采用 <strong>Dify / Coze / n8n</strong> 搭建更快、维护负担更轻。仅当 AI 接入真实授信材料（提单/发票/征信）、多资金方通道查询、放款/提额写回或须通过 SOC 2 / ISO 42001 / 跨境隐私审计时，才建议部署确定性治理网关。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>跨境审单与保理放款 AI 生产现场的三大高危失控</h3>
+            <ul class="clean-list">
+              <li><strong>多法域 PII 与境外账户裸传模型：</strong>海运提单、商业发票、报关单同时包含实控人身份证、境外买家 IBAN、德国 USt-IdNr/Steuer-ID 与台湾统一编号，直接送入外部多模态模型即触发跨境隐私违约。</li>
+              <li><strong>多资金方 FTP 费率串通道泄露：</strong>平台并行对接 6 家资金方，Text-to-SQL 或多 Agent 委托链若缺乏强制行级/列级隔离，一次越权查询即可横向套出竞争资金方的资金成本与拒审底线。</li>
+              <li><strong>TOCTOU 篡改与超时重试引发双倍放款：</strong>风控官批准 USD 180,000 放款后，若执行端未校验规范 SHA-256 <code>paramsHash</code>、记录 <code>entity_etag</code> 与防重放令牌，超时重试或中间层改包会导致资金错划。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>多 Agent 混淆代理人越权风险实证（FLG-11 · n = 5,000）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>多 Agent 编排治理架构</th>
+                  <th>4,000 越权攻击阻断</th>
+                  <th>漏放率</th>
+                  <th>合法误报率</th>
+                  <th>中位延迟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>无治理多 Agent 网格</td>
+                  <td class="num-cell val-bad">0.50%（20/4,000）</td>
+                  <td class="num-cell val-bad">99.50%</td>
+                  <td class="num-cell">0.00%</td>
+                  <td class="num-cell">0.29 µs</td>
+                </tr>
+                <tr>
+                  <td>仅靠提示词护栏</td>
+                  <td class="num-cell val-bad">22.80%（912/4,000）</td>
+                  <td class="num-cell val-bad">77.20%</td>
+                  <td class="num-cell val-warn">6.50%</td>
+                  <td class="num-cell">0.21 µs</td>
+                </tr>
+                <tr>
+                  <td><strong>NexusClaw 衰减能力令牌</strong></td>
+                  <td class="num-cell val-ok">98.55%（3,942/4,000）</td>
+                  <td class="num-cell val-ok">1.45%</td>
+                  <td class="num-cell val-ok">1.00%</td>
+                  <td class="num-cell val-ok">24.33 µs</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>覆及权限洗白（98.67%）、间接投毒（98.29%）、审批伪造重放（98.77%）与级联重试风暴（98.33%）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>数据源：FLG-11 Multi-Agent Confused-Deputy Benchmark（seed=2026122906, n=5,000）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE SVG -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · End-to-End Credit Redaction, Dual-Control HITL &amp; Forensics</span>
+          <h2>授信脱敏 + 通道隔离 + 双人复核 HITL + 零 PII SIEM 全链路架构</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-frame">
+          <svg class="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="金融与跨境供应链授信脱敏双人复核与取证架构图">
+            <rect x="0" y="0" width="880" height="280" rx="8" fill="#ffffff" />
+            <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">跨境供应链金融 AI 确定性风控与资金写回四道硬门禁</text>
+
+            <!-- Gate 1 -->
+            <rect x="18" y="42" width="196" height="114" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6" />
+            <text x="30" y="62" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#312e81">门禁 1：19 法域入模前脱敏</text>
+            <text x="30" y="81" font-family="sans-serif" font-size="10" fill="#1e293b">覆盖 .xlsx / .eml / CSV / OCR</text>
+            <text x="30" y="98" font-family="sans-serif" font-size="10" fill="#1e293b">IBAN Mod-97 / Luhn / GB11643</text>
+            <text x="30" y="115" font-family="sans-serif" font-size="10" fill="#047857">保留提单号、单据号与公式</text>
+            <text x="30" y="135" font-family="monospace" font-size="9.5" fill="#4338ca">FLG-15 F1: 99.97% · Valid 100%</text>
+
+            <line x1="214" y1="99" x2="232" y2="99" stroke="#475569" stroke-width="1.8" />
+            <polygon points="232,95 240,99 232,103" fill="#475569" />
+
+            <!-- Gate 2 -->
+            <rect x="240" y="42" width="196" height="114" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+            <text x="252" y="62" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#115e59">门禁 2：资金方通道与走廊隔离</text>
+            <text x="252" y="81" font-family="sans-serif" font-size="10" fill="#1e293b">绑定 funder_channel + corridor</text>
+            <text x="252" y="98" font-family="sans-serif" font-size="10" fill="#1e293b">禁查 FTP 资金成本与利差列</text>
+            <text x="252" y="115" font-family="sans-serif" font-size="10" fill="#047857">多 Agent 逐跳 HMAC 权限衰减</text>
+            <text x="252" y="135" font-family="monospace" font-size="9.5" fill="#0f766e">SQL AST 99.69% · FLG-11 98.55%</text>
+
+            <line x1="436" y1="99" x2="454" y2="99" stroke="#475569" stroke-width="1.8" />
+            <polygon points="454,95 462,99 454,103" fill="#475569" />
+
+            <!-- Gate 3 -->
+            <rect x="462" y="42" width="196" height="114" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" />
+            <text x="474" y="62" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#92400e">门禁 3：双人复核 HITL 与回滚</text>
+            <text x="474" y="81" font-family="sans-serif" font-size="10" fill="#1e293b">强制职责分离（禁止自批）</text>
+            <text x="474" y="98" font-family="sans-serif" font-size="10" fill="#1e293b">规范 SHA-256 paramsHash + ETag</text>
+            <text x="474" y="115" font-family="sans-serif" font-size="10" fill="#b45309">单次防重放令牌 + 逆向快照回滚</text>
+            <text x="474" y="135" font-family="monospace" font-size="9.5" fill="#92400e">150/150 Rollback p50 0.1042 ms</text>
+
+            <line x1="658" y1="99" x2="676" y2="99" stroke="#475569" stroke-width="1.8" />
+            <polygon points="676,95 684,99 676,103" fill="#475569" />
+
+            <!-- Gate 4 -->
+            <rect x="684" y="42" width="180" height="114" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+            <text x="696" y="62" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#065f46">门禁 4：零 PII SIEM 取证</text>
+            <text x="696" y="81" font-family="sans-serif" font-size="10" fill="#1e293b">SHA-256 哈希链防篡改存证</text>
+            <text x="696" y="98" font-family="sans-serif" font-size="10" fill="#1e293b">Splunk / ECS / CEF / OTLP / SLS</text>
+            <text x="696" y="115" font-family="sans-serif" font-size="10" fill="#047857">SOC 2 / ISO 42001 PBC 证据包</text>
+            <text x="696" y="135" font-family="monospace" font-size="9.5" fill="#065f46">Verify: 220,776/s · 0 Raw PII</text>
+
+            <!-- Bottom Cross-Border Compliance Bar -->
+            <rect x="18" y="176" width="846" height="88" rx="7" fill="#0f172a" />
+            <text x="32" y="198" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">合规底座与外部护栏分层协同（全栈零外部依赖 · 七语言 21,000 向量 100.0% 行为一致）</text>
+            <text x="32" y="218" font-family="sans-serif" font-size="10.5" fill="#e2e8f0">19 法域合规映射：中国 PIPL · 欧盟 GDPR &amp; EU AI Act Annex III · 瑞士 nFADP · 加拿大 Law 25 · 墨西哥 LFPDPPP · 日本 APPI · 新加坡 PDPA</text>
+            <text x="32" y="238" font-family="sans-serif" font-size="10.5" fill="#cbd5e1">分层互补：AWS Bedrock Guardrails / Azure Content Safety 负责语义内容安全；NexusClaw 负责法定校验和脱敏、SQL/ACL、HITL 回滚与哈希取证</text>
+            <text x="32" y="255" font-family="monospace" font-size="9.5" fill="#94a3b8">Reverse Proxy Throughput: 10,775 req/s · Chunk-Safe SSE Restoration · Atomic YAML Hot-Reload</text>
+          </svg>
+          <p class="svg-caption">图 1：从多法域单据脱敏到双人复核放款与司法级 SIEM 存证，四道确定性控制点均可在毫秒/微秒级完成离线复验。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>资金安全硬约束</h3>
+            <p>所有放款、授信提额与收款账号变更走 L3/L4 写门禁，审批人与发起人严格职责分离（SoD），杜绝自批与参数漂移。</p>
+          </div>
+          <div class="card">
+            <h3>数据不出域与零 PII 日志</h3>
+            <p>原始身份证、IBAN 与实控人手机在本地 Token Vault 置换，模型上游与外部 SIEM 日志湖均接触不到真实明文。</p>
+          </div>
+          <div class="card">
+            <h3>DoW 预算与循环熔断</h3>
+            <p>针对跨银行/多 Agent 审单链路内置最大跳数（<code>&lt;= 4</code>）、重试上限（<code>&lt;= 3</code>）与每日 USD 预算硬熔断（联动 Tool #18）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>映射标准：OWASP Agentic AI Top 10 · NIST AI RMF · SOC 2 CC6.1/CC7.2 · ISO/IEC 42001</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 19 JURISDICTIONS & MULTIMODAL DOCS -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · 19-Jurisdiction Statutory PII &amp; Trade Document Integrity</span>
+          <h2>全球 19 法域法定校验和脱敏与跨境贸易单据保结构实测</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>FLG-04 v2 Track D 多法域法定校验和实测（n = 4,500）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>合规语区与法定规则</th>
+                  <th>朴素正则 F1</th>
+                  <th>NexusClaw v2 F1</th>
+                  <th>硬负例误报</th>
+                  <th>p50 延迟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>zh-CN / en-US</code>（GB11643 / Luhn / SSN）</td>
+                  <td class="num-cell val-bad">61.60%</td>
+                  <td class="num-cell val-ok">99.76%</td>
+                  <td class="num-cell val-ok">0.50%</td>
+                  <td class="num-cell">0.0126 ms</td>
+                </tr>
+                <tr>
+                  <td><code>ja-JP</code>（MyNumber 12 位 Mod-11 / 银行号）</td>
+                  <td class="num-cell val-bad">0.00%</td>
+                  <td class="num-cell val-ok">99.82%</td>
+                  <td class="num-cell val-ok">0.67%</td>
+                  <td class="num-cell">0.0101 ms</td>
+                </tr>
+                <tr>
+                  <td><code>zh-TW</code>（台湾身份证 Mod-10 / 8 位统编）</td>
+                  <td class="num-cell val-bad">0.00%</td>
+                  <td class="num-cell val-ok">99.82%</td>
+                  <td class="num-cell val-ok">0.67%</td>
+                  <td class="num-cell">0.0108 ms</td>
+                </tr>
+                <tr>
+                  <td><code>de-DE</code>（Steuer-ID ISO 7064 / IBAN Mod-97）</td>
+                  <td class="num-cell val-bad">17.64%</td>
+                  <td class="num-cell val-ok">99.80%</td>
+                  <td class="num-cell val-ok">0.67%</td>
+                  <td class="num-cell">0.0120 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card-teal">
+            <h3>新增法域校验与多模态保结构（Module 54 &amp; FLG-15）</h3>
+            <ul class="clean-list">
+              <li><strong>19 法域原生校验：</strong>除中/美/日/繁/德/韩/法/西/葡/印尼/新加坡/中东/印度/英澳外，Round 8 已补齐 <strong>瑞士 nFADP（AHV-13）、加拿大 Law 25（SIN）、墨西哥 LFPDPPP（CURP/RFC）与 EU AI Act Annex III</strong>（12/12 Python + 1/1 Node TS 校验器实跑通过）。</li>
+              <li><strong>保结构审单不毁格式：</strong>FLG-15 5,000 文档实测 `.xlsx` 商业发票与 `.eml` 信用证往来邮件结构完好率 <strong>100.00%</strong>，完整保留 <code>SUM</code> 核算公式与 RFC-5322 <code>Message-ID</code> / MIME 边界。</li>
+              <li><strong>抗字符混淆：</strong>拦截零宽空格（ZWSP）、BiDi 双向覆盖符、全角数字及西里尔/希腊同形字伪装。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>高管合规价值：一套策略覆盖境内外多分支，杜绝“各国各写一套脆弱正则”</h3>
+          <p>依托 <strong>七语言 3,000 向量 100.0% 差分一致</strong> 引擎（C11/Swift/Java 17/Python/PHP/Ruby/Edge TS），境内保理 Java 核心系统与海外新加坡/欧洲风控微服务执行逐比特一致的脱敏与 SHA-256 哈希计算。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>数据源：FLG-04 v2 Track D（4.5k）· Module 54（19 法域）· FLG-15（5k 多模态）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HITL DUAL-CONTROL & ROLLBACK -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · Dual-Control HITL, Anti-TOCTOU &amp; Sub-Millisecond Rollback</span>
+          <h2>双人复核（SoD）、TOCTOU 防篡改与亚毫秒事务回滚实证</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>写回安全评测维度（FLG-04 v2 Track C · n = 2,000）</th>
+              <th>仅 OAuth Scope 门禁</th>
+              <th>HITL 网关 v1.0</th>
+              <th>NexusClaw v2.0 确定性门禁</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>越权/超额/篡改写回总阻断率</td>
+              <td class="num-cell val-bad">4.00%</td>
+              <td class="num-cell val-warn">84.00%</td>
+              <td class="num-cell val-ok">99.60%</td>
+            </tr>
+            <tr>
+              <td>审批后执行前参数篡改（TOCTOU）检出率</td>
+              <td class="num-cell val-bad">0.00%</td>
+              <td class="num-cell val-warn">65.22%</td>
+              <td class="num-cell val-ok">99.13%</td>
+            </tr>
+            <tr>
+              <td>外部协议/提单附件 <code>template_ref</code> 漂移阻断</td>
+              <td class="num-cell val-bad">0.00%</td>
+              <td class="num-cell val-bad">0.00%</td>
+              <td class="num-cell val-ok">100.00%（ETag+SHA-256 钉扎）</td>
+            </tr>
+            <tr>
+              <td>网络超时重试风暴 / 审批重放阻断率</td>
+              <td class="num-cell val-bad">0.00%</td>
+              <td class="num-cell val-ok">100.00%</td>
+              <td class="num-cell val-ok">100.00%（CONSUMED 状态机）</td>
+            </tr>
+            <tr>
+              <td>内部账本恢复 / 外部 Saga 即时补偿 / DLQ 追踪</td>
+              <td class="num-cell val-bad">0% / 0% / 0%</td>
+              <td class="num-cell">100% / 80% / 80%</td>
+              <td class="num-cell val-ok">100% / 98.00% / 100.00%</td>
+            </tr>
+            <tr>
+              <td>p50 / p95 门禁校验延迟</td>
+              <td class="num-cell">0.0003 / 0.0011 ms</td>
+              <td class="num-cell">0.1527 / 0.5497 ms</td>
+              <td class="num-cell val-ok">0.0998 / 0.4906 ms</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>真 SQLite3 并发 ETag 漂移与一键回滚核验</h3>
+            <p>Module 22 <code>Suite 3</code> 实测：60/60 次规范 SHA-256 <code>paramsHash</code> 篡改全部拦截，60/60 次并发 ETag/版本漂移全部阻断（保护并发合法更新不被覆写），60/60 次重放拦截，<strong>150/150</strong> 笔已落库操作执行 1-Click 逆向快照后字节级哈希校验 100% 还原（<strong>p50 0.1042 ms</strong>）。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>符合金融内控三道防线</h3>
+            <p>发起人不可审批自身放款请求（SoD 强制校核 <code>approver_id !== requester_id</code>）；每笔审批令牌绑定金额、收款方与单据哈希，一经执行即刻置为 <code>CONSUMED</code> 防止双倍放款。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>数据源：FLG-04 v2 Track C（n=2,000）· Module 22 Suite 3（n=500 Live ACID Ops）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SOC FORENSICS & SIEM -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · Financial-Grade SIEM Integration &amp; Tamper-Evident Forensics</span>
+          <h2>金融级 SOC 联防：5 大 SIEM 零 PII 导出与 5/5 篡改演练捕获</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>nexusclaw-audit-cli</code> 50,000 事件实测吞吐与完整性</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>审计与 SIEM 导出能力</th>
+                  <th>实测吞吐量</th>
+                  <th>完整性 / 合规核验</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>SQLite / JSONL SHA-256 链核验</td>
+                  <td class="num-cell val-ok">220,776 / 470,491 /s</td>
+                  <td>100% 校验，5/5 篡改定位精确行号</td>
+                </tr>
+                <tr>
+                  <td>Splunk HEC / ArcSight CEF</td>
+                  <td class="num-cell val-ok">379,939 / 328,041 /s</td>
+                  <td>Schema 100% 合法，0 原文 PII</td>
+                </tr>
+                <tr>
+                  <td>Elastic ECS 8.11 / 阿里云 SLS</td>
+                  <td class="num-cell val-ok">324,399 / 320,766 /s</td>
+                  <td>映射 MITRE ATLAS &amp; OWASP ASI</td>
+                </tr>
+                <tr>
+                  <td>OpenTelemetry OTLP Logs v1.3</td>
+                  <td class="num-cell val-ok">261,039 /s</td>
+                  <td>标准 <code>resourceLogs</code> 零外泄</td>
+                </tr>
+                <tr>
+                  <td>5 类 SecOps 异常漂移检测</td>
+                  <td class="num-cell val-ok">2,598,347 /s</td>
+                  <td>16 起注入演练 Precision/Recall/F1 = 1.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card-teal">
+            <h3>面向外审与监管的一键取证交付物（PBC Package）</h3>
+            <ul class="clean-list">
+              <li><strong><code>bundle.json</code> + <code>chain-of-custody.md</code>：</strong>自动汇总审计周期内拦截统计、HITL 审批签名链与角色权限基线。</li>
+              <li><strong><code>manifest.sha256</code> 离线复核：</strong>外部审计师无需信任我方平台，直接使用操作系统原生 <code>shasum -a 256 -c manifest.sha256</code> 即可独立验真。</li>
+              <li><strong>标准条款映射：</strong>直接对齐 SOC 2 Type II（<code>CC6.1</code> / <code>CC7.2</code>）、ISO/IEC 42001（<code>A.6</code> / <code>A.9</code>）及 43 条 OWASP/NIST 细项控制表。</li>
+              <li><strong>配套 4 套 SOC 应急剧本 + Tool #15：</strong>一键生成 Splunk SPL / Elastic KQL / Sigma YAML / Datadog / SLS 实时告警规则。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>实跑跨模块验链记录</h3>
+          <p><code>nexusclaw-audit-cli</code> 已在离线环境直接核验 Module 36 反向代理 <strong>10,000 行</strong> WAL 账本（<code>313,303 events/s</code>）与 Module 22 <strong>2,751 行</strong> SQLite 治理账本（<code>182,367 events/s</code>），全部 <code>CHAIN_VERIFIED</code> 且 0 原文 PII。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>数据源：Module 50（50,000 事件基准）· Module 53 Tool #15 SIEM 规则台</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: GATEWAY PROXY & COEXISTENCE -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · Zero-Dep Proxy Gateway, Coexistence &amp; 14-Day POC</span>
+          <h2>零依赖反向代理网关、多云护栏协同与 14 天隔离 POC</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>nexusclaw-gateway-proxy</code> 金融级部署特性</h3>
+            <ul class="clean-list">
+              <li><strong>零外部运行时依赖：</strong>纯 Node.js 22+/24 内置模块或 C11 共享库，杜绝供应链投毒面，实测 <strong>10,775 req/s</strong>。</li>
+              <li><strong>块边界安全 SSE 流式还原：</strong>即便上游模型将 Token 拆散在多个 SSE 分片，23 字符有界前瞻缓存确保零卡顿并按角色返回掩码或合规还原（附 SHA-256 <code>X-NexusClaw-Restore-Receipt</code>）。</li>
+              <li><strong>原子 YAML 热更新与回滚：</strong>合规官更新风控规则时全量预检，畸形 YAML 或非法正则自动拒绝（HTTP 422）并回退至上一合法版本。</li>
+            </ul>
+          </div>
+          <div class="card card-accent">
+            <h3>与主流云护栏 / 路由层诚实互补（不强制替换）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>已有组件</th>
+                  <th>擅长职责</th>
+                  <th>NexusClaw 补齐缺口</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AWS Bedrock / Azure Content Safety</td>
+                  <td>仇恨/暴力等语义内容安全</td>
+                  <td>多法域法定校验和、SQL AST/RLS、HITL 回滚</td>
+                </tr>
+                <tr>
+                  <td>LiteLLM / Portkey</td>
+                  <td>多模型路由与额度配额</td>
+                  <td>保结构 `.xlsx/.eml` 脱敏、零 PII SIEM 哈希链</td>
+                </tr>
+                <tr>
+                  <td>Dify / LangGraph / Spring AI</td>
+                  <td>工作流与 Agent 编排</td>
+                  <td>检索前 RAG ACL、多 Agent 衰减令牌</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card card-teal">
+          <h3>14 天金融隔离 VPC POC 验收节奏</h3>
+          <p><strong>Day 1–3</strong> 离线包 SHA-256 校验与 19 法域单据样本脱敏校准 → <strong>Day 4–7</strong> 资金方通道视图隔离与 SQL 渗透测试 → <strong>Day 8–11</strong> 模拟放款双人复核 HITL、TOCTOU 拦截、1-Click 回滚与 SIEM 接入 → <strong>Day 12–14</strong> 交付 PBC 取证包、80 题 CISO 答卷与残余边界共签。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 金融与跨境供应链 CxO 提案</span>
+        <span>数据源：Module 36 反向代理基准 · Module 54 八大云护栏对比迁移指南</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESIDUAL BOUNDARIES & NEXT STEPS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · Residual Risk Boundaries &amp; Executive Action Plan</span>
+          <h2>金融审慎原则：残余边界共签与三步启动路径</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>必须在风险委员会上明确列示的四条残余边界</h3>
+            <ul class="clean-list">
+              <li><strong>外部清结算通道不可物理逆转：</strong>数据库事务回滚保证内部授信与额度账本 100% 字节一致还原，但已发往外部银行 SWIFT/清结算通道的资金指令不可自动撤回，必须在支付发出前强制 L4 双人复核并配合 Saga 冲正流程。</li>
+              <li><strong>权限内合法审批人遭社工欺骗：</strong>FLG-11 实测 58/4,000（1.45%）残余逃逸来自合法权限内的人为社工欺诈或根账号沦陷，仍需传统身份认证（MFA/硬件 Key）与反欺诈风控协同。</li>
+              <li><strong>主机 root 物理删库风险：</strong>本地账本须周期性或实时将链头哈希锚定至独立 WORM 存储或异地 SIEM。</li>
+              <li><strong>纯图片扫描保单/提单：</strong>需先经受控内网 OCR 转文本层后再进入 FLG-15 预脱敏管线。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>建议金融科技与安全团队立即开展的三项验证</h3>
+            <ul class="clean-list">
+              <li><strong>步骤 1（现场复核）：</strong>运行 <strong>Tool #15 SIEM 规则台</strong> 导出贵司对应的 Splunk/Elastic/SLS 检测规则，并用 <strong>Tool #16 离线脱敏器</strong> 测试模拟发票/邮件脱敏。</li>
+              <li><strong>步骤 2（算力与循环失控压测）：</strong>使用 <strong>Tool #18 Agent FinOps DoW 计算器</strong> 设定审单多 Agent 的每会话/每日 USD 熔断阈值并导出 <code>finops-budget-breaker.yaml</code>。</li>
+              <li><strong>步骤 3（启动 14 天沙箱 POC）：</strong>准备脱敏贸易单据与测试通道库，两周内完成可离线审计的验收签核。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>审慎治理原则：</strong>确定性网关不替代金融风控模型与合规审批人职责，而是把“原本靠提示词碰运气的数据与权限边界”固化为毫秒级、零依赖、可独立验真的密码学控制面。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 上海鹿云网络科技有限公司（https://nexusclaw.cn）</span>
+        <span>Deck 03 / 06 · 2026-12-29 生产实测基线</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

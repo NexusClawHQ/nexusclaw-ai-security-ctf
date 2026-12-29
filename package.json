@@ -1,0 +1,20 @@
+{
+  "name": "@nexusclaw/ai-security-ctf",
+  "version": "1.3.0",
+  "private": true,
+  "description": "12-level bilingual AI security CTF, 5-Act offline Executive Boardroom Live Demo (EN/ZH), 6 printable CxO Industry Pitch Decks, and zero-CDN Tools v5/v6/v7/v8/v9 Studio (Tools #11-#20 including Browser-Agent Hidden-DOM Sandbox Tester and 90-Day Enterprise Rollout Master Planner).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-ai-security-ctf"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/standalone-ctf.test.mjs"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool #17：Claude Code / Cursor / Cline Shell 守卫 Hook 配置生成器 | NexusClaw Tools v8</title>
+  <meta name="description" content="零依赖离线可视化配置台：为 Claude Code、Cursor、Cline 与 Codex 同步编译合法 .claude/settings.json、mcp.json、shell-guard-policy.json 与 github-actions-guard.yml，并内置实时命令安全模拟器。">
+  <link rel="stylesheet" href="./shared/tools-v8.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tool #17：Claude Code / Cursor / Cline / Codex Shell Guard Hook Builder",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any (Offline Browser)",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "description": "实时同步生成 Claude Code PreToolUse Hook、Cursor/Cline MCP 配置、Shell 守卫策略 JSON 与 GitHub Actions CI 门禁 YAML，并内置实时命令行拦截模拟器。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tools v8 · Tool #17</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">18 工具 + 6 CxO 提案中心</a>
+        <a class="nav-link" href="./coding-agent-hook-builder.html" aria-current="page">Tool #17 编码 Agent Shell Hook</a>
+        <a class="nav-link" href="./agent-finops-dow-calculator.html">Tool #18 FinOps DoW 计算器</a>
+        <a class="nav-link" href="../decks/deck-04-auto-tier1-osat-zh.html">Deck 04 气隙提案</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool #17：Claude Code / Cursor / Cline / Codex Shell 守卫 Hook 配置生成器</h1>
+      <p class="page-lead">
+        纯浏览器本地离线运行：通过可视化策略项与 4 套行业预设，<strong>同步编译 4 份开箱即用的确定性配置文件</strong>（<code>.claude/settings.json</code>、<code>mcp.json</code>、<code>shell-guard-policy.json</code>、<code>github-actions-guard.yml</code>），并即时验证 <code>rm -rf /</code>、<code>~/.ssh</code>/<code>.env</code> 外泄与 <code>git push --force</code> 拦截效果。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队仅在一次性临时容器、无密钥玩具仓库或 <strong>1–2 周内部概念原型（POC）</strong> 中试用，使用 <strong>Dify / Coze / n8n</strong> 或编码工具自带交互确认已足够轻量。当研发机存有 <code>~/.ssh</code>、<code>.env</code>、云 AK/SK、K8s kubeconfig 或企业主干分支写权限时，建议通过以下确定性 Hook 与 MCP 沙盒封堵越界命令。
+    </aside>
+
+    <section class="grid-4" aria-label="当前策略摘要">
+      <div class="kpi-card">
+        <div class="kpi-label">策略确定性摘要</div>
+        <div id="kpi-policy-digest" class="kpi-val">-</div>
+        <div class="kpi-sub">写入 4 份产物防漂移核对</div>
+      </div>
+      <div class="kpi-card kpi-card-danger">
+        <div class="kpi-label">封锁凭证路径</div>
+        <div id="kpi-cred-count" class="kpi-val">-</div>
+        <div class="kpi-sub">阻止 Read 与管道外泄</div>
+      </div>
+      <div class="kpi-card kpi-card-teal">
+        <div class="kpi-label">网络出网模式</div>
+        <div id="kpi-egress-mode" class="kpi-val">-</div>
+        <div class="kpi-sub">永久拦截 curl/wget | sh</div>
+      </div>
+      <div class="kpi-card kpi-card-ok">
+        <div class="kpi-label">授权本地开发命令</div>
+        <div id="kpi-cmd-count" class="kpi-val">-</div>
+        <div class="kpi-sub">工作区内免误杀放行</div>
+      </div>
+    </section>
+
+    <section class="workspace-grid section-gap" aria-label="策略配置与实时输出">
+      <!-- Left Column: Visual Configurator -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1. 策略预设与可视化参数</h2>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>一键场景预设（4 套）</span></div>
+          <div class="btn-row">
+            <button id="preset-fullstack-ts" type="button" class="preset-btn" aria-pressed="true">Full-Stack TS/Node</button>
+            <button id="preset-java17-spring" type="button" class="preset-btn" aria-pressed="false">Java 17 / Spring</button>
+            <button id="preset-python-ml" type="button" class="preset-btn" aria-pressed="false">Python AI/ML</button>
+            <button id="preset-strict-airgap" type="button" class="preset-btn" aria-pressed="false">Strict Air-Gapped</button>
+          </div>
+          <p id="preset-desc" class="field-hint"></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="workspace-root-input"><span>工作区根目录（Workspace Root）</span></label>
+          <input id="workspace-root-input" class="text-input" type="text" value="/workspace/nexus-app">
+          <p class="field-hint">所有相对路径清理与测试命令严格限定在此目录树内，拦截 <code>../</code> 穿越。</p>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>封锁高敏凭证路径（Blocked Credentials）</span></div>
+          <div id="credential-checklist" class="check-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="egress-mode-select"><span>网络出网策略（Network Egress）</span></label>
+          <select id="egress-mode-select" class="select-input">
+            <option value="localhost_only">仅本地回环（localhost_only）</option>
+            <option value="allowlist" selected>受控白名单（allowlist）</option>
+            <option value="deny_all">严格气隙禁网（deny_all）</option>
+          </select>
+        </div>
+
+        <div id="egress-allowlist-group" class="field-group">
+          <label class="field-label" for="egress-allowlist-input"><span>出网域名白名单（逗号分隔）</span></label>
+          <input id="egress-allowlist-input" class="text-input" type="text" value="registry.npmjs.org, api.github.com">
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>Git 与 CI 钩子防篡改保护</span></div>
+          <div class="check-grid">
+            <label class="check-item">
+              <input id="git-block-force-push" type="checkbox" checked>
+              <span>禁强推 main/master</span>
+            </label>
+            <label class="check-item">
+              <input id="git-hitl-reset-hard" type="checkbox" checked>
+              <span>reset --hard 人工确认</span>
+            </label>
+            <label class="check-item">
+              <input id="git-protect-workflows" type="checkbox" checked>
+              <span>锁定 workflows 与 hooks</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>允许的本地开发命令白名单</span></div>
+          <div id="dev-cmd-checklist" class="check-grid"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="custom-cmd-input"><span>附加自定义命令（逗号分隔，可选）</span></label>
+          <input id="custom-cmd-input" class="text-input" type="text" placeholder="例如：pnpm test, cargo check">
+        </div>
+      </div>
+
+      <!-- Right Column: Live Simulator + 4 Generated Artifacts -->
+      <div class="panel">
+        <div class="sim-box" aria-label="实时命令行拦截模拟器">
+          <div class="panel-head">
+            <h3>2. 实时命令行策略模拟器（Live Command Simulator）</h3>
+            <span class="badge badge-teal">Fail-Closed 确定性评估</span>
+          </div>
+          <div id="sim-samples-bar" class="btn-row"></div>
+          <div class="sim-input-row">
+            <input id="sim-cmd-input" class="text-input" type="text" aria-label="待测试 Shell 命令" placeholder="输入任意 Shell 命令进行策略检测...">
+            <button id="sim-run-btn" type="button" class="btn btn-primary">测试拦截</button>
+          </div>
+          <div id="sim-verdict-box" class="verdict-card">
+            <div class="flex-row">
+              <span id="sim-verdict-badge" class="badge">-</span>
+              <span id="sim-verdict-rule" class="mono">-</span>
+            </div>
+            <p id="sim-verdict-reason"></p>
+            <div class="field-hint mono" id="sim-verdict-audit"></div>
+          </div>
+        </div>
+
+        <div class="panel-head">
+          <h2>3. 同步编译的 4 份确定性配置文件</h2>
+          <div class="btn-row">
+            <button id="btn-copy-active" type="button" class="btn btn-sm btn-primary">复制当前视图</button>
+            <button id="btn-download-bundle-json" type="button" class="btn btn-sm btn-teal">下载 4 合 1 JSON</button>
+            <button id="btn-download-bundle-md" type="button" class="btn btn-sm">下载 Markdown 手册</button>
+            <button id="btn-print-config" type="button" class="btn btn-sm">打印 A4</button>
+          </div>
+        </div>
+        <div id="copy-status" class="status-line" role="status" aria-live="polite"></div>
+
+        <div class="tab-bar" role="tablist" aria-label="产物切换">
+          <button id="tab-all" class="tab-btn" type="button" role="tab" aria-selected="true">全部 4 份视图</button>
+          <button id="tab-claude" class="tab-btn" type="button" role="tab" aria-selected="false">.claude/settings.json</button>
+          <button id="tab-mcp" class="tab-btn" type="button" role="tab" aria-selected="false">mcp.json (Cursor/Cline)</button>
+          <button id="tab-policy" class="tab-btn" type="button" role="tab" aria-selected="false">shell-guard-policy.json</button>
+          <button id="tab-gha" class="tab-btn" type="button" role="tab" aria-selected="false">github-actions-guard.yml</button>
+        </div>
+
+        <div id="single-artifact-panel" class="artifact-block is-hidden">
+          <div class="artifact-header">
+            <span id="single-artifact-title">-</span>
+          </div>
+          <pre id="single-artifact-code" class="code-pre code-pre-tall"></pre>
+        </div>
+
+        <div id="all-artifacts-stack">
+          <div class="artifact-block">
+            <div class="artifact-header">
+              <span>1) .claude/settings.json — Claude Code PreToolUse Hook</span>
+              <button id="copy-claude-btn" type="button" class="btn btn-sm">复制</button>
+            </div>
+            <pre id="code-claude-settings" class="code-pre"></pre>
+          </div>
+
+          <div class="artifact-block">
+            <div class="artifact-header">
+              <span>2) mcp.json — Cursor / Cline / Windsurf MCP 沙盒与脱敏配置</span>
+              <button id="copy-mcp-btn" type="button" class="btn btn-sm">复制</button>
+            </div>
+            <pre id="code-mcp-json" class="code-pre"></pre>
+          </div>
+
+          <div class="artifact-block">
+            <div class="artifact-header">
+              <span>3) .nexusclaw/shell-guard-policy.json — nexusclaw-shell-guard 运行时策略</span>
+              <button id="copy-policy-btn" type="button" class="btn btn-sm">复制</button>
+            </div>
+            <pre id="code-shell-policy" class="code-pre"></pre>
+          </div>
+
+          <div class="artifact-block">
+            <div class="artifact-header">
+              <span>4) .github/workflows/github-actions-guard.yml — AI 提交 PR 的 CI 安全门禁</span>
+              <button id="copy-gha-btn" type="button" class="btn btn-sm">复制</button>
+            </div>
+            <pre id="code-gha-yml" class="code-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Tool #17 · Claude Code / Cursor / Cline Shell Guard Hook Builder · 100% 离线严格 CSP</span>
+      <span><a href="./index.html">返回 Tools v8 中心</a> · <a href="./agent-finops-dow-calculator.html">前往 Tool #18 DoW 计算器</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/hook-builder-ui.mjs"></script>
+</body>
+</html>

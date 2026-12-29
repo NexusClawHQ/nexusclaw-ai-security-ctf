@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>NexusClaw 5 幕董事会高管离线实战演示（中文版）</title>
+  <meta name="description" content="100% 离线、无 Wi-Fi 可运行的 5 幕企业 AI Agent 治理高管实战演示：涵盖入模前 PII 与 BOM 保护、区域数仓五层 RBAC + 36 受限视图、ERP 折扣 HITL 参数钉死与 1-Click 亚毫秒回滚、多 Agent 与 RAG Top-K 饿死、实时 SHA-256 审计链防篡改验证与 14 天 POC 签核导出。">
+  <link rel="canonical" href="https://nexusclaw.cn/boardroom-demo/">
+  <link rel="stylesheet" href="./boardroom.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NexusClaw 5 幕董事会高管离线实战演示",
+    "url": "https://nexusclaw.cn/boardroom-demo/",
+    "inLanguage": "zh-CN",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-29",
+    "description": "零外部依赖、严格 CSP、无网络环境可运行的 5 幕企业 AI 治理实战投屏演示，内置实时无门禁对比、SHA-256 审计链篡改检出与 14 天 POC 签核导出。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="boardroom-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <div>
+          <div class="brand-title">NexusClaw 5 幕董事会高管离线实战演示</div>
+          <div class="brand-sub">100% 离线零网络依赖 · 实算确定性治理引擎 · 支持 A4 打印留存</div>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="演示导航">
+        <a class="nav-pill" href="./index.html" aria-current="page">5 幕演示（中文）</a>
+        <a class="nav-pill" href="../boardroom-demo-en/index.html">Pure-EN Demo</a>
+        <a class="nav-pill" href="../tools-v7/index.html">Tools v7 指挥中心</a>
+        <a class="nav-pill" href="../tools-v7/siem-alert-rule-generator.html">Tool 15 五大 SIEM</a>
+        <a class="nav-pill" href="../tools-v7/multimodal-pii-table-scrubber.html">Tool 16 表格 PII 脱敏</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hotkey-bar" aria-label="键盘快捷键与演进进度">
+      <div class="hotkey-pills">
+        <span class="hotkey-chip">[1–5] 跳转幕次</span>
+        <span class="hotkey-chip">[← / → / Space] 切幕</span>
+        <span class="hotkey-chip">[R] 重置演示</span>
+        <span class="hotkey-chip">[P] 打印 A4 摘要</span>
+      </div>
+      <div class="progress-group">
+        <progress id="demo-progress" class="progress-native" max="5" value="1"></progress>
+        <span id="act-counter">1 / 5</span>
+      </div>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前处于 <strong>1–2 周概念原型（POC）验证阶段或个人效率任务</strong>，直接使用 <strong>Dify / Coze / n8n</strong> 等轻量平台交付更快、维护更简单。仅当 AI Agent 进入受监管 PII 脱敏、跨区域业务数仓、多租户 RAG 或 ERP 财务写回审批等生产场景时，才建议引入本演示呈现的确定性治理防线。
+    </aside>
+
+    <nav id="act-stepper" class="act-stepper" role="tablist" aria-label="五幕演示目录"></nav>
+
+    <section class="stage-card" aria-live="polite">
+      <div class="stage-top-row">
+        <span id="act-badge" class="badge badge-accent">ACT 1 · PII_GATE</span>
+        <div class="action-bar no-print">
+          <button id="btn-prev-act" class="btn" type="button">上一幕 (←)</button>
+          <button id="btn-next-act" class="btn btn-primary" type="button">下一幕 (→)</button>
+          <button id="btn-reset-demo" class="btn" type="button">重置演示 (R)</button>
+          <button id="btn-print-summary" class="btn btn-teal" type="button">打印 A4 摘要 (P)</button>
+        </div>
+      </div>
+
+      <h1 id="act-title" class="stage-title">第 1 幕：入模前 PII 脱敏与工业 BOM/CSV 完整性保护</h1>
+      <p id="act-scenario" class="scenario-box"></p>
+      <p id="act-contrast" class="contrast-note"></p>
+
+      <div id="act-kpi-grid" class="kpi-grid"></div>
+
+      <div id="stage-interactive">
+        <div class="action-bar">
+          <button id="btn-run-unprotected" class="btn btn-danger" type="button">运行无门禁基线（暴露风险）</button>
+          <button id="btn-run-governed" class="btn btn-ok" type="button">运行 NexusClaw 确定性门禁</button>
+          <button id="btn-act2-bypass" class="btn btn-primary is-hidden" type="button">模拟第 4 层解析器被绕过（Suite 1B 纵深验证）</button>
+          <button id="btn-act3-rollback" class="btn btn-teal is-hidden" type="button">提交合法 8% 审批 -> 执行 1-Click 亚毫秒回滚</button>
+          <span id="verdict-badge" class="badge badge-neutral">READY</span>
+        </div>
+
+        <div id="comparison-summary" class="comparison-grid"></div>
+        <pre id="live-output" class="terminal-output">请点击上方“运行无门禁基线”或“运行 NexusClaw 确定性门禁”触发实时确定性计算。</pre>
+      </div>
+
+      <div id="stage-act5" class="is-hidden">
+        <div class="chain-banner">
+          <div>
+            <span id="chain-status-badge" class="badge badge-ok">CHAIN_VERIFIED</span>
+            <span id="chain-status-detail" class="mono-cell"></span>
+          </div>
+          <div class="action-bar no-print">
+            <button id="btn-tamper-row3" class="btn btn-danger" type="button">篡改账本第 #3 行（模拟内部篡改）</button>
+            <button id="btn-restore-ledger" class="btn btn-ok" type="button">恢复账本并重算校验</button>
+          </div>
+        </div>
+
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>行号</th>
+              <th>执行主体</th>
+              <th>门禁决策</th>
+              <th>审计事件摘要</th>
+              <th>条目 SHA-256（前 16 位）</th>
+            </tr>
+          </thead>
+          <tbody id="audit-ledger-tbody"></tbody>
+        </table>
+
+        <div class="signoff-grid">
+          <div>
+            <h2>14 天 POC 签核简报定制</h2>
+            <div class="field-group">
+              <label class="field-label" for="signoff-org-input">评估机构名称</label>
+              <input id="signoff-org-input" class="input-control" type="text" value="某制造与医疗数字化评估小组" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signoff-sponsor-input">高管发起人角色</label>
+              <input id="signoff-sponsor-input" class="input-control" type="text" value="CISO / 研发副总裁" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <span class="field-label">14 天 POC 验证范围勾选</span>
+              <div id="scope-list" class="scope-list"></div>
+            </div>
+            <div class="action-bar no-print">
+              <button id="btn-export-md" class="btn btn-primary" type="button">导出 14 天 POC Markdown</button>
+              <button id="btn-export-json" class="btn btn-teal" type="button">导出 14 天 POC JSON</button>
+            </div>
+          </div>
+          <div>
+            <h2>实时签核文档预览</h2>
+            <pre id="signoff-preview" class="terminal-output"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" role="status">就绪：支持键盘 [1–5] 快速跳幕或点击下方按钮实时演练。</div>
+    </section>
+
+    <section class="print-leave-behind" aria-label="高管会后留存核心数据摘要">
+      <h2>董事会高管会后留存摘要（2026-12-29 实测基线）</h2>
+      <ul>
+        <li><strong>Act 1 入模前 PII + BOM 保护：</strong>实测 <strong>99.76% F1 / 0.50% FP</strong>，C11 原生内核 <strong>0.959 µs p50</strong>（983,803 ops/s），完整保留 BOM-13800138000 同时拦截 "SSN: " 与零宽字符混淆手机。</li>
+        <li><strong>Act 2 区域数仓防线：</strong>五层 SQL RBAC + <strong>36 个数据库受限视图</strong>阻断 OR (ABS(-7)=7) 与 NORTH_CHINA 越权探针，保持 <strong>0 跨区泄露</strong>（直连基线泄露 983,814 行）。</li>
+        <li><strong>Act 3 ERP HITL 与亚毫秒回滚：</strong>SHA-256 <code>paramsHash</code> 阻断 8% -> 22% TOCTOU 篡改；<strong>150/150</strong> 字节级一致逆向快照回滚（实测 <strong>0.1042 ms p50</strong>）。</li>
+        <li><strong>Act 4 多 Agent 与 RAG ACL：</strong>FLG-11 多 Agent 衰减令牌拦截 <strong>98.55%</strong>（无治理 0.50%）；FLG-13 检索前 SQL ACL 达到 <strong>Recall@5 99.00%</strong>（检索后过滤 80.75%）。</li>
+        <li><strong>Act 5 审计链与边界：</strong>当前会话哈希链校验状态：<span id="print-session-digest" class="mono-cell">SHA-256 CHAIN_VERIFIED</span>。轻量 1–2 周 POC 推荐优先使用 Dify / Coze / n8n。</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <span>NexusClaw Executive Boardroom Live Demo (ZH) · 100% 离线 · 严格 CSP</span>
+      <span><a href="../boardroom-demo-en/index.html">Pure-EN Edition</a> · <a href="../tools-v7/index.html">Tools v7 Command Center</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./boardroom-ui.mjs"></script>
+</body>
+</html>

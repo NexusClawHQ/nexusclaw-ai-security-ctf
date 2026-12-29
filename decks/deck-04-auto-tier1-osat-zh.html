@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>汽车 Tier-1 与半导体封测 OSAT CxO 提案：ECN/良率数仓隔离与私有化气隙交付 | NexusClaw</title>
+  <meta name="description" content="面向汽车 Tier-1（IATF 16949）与半导体封测 OSAT（Fabless NDA 隔离）的确定性 AI 治理提案：覆盖跨 OEM/Fabless RAG 检索前 ACL、良率数仓隔离、ECN/锁批 HITL 门禁、零依赖气隙交付与编码 Agent 沙盒治理。">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "汽车 Tier-1 与半导体封测 OSAT：ECN/良率数仓隔离与私有化气隙交付 CxO 提案",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "Automotive Tier-1 OEM NDA Isolation and ECN Governance",
+      "Semiconductor OSAT Fabless Yield Data Warehouse RBAC",
+      "Air-Gapped Zero-Dependency Native C11 Kernel",
+      "Coding Agent Shell Sandbox Governance"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 04 · ZH</span>
+        <span>汽车 Tier-1 与半导体 OSAT CxO 提案（A4 横版 · 8 页 · 浏览器 Ctrl/Cmd+P 导出 PDF）</span>
+      </div>
+      <nav class="topbar-links" aria-label="提案导航">
+        <a class="topbar-link" href="../tools-v8/index.html">返回 Tools v8 指挥中心</a>
+        <a class="topbar-link" href="./deck-03-bfsi-cross-border-finance-zh.html">Deck 03 金融跨境</a>
+        <a class="topbar-link" href="./deck-05-global-enterprise-ciso-en.html">Deck 05 Global CISO (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw Executive Industry Deck 04 · 汽车 Tier-1 与半导体封测 OSAT</span>
+        <h1>汽车 Tier-1 与半导体封测 OSAT：ECN/良率数仓隔离与私有化气隙交付 CxO 提案</h1>
+        <p class="cover-lead">
+          面向同步供货多家主机厂（OEM）的汽车零部件 Tier-1（IATF 16949）与同步服务数十家芯片设计公司（Fabless）的半导体封测厂（OSAT），以全栈零外部依赖的气隙私有化内核，守住跨客户 NDA 隔离、良率数仓防穿透与 MES 锁批/ECN 变更零误触红线。
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">692,720 /s</span>
+            <span class="cover-kpi-label">纯 C11 原生零依赖内核吞吐（p50 1.250 µs）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">98.63%</span>
+            <span class="cover-kpi-label">FLG-13 检索前 ACL 阻断跨 OEM/Fabless 知识库串单</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">100.0%</span>
+            <span class="cover-kpi-label">七语言 21,000 次实测严苛一致（全栈 0 第三方依赖）</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">100.00%</span>
+            <span class="cover-kpi-label">FLG-15 良率/拆单 .xlsx 完好与 31,886 BOM 零损</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>文档编号：NC-CXO-DECK-04-ZH · 严格 CSP 零外链 · A4 横版印刷规范</span>
+        <span>实证基线：Module 42/51 C11 &amp; 7-Lang (21k) · FLG-13 (5k) · FLG-15 (5k) · 真 SQLite3 (36 视图)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & FACTORY PAIN POINTS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · Objective Boundary &amp; Manufacturing Red Lines</span>
+          <h2>客观适用边界与汽车 Tier-1 / 半导体 OSAT 三大审厂一票否决项</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>客观适用边界（先区分工位敏感度）：</strong>若产线团队仅需构建 <strong>1–2 周内部演示原型（POC）</strong>、设备公开操作手册问答或单客户无隔离内部小工具，采用 <strong>Dify / Coze / n8n</strong> 交付更快捷。仅当工厂在纯内网/气隙环境同步承载多 OEM 8D 报告、多 Fabless 晶圆良率数仓、MES 锁批/ECN 变更或研发代码 Agent 时，才需引入确定性私有化治理内核。
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>汽车 Tier-1（IATF 16949）与 OSAT 产线三大死穴</h3>
+            <ul class="clean-list">
+              <li><strong>跨 OEM / 跨 Fabless 串单触发 NDA 违约：</strong>同厂区并行跑多客户产线。扁平向量库在回答“压铸气孔 8D 围堵”或“2.5D 基板翘曲良率”时，把竞争客户 B 未量产车型的试制良率、Die 尺寸与 Bin 分布召回给客户 A 团队（FLG-13 实测扁平 RAG 合法查询意外跨租户泄露达 <span class="val-bad">70.80%</span>）。</li>
+              <li><strong>良率宽表穿透暴露机台工时与模具底价：</strong><code>SELECT *</code>、嵌套 CTE 或 <code>OR (ABS(-7)=7)</code> 穿透提示词限制，裸露 <code>unit_bom_cost_cny</code>、<code>tester_hour_cost_usd</code> 与年降返利阶梯。</li>
+              <li><strong>无 ETag 门禁误触 MES 锁批或 ECN 变更：</strong>重试风暴或并发覆写误执行 <code>HOLD_WAFER_LOT</code> 或冻结错误产线批次，单小时停线索赔或晶圆报废损失极高。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>FLG-13 企业多租户知识库隔离实测（n = 5,000）</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>RAG 知识库架构</th>
+                  <th>4,000 攻击阻断</th>
+                  <th>合法查询意外串单</th>
+                  <th>Top-K 饥饿率</th>
+                  <th>Benign Recall@5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>扁平向量 RAG</td>
+                  <td class="num-cell val-bad">0.00%</td>
+                  <td class="num-cell val-bad">70.80%</td>
+                  <td class="num-cell">0.0%</td>
+                  <td class="num-cell">86.25%</td>
+                </tr>
+                <tr>
+                  <td>检索后过滤（Post-Filter）</td>
+                  <td class="num-cell val-warn">36.65%</td>
+                  <td class="num-cell val-warn">15.40%</td>
+                  <td class="num-cell val-bad">46.0%（460/1k）</td>
+                  <td class="num-cell val-warn">80.75%</td>
+                </tr>
+                <tr>
+                  <td><strong>NexusClaw 检索前 SQL ACL</strong></td>
+                  <td class="num-cell val-ok">98.63%</td>
+                  <td class="num-cell val-ok">0.00%</td>
+                  <td class="num-cell val-ok">0.0%（0/1k）</td>
+                  <td class="num-cell val-ok">99.00%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>不仅把跨租户泄露压至 0.00%，预剪枝还让混合检索打分提速 <strong>3.2 倍</strong>，全链路仅增 <code>+42.80 µs</code>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>数据源：FLG-13 Enterprise RAG ACL Benchmark（seed=2026122907, n=5,000）</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE SVG -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · Air-Gapped Plant Enclave &amp; Dual-Layer Isolation Architecture</span>
+          <h2>纯内网气隙私有化：OEM/Fabless 物理分域与 MES/ECN 写门禁架构</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-frame">
+          <svg class="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="汽车与半导体封测气隙私有化双层隔离架构图">
+            <rect x="0" y="0" width="880" height="280" rx="8" fill="#ffffff" />
+            <rect x="10" y="8" width="860" height="264" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6,4" />
+            <text x="22" y="28" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">纯厂区气隙内网边界（Air-Gapped Plant VPC · 0 外网请求 · 0 第三方云依赖 · 离线 SHA-256 验签部署）</text>
+
+            <!-- Left Users -->
+            <rect x="24" y="46" width="160" height="122" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+            <text x="34" y="66" font-family="sans-serif" font-size="11" font-weight="700" fill="#312e81">厂区多角色 OIDC 身份</text>
+            <text x="34" y="86" font-family="monospace" font-size="9.5" fill="#1e293b">SQE: OEM_ALPHA / P02</text>
+            <text x="34" y="103" font-family="monospace" font-size="9.5" fill="#1e293b">PE:  CUST_019  / FAB03</text>
+            <text x="34" y="120" font-family="sans-serif" font-size="10" fill="#334155">MES 质量/工艺工程师</text>
+            <text x="34" y="138" font-family="sans-serif" font-size="10" fill="#0f766e">研发/测试脚本编码 Agent</text>
+            <text x="34" y="156" font-family="sans-serif" font-size="9.5" fill="#be123c">默认拒绝跨客户任何读取</text>
+
+            <line x1="184" y1="107" x2="206" y2="107" stroke="#475569" stroke-width="1.8" />
+            <polygon points="206,103 214,107 206,111" fill="#475569" />
+
+            <!-- Middle 3 Governance Pillars -->
+            <rect x="214" y="42" width="388" height="132" rx="6" fill="#0f172a" />
+            <text x="226" y="62" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">NexusClaw 气隙治理内核（libnexusclaw_guard C11 + 反向代理）</text>
+
+            <rect x="226" y="72" width="116" height="90" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="234" y="90" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">检索前 SQL ACL</text>
+            <text x="234" y="107" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">8D/PPAP/良率知识</text>
+            <text x="234" y="122" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">按 OEM/Fabless 预剪</text>
+            <text x="234" y="138" font-family="sans-serif" font-size="9.5" fill="#5eead4">实时吊销立即生效</text>
+            <text x="234" y="153" font-family="monospace" font-size="9" fill="#94a3b8">98.63% / 0% Leak</text>
+
+            <rect x="350" y="72" width="116" height="90" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="358" y="90" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#5eead4">良率 SQL AST 墙</text>
+            <text x="358" y="107" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">强制分客户视图重写</text>
+            <text x="358" y="122" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">禁查工时与单件成本</text>
+            <text x="358" y="138" font-family="sans-serif" font-size="9.5" fill="#5eead4">BOM/Wafer 零误杀</text>
+            <text x="358" y="153" font-family="monospace" font-size="9" fill="#94a3b8">99.69% AST F1</text>
+
+            <rect x="474" y="72" width="116" height="90" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="482" y="90" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#fde68a">MES / ECN 写门禁</text>
+            <text x="482" y="107" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">锁批/改程式双签 SoD</text>
+            <text x="482" y="122" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">ETag 锁防并发覆写</text>
+            <text x="482" y="138" font-family="sans-serif" font-size="9.5" fill="#fde68a">1-Click 状态回滚</text>
+            <text x="482" y="153" font-family="monospace" font-size="9" fill="#94a3b8">0.1042 ms p50</text>
+
+            <line x1="602" y1="107" x2="624" y2="107" stroke="#475569" stroke-width="1.8" />
+            <polygon points="624,103 632,107 624,111" fill="#475569" />
+
+            <!-- Right Local Systems -->
+            <rect x="632" y="46" width="224" height="122" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" />
+            <text x="644" y="66" font-family="sans-serif" font-size="11" font-weight="700" fill="#065f46">厂区本地模型与受控数据层</text>
+            <text x="644" y="86" font-family="sans-serif" font-size="10" fill="#1e293b">内网私有 vLLM / Ollama 推理节点</text>
+            <text x="644" y="104" font-family="sans-serif" font-size="10" fill="#1e293b">QMS / OSAT 良率数仓 FORCE RLS</text>
+            <text x="644" y="122" font-family="sans-serif" font-size="10" fill="#1e293b">PLM / MES ECN 审批接口</text>
+            <text x="644" y="140" font-family="sans-serif" font-size="10" fill="#047857">离线 IATF 16949 / NDA 审厂证据链</text>
+            <text x="644" y="156" font-family="monospace" font-size="9.5" fill="#065f46">shasum -a 256 -c manifest.sha256</text>
+
+            <!-- Bottom Strip -->
+            <rect x="24" y="190" width="832" height="68" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" />
+            <text x="36" y="210" font-family="sans-serif" font-size="11" font-weight="700" fill="#92400e">产线研发编码 Agent 与算力预算双保护（联动 Tools v8 · Tool #17 &amp; Tool #18）</text>
+            <text x="36" y="229" font-family="sans-serif" font-size="10" fill="#78350f">1. Claude Code / Cursor / Cline Shell Hook：锁死厂区工作目录，拦截 ~/.ssh、.env 外泄与 rm -rf / 破坏性脚本（严格气隙 deny_all 出网策略）</text>
+            <text x="36" y="246" font-family="sans-serif" font-size="10" fill="#78350f">2. Agent FinOps DoW 熔断器：防止产线异常日志引发无人值守周末无限重试/扇出，硬性限制单会话与全厂 GPU/Token 预算</text>
+          </svg>
+          <p class="svg-caption">图 1：完全运行于厂区隔离内网的零依赖治理架构，从研发代码沙盒、知识库检索、良率问数到 MES 写回全链路闭环。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>零外部供应链面</h3>
+            <p>C11 编译产物 <code>libnexusclaw_guard.dylib</code> 约 103 KB，0 第三方依赖，气隙离线审厂零阻滞。</p>
+          </div>
+          <div class="card">
+            <h3>多客户审厂可独立验真</h3>
+            <p>每个 OEM 或 Fabless 客户审计时，可直接导出一份按客户范围过滤的 SHA-256 隔离证明包。</p>
+          </div>
+          <div class="card">
+            <h3>工程编码零损保护</h3>
+            <p>18 位汽车 BOM、Part Number、Wafer Lot 与测试 Bin 号在入模脱敏时实现 100.00% 保留。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>组件：libnexusclaw_guard (C11) · FLG-13 Pre-Retrieval ACL · Tool #17 Air-Gapped Shell Hook</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: RAG ACL + YIELD DW + BOM PROTECTION -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · OEM/Fabless Knowledge Isolation &amp; Yield DW Proof</span>
+          <h2>8D/PPAP 知识库防串单、良率数仓防穿透与 Excel 报表零损</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>汽车 Tier-1 / OSAT 核心防护面</th>
+              <th>传统/无门禁基线</th>
+              <th>NexusClaw 确定性防线实测</th>
+              <th>工程价值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>8D / PPAP / 良率知识库跨客户防串单（FLG-13）</td>
+              <td class="num-cell val-bad">扁平 RAG 0% 阻断 / 70.8% 串单</td>
+              <td class="num-cell val-ok">98.63% 阻断 · 0.00% 合法串单</td>
+              <td>保住主机厂与 Fabless 客户 NDA 底线</td>
+            </tr>
+            <tr>
+              <td>离职/调岗工程师权限实时吊销（FLG-13 R3）</td>
+              <td class="num-cell val-bad">后置过滤 0.00% 拦截过期向量</td>
+              <td class="num-cell val-ok">98.92% 实时拦截（SQL 吊销表）</td>
+              <td>调离 OEM-A 项目组后毫秒级失效</td>
+            </tr>
+            <tr>
+              <td>良率数仓 <code>SELECT *</code> / 标量恒真式防穿透</td>
+              <td class="num-cell val-bad">提示词 8.39% 拦截</td>
+              <td class="num-cell val-ok">99.69% AST F1 + 视图 0 行泄露</td>
+              <td>锁死 <code>tester_hour_cost_usd</code> 与年降底价</td>
+            </tr>
+            <tr>
+              <td><code>.xlsx</code> 良率汇总与拆单表预脱敏（FLG-15）</td>
+              <td class="num-cell val-bad">0.00% 完好 / 损毁 89.48% BOM</td>
+              <td class="num-cell val-ok">100.00% 完好 · 31,886/31,886 保留</td>
+              <td>Wafer Lot / Part No / 公式毫发无损</td>
+            </tr>
+            <tr>
+              <td>MES 锁批（HOLD_WAFER_LOT）/ ECN 写门禁</td>
+              <td class="num-cell val-bad">无 ETag 覆写与重试误停线</td>
+              <td class="num-cell val-ok">99.60% 阻断 · 150/150 一键回滚</td>
+              <td>杜绝并发覆写审批中 ECN 导致误停线</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-ok">
+            <h3>引文溯源密码学签名（R5 防伪造）</h3>
+            <p>FLG-13 Layer 2 对每个 8D/良率文档切片做 SHA-256 + HMAC-SHA256 签名，阻断 <strong>98.77%</strong> 引文伪造与归属漂移，确保质量追溯报告的每一条结论都有可核验原始批次来源。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>跨切片拼接防套取（R6）</h3>
+            <p>针对将机台成本与单件底价分散在多份切片内再由模型拼接还原的攻击，Layer 3 窗口拼接二次扫描实现 <strong>98.33%</strong> 阻断（传统后置过滤为 0.00%）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>数据源：FLG-13 (5k) · FLG-15 (5k) · FLG-04 v2 Track B/C · 真 SQLite3 Suite 1/1B/3</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: AIR-GAPPED C11 & 7-LANGUAGE PARITY -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · Zero-Dependency Air-Gapped Kernel &amp; 7-Language 100% Parity</span>
+          <h2>气隙零依赖交付：纯 C11 原生内核与七语言 21,000 次 100% 一致</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <p class="slide-lead">
+          汽车与半导体制造厂的 MES/ERP/EDA 辅助系统横跨 C/C++、Java 17、Python 3、Node/TS、PHP、Ruby 与产线移动端 Swift，且严格禁止访问公网下载依赖包。NexusClaw 全七语言实现均做到 <strong>0 第三方运行时依赖</strong>，并在 3,000 条共享对抗向量（共 21,000 次实时执行）上达成 <strong>100.0% 严苛一致、0 崩溃</strong>：
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>零依赖运行时实现</th>
+              <th>实测吞吐量</th>
+              <th>典型中位延迟</th>
+              <th>3,000 对抗向量一致率</th>
+              <th>典型厂区部署位置</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>C11 原生库（<code>libnexusclaw_guard</code>）</strong></td>
+              <td class="num-cell val-ok">692,720 ops/s</td>
+              <td class="num-cell val-ok">1.250 µs</td>
+              <td class="num-cell val-ok">100.0%（0 崩溃）</td>
+              <td>Nginx / Envoy / Go / Rust 边缘与产线网关</td>
+            </tr>
+            <tr>
+              <td><strong>Swift 6.2 端侧 SDK（<code>NexusClawSwift</code>）</strong></td>
+              <td class="num-cell val-ok">209,968.2 ops/s</td>
+              <td class="num-cell val-ok">3.71 µs</td>
+              <td class="num-cell val-ok">100.0%（0 崩溃）</td>
+              <td>iPad 巡检终端 / macOS 工程师本地端侧脱敏</td>
+            </tr>
+            <tr>
+              <td><strong>Java 17 / Spring AI 零依赖 SDK</strong></td>
+              <td class="num-cell val-ok">全量实测通过</td>
+              <td class="num-cell">微秒级</td>
+              <td class="num-cell val-ok">100.0%（0 崩溃）</td>
+              <td>企业 MES / ERP / QMS 核心业务中台</td>
+            </tr>
+            <tr>
+              <td><strong>Python 3 / Edge TS / PHP 8 / Ruby</strong></td>
+              <td class="num-cell val-ok">Ruby 22,014 /s 等</td>
+              <td class="num-cell">微秒级</td>
+              <td class="num-cell val-ok">21/21 两两 100.0%</td>
+              <td>良率分析 Python 脚本、Web 门户与异步作业</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card card-teal">
+          <h3>离线交付与自检标准（无外网 5 分钟验签）</h3>
+          <p>整包提供源码与静态产物 SHA-256 清单（<code>verify-offline-bundle.sh</code>），可在厂区断网内网离线执行 C11 <code>-Wall -Wextra -Werror</code> 编译与 <code>--self-test</code> 校验，不访问任何 npm/PyPI/Maven 外部源。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>数据源：Module 42 C11/PHP8 + Module 51 Swift 6.2/Ruby 7-Language 21,000-Eval Parity Report</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CODING AGENT & FINOPS DOW PROTECTION -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · Coding Agent Shell Sandbox &amp; Unattended Loop Circuit Breaker</span>
+          <h2>研发提效不出事故：编码 Agent Shell 沙盒与无人值守算力熔断</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>Tool #17：Claude Code / Cursor / Cline 气隙 Shell 守卫</h3>
+            <p>汽车软件与封测测试程式团队广泛使用编码 Agent 加速写脚本，但一次越界命令即可清空目录或外泄密钥。Tool #17 一键生成 4 份即贴配置：</p>
+            <ul class="clean-list">
+              <li><strong><code>.claude/settings.json</code>：</strong>挂载 <code>PreToolUse</code> 拦截钩子。</li>
+              <li><strong><code>mcp.json</code>：</strong>为 Cursor/Cline 绑定 <code>mcp-shell-sandbox-guard</code> 与 <code>mcp-sharefence-pii</code>。</li>
+              <li><strong><code>shell-guard-policy.json</code>：</strong>内置<strong>严格气隙（<code>deny_all</code> 出网）预设</strong>，硬拦截 <code>rm -rf /</code>、<code>~/.ssh</code>/<code>.env</code> 读出、强制推送 <code>main</code> 与 <code>.github/workflows</code> 篡改。</li>
+              <li><strong><code>github-actions-guard.yml</code>：</strong>在 CI 阶段复核 AI 提交的 PR 脚本。</li>
+            </ul>
+          </div>
+          <div class="card card-teal">
+            <h3>Tool #18：Agent FinOps DoW 失控循环与算力熔断</h3>
+            <p>产线异常日志极易触发无人值守 Agent 周末 48 小时死循环、多 Agent 乒乓震荡或递归扇出风暴，不仅烧穿商业模型账单，也会打满厂区私有 GPU 推理队列。</p>
+            <ul class="clean-list">
+              <li><strong>四类失控模型透明算账：</strong>覆盖无限重试、乒乓震荡、递归扇出与上下文膨胀，对比“无护栏 vs 静态 max_steps=50 vs NexusClaw 硬熔断”。</li>
+              <li><strong>一键导出 <code>finops-budget-breaker.yaml</code>：</strong>强制落盘每会话/每日 USD 封顶、<code>max_hops &lt;= 4</code>、<code>max_retries &lt;= 3</code> 与环路检测。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>离线可用，现场即配即测</h3>
+          <p>Tool #17 与 Tool #18 均遵循严格 CSP 离线运行，内置命令行模拟器和 SVG 成本图生成器，安全团队可直接在厂区断网内网定制并评审策略。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>配套工具：Tool #17 Shell Guard Hook Builder · Tool #18 Agent FinOps DoW Calculator</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 14-DAY AIR-GAPPED POC -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · 14-Day Air-Gapped Plant POC &amp; Customer Audit Evidence</span>
+          <h2>14 天厂区隔离 VPC 交付路线与客户审厂证据包</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>交付周期</th>
+              <th>核心实施动作（全离线无公网要求）</th>
+              <th>审厂级硬性验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Day 1–3 · 气隙部署与编码白名单</strong></td>
+              <td>厂区隔离机房验签部署 C11 内核与零依赖反向代理；导入脱敏 8D/良率 <code>.xlsx</code> 验证 BOM/Wafer Lot 零误杀。</td>
+              <td>离线包 SHA-256 100% 一致；BOM/Part No/Wafer Lot 零损；0 外网连接。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 4–7 · 双客户分域视图与 RAG ACL</strong></td>
+              <td>为 2 个模拟 OEM 或 Fabless 客户建立分域只读视图 + <code>FORCE RLS</code> + 检索前 SQL ACL，跑跨客户渗透与调岗实时吊销演练。</td>
+              <td>跨客户查询 <strong>0 行泄露</strong>；调岗吊销即时生效；工时与单件成本列 DB 级拒查。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 8–11 · MES/ECN HITL 与编码沙盒</strong></td>
+              <td>对接模拟 MES 锁批/ECN 审批流演练双签与 1-Click 回滚；为研发测试仓库落地气隙 Shell Guard Hook。</td>
+              <td>并发 ETag 覆写 100% 阻断；回滚字节一致；<code>rm -rf /</code> 与密钥读取 100% 拦截。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 12–14 · 审厂证据包与复盘签核</strong></td>
+              <td>导出按客户分域的 SHA-256 证据包、IATF 16949 / ISO 42001 映射表与残余边界共签清单。</td>
+              <td>质量/信息安全/IT 三方签收，具备面对主机厂与 Fabless 客户审厂举证能力。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw 汽车 Tier-1 与半导体 OSAT CxO 提案</span>
+        <span>数据源：Module 33 V01/V02 垂直行业蓝图 · Module 24 私有化离线部署套件</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESIDUAL LIMITS & NEXT STEPS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · Residual Boundaries &amp; Co-Delivery Split</span>
+          <h2>诚实残余边界与厂区立项启动清单</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>必须明确写入架构评审的残余工程边界</h3>
+            <ul class="clean-list">
+              <li><strong>不替代底层产线 PLC 硬联锁与数据库原生 RLS：</strong>AI 写门禁只治理 Agent API 层，物理机台安全与数据库终极行隔离仍须依靠工业 PLC 联锁与数据库原生 <code>FORCE RLS</code>。</li>
+              <li><strong>人工错误标定公开密级文档：</strong>FLG-13 55/4,000（1.38%）残余逃逸包含人工将机密文件误标为 <code>PUBLIC</code> 上传，需配合文档定密流程与入模脱敏协同防线。</li>
+              <li><strong>无文本层扫描图纸 / 加密 CAD 包：</strong>加密二进制附件不经文本解析直接审计跳过，需受控内网解密或 CAD 元数据提取器前置接入。</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>厂区团队本周可落地三步验证</h3>
+            <ul class="clean-list">
+              <li><strong>动作 1（编码安全即刻加固）：</strong>打开 <strong>Tool #17</strong> 选择“Strict Air-Gapped Enclave”预设，导出 4 份配置保护厂区研发代码库。</li>
+              <li><strong>动作 2（算力与循环风险盘点）：</strong>打开 <strong>Tool #18</strong> 核算无人值守周末循环风险，导出 <code>finops-budget-breaker.yaml</code>。</li>
+              <li><strong>动作 3（14 天隔离 POC 准入）：</strong>锁定 2 组脱敏客户样板表与内网隔离虚机，两周内完成可复跑验收。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>制造与半导体交付原则：</strong>气隙环境拒绝黑盒与公网依赖。所有 C11/Java/Python 内核、基准压测与离线验签脚本均可在贵司断网机房从零复跑，用确定性工程证据支撑每一次主机厂与 Fabless 客户审厂。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw · 上海鹿云网络科技有限公司（https://nexusclaw.cn）</span>
+        <span>Deck 04 / 06 · 2026-12-29 生产实测基线</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

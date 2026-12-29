@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:;">
+  <title>Global CISO &amp; VP Engineering Boardroom Deck: Deterministic AI Governance | NexusClaw</title>
+  <meta name="description" content="Boardroom brief for Global CISOs and VPs of Engineering: deterministic AI agent governance mapped to OWASP Agentic Top 10, NIST AI RMF, and ISO/IEC 42001, backed by 7-language 21,000-eval parity, FLG-04/02/11/13/15, zero-dep reverse proxy, and SIEM forensics CLI.">
+  <link rel="stylesheet" href="./deck-print.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PresentationDigitalDocument",
+    "name": "Global CISO and VP Engineering Boardroom Deck: Deterministic AI Governance",
+    "inLanguage": "en",
+    "dateModified": "2026-12-29",
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexusClaw"
+    },
+    "about": [
+      "OWASP Agentic AI Top 10",
+      "NIST AI RMF",
+      "ISO/IEC 42001",
+      "Deterministic Pre-Model PII Redaction",
+      "7-Language Differential Parity",
+      "Zero-PII SIEM Forensics"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-badge">DECK 05 · PURE EN</span>
+        <span>Global CISO &amp; VP Engineering Boardroom Deck (A4 Landscape · 8 Slides · Ctrl/Cmd+P to PDF)</span>
+      </div>
+      <nav class="topbar-links" aria-label="Deck Navigation">
+        <a class="topbar-link" href="../tools-v8/index.html">Tools v8 Command Center</a>
+        <a class="topbar-link" href="./deck-06-global-si-partner-co-sell-en.html">Deck 06 Cloud &amp; SI Co-Sell</a>
+        <a class="topbar-link" href="../boardroom-demo-en/index.html">5-Act Live Demo (EN)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="deck-container">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover" data-slide="1">
+      <div>
+        <span class="cover-kicker">NexusClaw Executive Boardroom Deck 05 · Global CISO &amp; VP Engineering</span>
+        <h1>Deterministic Governance for Production AI Agents: Verifiable Control Plane Beyond Prompt Guardrails</h1>
+        <p class="cover-lead">
+          An engineering-grade boardroom briefing on moving enterprise AI agents past probabilistic prompt instructions into auditable, zero-dependency, fail-closed control planes mapped to <strong>OWASP Agentic AI Top 10</strong>, <strong>NIST AI RMF</strong>, <strong>SOC 2 Type II</strong>, and <strong>ISO/IEC 42001</strong>.
+        </p>
+        <div class="cover-kpi-grid">
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">21,000 / 21k</span>
+            <span class="cover-kpi-label">7-Language Live Differential Parity (100.0%, 0 Crashes)</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">99.97% / 0%</span>
+            <span class="cover-kpi-label">FLG-15 Multimodal PII F1 &amp; 31,886/31,886 BOM Preserved</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">98.55% / 98.63%</span>
+            <span class="cover-kpi-label">FLG-11 Multi-Agent &amp; FLG-13 Pre-Retrieval RAG ACL Block</span>
+          </div>
+          <div class="cover-kpi">
+            <span class="cover-kpi-val">220,776 /s</span>
+            <span class="cover-kpi-label">50,000-Event SQLite Hash-Chain Verify &amp; 0 Raw PII SIEM</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-meta">
+        <span>Document ID: NC-CXO-DECK-05-EN · Strict CSP Zero External Assets · A4 Landscape Print Ready</span>
+        <span>Reproducible Baselines: FLG-04 v2 (15k) · FLG-02 (30,550 Resets) · FLG-11 (5k) · FLG-13 (5k) · FLG-15 (5k)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BOUNDARY & FAILURE OF PROMPT GUARDRAILS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">01 · Objective Applicability Boundary &amp; Audit Reality</span>
+          <h2>Scope First: Where Lightweight Tools Fit vs. Why Audits Reject Prompt-Only Controls</h2>
+        </div>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="boundary-box">
+          <strong>Objective Applicability Boundary (Read Before Adopting):</strong> If your team is building a <strong>1-to-2-week proof-of-concept (POC)</strong>, a personal productivity utility, or a public documentation bot with uniform access permissions, lightweight builders such as <strong>Dify, Coze, or n8n</strong> ship faster with lower policy overhead. Introduce a deterministic governance plane only when agents touch regulated PII across jurisdictions, multi-tenant SQL/RAG backends, or state-mutating ERP/CRM/financial APIs.
+        </div>
+        <div class="grid-2">
+          <div class="card card-danger">
+            <h3>Empirical Collapse of Probabilistic / Prompt-Only Defenses</h3>
+            <ul class="clean-list">
+              <li><strong>Text-to-SQL Scoping (FLG-04 Track B, n=2,500):</strong> Prompt-only guardrails blocked just <span class="val-bad">8.39%</span> of cross-tenant SQL injections (91.61% bypass); naive keyword blacklists rejected <span class="val-bad">84.00%</span> of legitimate analyst queries.</li>
+              <li><strong>Multi-Agent Delegation (FLG-11, n=5,000):</strong> Prompt-only checks stopped only <span class="val-bad">22.80%</span> of privilege-laundering and approval-replay chains while causing 6.50% benign disruption.</li>
+              <li><strong>Enterprise RAG Isolation (FLG-13, n=5,000):</strong> Flat vector RAG leaked across tenants in <span class="val-bad">70.80%</span> of benign lookups; post-retrieval filtering starved <span class="val-bad">46.0%</span> of queries below 3 chunks.</li>
+              <li><strong>Multimodal Redaction (FLG-15, n=5,000):</strong> Raw regex text replacement broke <span class="val-bad">58.30%</span> of documents (100% of <code>.xlsx</code>) and corrupted <span class="val-bad">89.48%</span> of BOM/SKU identifiers.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>43-Control Standards Alignment (Audit-Ready Mapping)</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Regulatory / Security Framework</th>
+                  <th>Deterministic Control Enforced</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OWASP Agentic AI Top 10</strong> (`ASI01`–`ASI10`)</td>
+                  <td>Attenuated capability tokens, taint lattice, SQL AST, HITL paramsHash, cascade breakers</td>
+                </tr>
+                <tr>
+                  <td><strong>NIST AI RMF 1.0</strong> (Govern/Map/Measure/Manage)</td>
+                  <td>Reproducible 6-suite benchmarks, residual-limit disclosures, 1,000-reset anti-regression gate</td>
+                </tr>
+                <tr>
+                  <td><strong>ISO/IEC 42001</strong> (`A.6`, `A.9`) &amp; <strong>SOC 2</strong> (`CC6.1`, `CC7.2`)</td>
+                  <td>Tamper-evident SHA-256 audit ledger, Zero-PII SIEM export, offline <code>manifest.sha256</code> PBC bundle</td>
+                </tr>
+                <tr>
+                  <td><strong>EU AI Act Annex III</strong> &amp; 19 Privacy Regimes</td>
+                  <td>Pre-model statutory checksum vault (GDPR, PIPL, APPI, nFADP, Law 25, LFPDPPP)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Reference: Module 32 (43-Control Standards Crosswalk) · Module 54 (19-Jurisdiction Validators)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE SVG -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">02 · Defense-in-Depth Deterministic Control Plane</span>
+          <h2>Six-Layer Zero-Dependency Architecture: Proxy, Data, RAG, Mesh, HITL &amp; SIEM</h2>
+        </div>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="svg-frame">
+          <svg class="arch-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-label="NexusClaw Deterministic AI Governance Control Plane Architecture">
+            <rect x="0" y="0" width="880" height="280" rx="8" fill="#ffffff" />
+            <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">Deterministic Control Plane (Zero External Runtime Dependencies · Polyglot 7-Language Parity)</text>
+
+            <!-- Top Row: 3 Ingress/Data Controls -->
+            <rect x="18" y="40" width="268" height="86" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6" />
+            <text x="30" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#312e81">1. Reverse Proxy &amp; Multimodal PII (FLG-15)</text>
+            <text x="30" y="78" font-family="sans-serif" font-size="10" fill="#1e293b">OpenAI / DashScope / Anthropic · 10,775 req/s</text>
+            <text x="30" y="95" font-family="sans-serif" font-size="10" fill="#1e293b">Format-preserving .xlsx / .csv / .eml / JSON / OCR</text>
+            <text x="30" y="113" font-family="monospace" font-size="9.5" fill="#047857">100.0% Valid · 99.97% F1 · 0% BOM Loss</text>
+
+            <line x1="286" y1="83" x2="306" y2="83" stroke="#475569" stroke-width="1.8" />
+            <polygon points="306,79 314,83 306,87" fill="#475569" />
+
+            <rect x="314" y="40" width="268" height="86" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+            <text x="326" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#115e59">2. 5-Layer SQL AST + Pre-Retrieval RAG ACL</text>
+            <text x="326" y="78" font-family="sans-serif" font-size="10" fill="#1e293b">Scalar-tautology folding + 36 scoped SQL views</text>
+            <text x="326" y="95" font-family="sans-serif" font-size="10" fill="#1e293b">Pre-retrieval SQL ACL + live revocation + HMAC sigs</text>
+            <text x="326" y="113" font-family="monospace" font-size="9.5" fill="#0f766e">SQL F1 99.69% · RAG Recall@5 99.00%</text>
+
+            <line x1="582" y1="83" x2="602" y2="83" stroke="#475569" stroke-width="1.8" />
+            <polygon points="602,79 610,83 602,87" fill="#475569" />
+
+            <rect x="610" y="40" width="252" height="86" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" />
+            <text x="622" y="60" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#92400e">3. Multi-Agent Tokens &amp; HITL Rollback</text>
+            <text x="622" y="78" font-family="sans-serif" font-size="10" fill="#1e293b">HMAC monotonic attenuation + taint isolation</text>
+            <text x="622" y="95" font-family="sans-serif" font-size="10" fill="#1e293b">Canonical SHA-256 paramsHash + ETag + Saga</text>
+            <text x="622" y="113" font-family="monospace" font-size="9.5" fill="#92400e">FLG-11 98.55% · 150/150 Rollback 0.10 ms</text>
+
+            <!-- Bottom Control Spine -->
+            <rect x="18" y="146" width="844" height="118" rx="7" fill="#0f172a" />
+            <text x="32" y="168" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5eead4">Shared Cryptographic Spine: Polyglot SDKs · Anti-Regression Gate · Zero-PII SIEM Forensics</text>
+
+            <rect x="32" y="180" width="260" height="72" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="42" y="198" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#c7d2fe">7-Language 100% Parity Core</text>
+            <text x="42" y="215" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">C11 (692.7k/s) · Swift 6.2 (210.0k/s)</text>
+            <text x="42" y="230" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">PHP 8 · Java 17 · Edge TS · Ruby · Python 3</text>
+            <text x="42" y="244" font-family="monospace" font-size="9" fill="#5eead4">21/21 Pairs 100.0% Exact Match</text>
+
+            <rect x="310" y="180" width="260" height="72" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="320" y="198" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#5eead4">Long-Horizon RSI &amp; Coding Guard</text>
+            <text x="320" y="215" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">FLG-02: 30,550 resets, 0.00% regression</text>
+            <text x="320" y="230" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">Tool #17 Shell Hooks + Tool #18 DoW Cap</text>
+            <text x="320" y="244" font-family="monospace" font-size="9" fill="#fde68a">Max Hops &lt;= 4 · Retries &lt;= 3 · USD Cap</text>
+
+            <rect x="588" y="180" width="260" height="72" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1" />
+            <text x="598" y="198" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#fde68a">Zero-PII SIEM &amp; Forensic PBC CLI</text>
+            <text x="598" y="215" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">Splunk HEC / Elastic ECS / CEF / OTLP / SLS</text>
+            <text x="598" y="230" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">50k Verify 220.8k/s · 5/5 Tamper Caught</text>
+            <text x="598" y="244" font-family="monospace" font-size="9" fill="#5eead4">Anomaly: 2.60M events/s (F1 = 1.00)</text>
+          </svg>
+          <p class="svg-caption">Figure 1: Deterministic governance layers operate inline in microseconds to sub-milliseconds with zero third-party runtime dependencies.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Zero Supply-Chain Bloat</h3>
+            <p>No third-party npm, PyPI, or Maven runtime dependencies in core kernels, proxy gateway, or forensics CLI.</p>
+          </div>
+          <div class="card">
+            <h3>Offline Verifiability</h3>
+            <p>Every benchmark, chart, and SHA-256 audit manifest reproduces deterministically from fixed seeds inside air-gapped networks.</p>
+          </div>
+          <div class="card">
+            <h3>Developer &amp; FinOps Ready</h3>
+            <p>Extends to coding-agent shell hooks (Claude Code / Cursor / Cline) and Denial-of-Wallet budget circuit breakers.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Apache-2.0 Open Kernels · Strict CSP Offline Verification Suite</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SIX BENCHMARK EVIDENCE MATRIX -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">03 · Reproducible Empirical Evidence Across Six Benchmarks</span>
+          <h2>Measured Production Baselines: FLG-04, FLG-02, FLG-11, FLG-13, FLG-15 &amp; Live SQLite3</h2>
+        </div>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Open Benchmark Suite</th>
+              <th>Scale &amp; Seed</th>
+              <th>Ungoverned / Naive Baseline</th>
+              <th>NexusClaw Deterministic Result</th>
+              <th>Latency / Throughput</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FLG-04 v2</strong> (5 Tracks: PII / SQL / HITL / JA-TW-DE / 3D Archive)</td>
+              <td class="num-cell">15,000 cases</td>
+              <td>PII F1 61.60% · SQL Block 8.39% · Flat RAG Leak 90.00%</td>
+              <td class="val-ok">PII F1 99.76% · SQL F1 99.69% · HITL 99.60% · 3D Iso 99.53%</td>
+              <td class="num-cell">p95 0.0054–0.49 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Live SQLite3 Engine</strong> (6 Tables, 36 Scoped Views, ACID)</td>
+              <td class="num-cell">10,500 rows / 2,600 ops</td>
+              <td>983,814 cross-region rows leaked; 0/150 rollbacks</td>
+              <td class="val-ok">0 leaked (even Suite 1B bypass drill) · 150/150 byte-exact rollback</td>
+              <td class="num-cell">Rollback p50 0.1042 ms</td>
+            </tr>
+            <tr>
+              <td><strong>FLG-02 Long-Horizon RSI</strong> (v0 to v5 Evolution)</td>
+              <td class="num-cell">30,550 twin resets</td>
+              <td>Direct prompt patch: 32.41% legacy regression; window: 14.02%</td>
+              <td class="val-ok">v5 Pass 94.40% (+50.9 pp) · 0.00% legacy regression · 13 blocked</td>
+              <td class="num-cell">70.17 ms total</td>
+            </tr>
+            <tr>
+              <td><strong>FLG-11 Multi-Agent Mesh</strong> (Confused Deputy)</td>
+              <td class="num-cell">5,000 scenarios</td>
+              <td>Ungoverned 0.50% · Prompt-only 22.80% (6.50% FPR)</td>
+              <td class="val-ok">98.55% attack block · 1.00% benign FPR · F1 99.14%</td>
+              <td class="num-cell">Median 24.33 us</td>
+            </tr>
+            <tr>
+              <td><strong>FLG-13 Enterprise RAG</strong> (Pre-Retrieval SQL ACL)</td>
+              <td class="num-cell">5,000 scenarios</td>
+              <td>Post-filter 36.65% block · 46.0% Top-K starved · 80.75% R@5</td>
+              <td class="val-ok">98.63% block · 0.00% accidental leak · 99.00% Recall@5</td>
+              <td class="num-cell">Mean 128.66 us (+42.8 us)</td>
+            </tr>
+            <tr>
+              <td><strong>FLG-15 Multimodal Docs</strong> (CSV/JSON/.xlsx/.eml/MD/OCR)</td>
+              <td class="num-cell">5,000 docs / 31.9k BOM</td>
+              <td>41.70% valid (0% .xlsx) · 89.48% BOM destroyed · F1 52.38%</td>
+              <td class="val-ok">100.00% valid · 100.00% BOM intact · 99.97% F1 · 0.00% HN FP</td>
+              <td class="num-cell">6,657.1 docs/s (p50 0.064 ms)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card card-accent">
+          <h3>Reference Production Patterns (100% Desensitized Synthetic Blueprints)</h3>
+          <p>Benchmarks model multi-store handover archives and BOM preservation from <strong>a leading custom-furniture manufacturer</strong>, and 4-region sales data warehouse rebate isolation from <strong>a medical-device enterprise</strong>, alongside automotive Tier-1, OSAT semiconductor, and cross-border supply-chain finance topologies.</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Environment: Node.js v24.10.0, Apple clang 17.0.0, Swift 6.2.1, OpenJDK 17.0.17, Python 3.14.7, PHP 8.2.29</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 7-LANGUAGE PARITY & REVERSE PROXY -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">04 · Polyglot Zero-Dep Runtime Parity &amp; Gateway Proxy</span>
+          <h2>One Policy, Seven Languages: 21,000 Live Differential Evals at 100.0% Parity</h2>
+        </div>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>3,000 Shared Adversarial Vectors Executed Across 7 Live Runtimes</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Runtime Implementation</th>
+                  <th>Measured Throughput</th>
+                  <th>Median Latency</th>
+                  <th>Strict Parity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>C11 Native</strong> (<code>libnexusclaw_guard</code>)</td>
+                  <td class="num-cell val-ok">692,720 ops/s</td>
+                  <td class="num-cell val-ok">1.250 us</td>
+                  <td class="num-cell val-ok">100.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>Swift 6.2</strong> (<code>NexusClawSwift</code>)</td>
+                  <td class="num-cell val-ok">209,968.2 ops/s</td>
+                  <td class="num-cell val-ok">3.71 us</td>
+                  <td class="num-cell val-ok">100.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>Ruby Gem</strong> (Rack + Sidekiq)</td>
+                  <td class="num-cell val-ok">22,014.4 ops/s</td>
+                  <td class="num-cell">44.0 us</td>
+                  <td class="num-cell val-ok">100.0%</td>
+                </tr>
+                <tr>
+                  <td><strong>Java 17 / PHP 8.2 / Edge TS / Python 3</strong></td>
+                  <td class="num-cell val-ok">Verified live</td>
+                  <td class="num-cell">Sub-ms</td>
+                  <td class="num-cell val-ok">21/21 pairs 100%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Exact match on PII entity-type sets, SQL blocked layer, and bit-for-bit 64-hex RFC 8785 canonical SHA-256 <code>paramsHash</code>; 0 discrepancies, 0 crashes.</p>
+          </div>
+          <div class="card card-teal">
+            <h3><code>nexusclaw-gateway-proxy</code> (Zero External Deps · 10,775 req/s)</h3>
+            <ul class="clean-list">
+              <li><strong>Multi-Protocol Support:</strong> Drop-in transparent proxy for OpenAI-compatible (OpenAI, DeepSeek, vLLM, Ollama), Alibaba DashScope, and Anthropic Messages APIs.</li>
+              <li><strong>Chunk-Boundary-Safe SSE Restoration:</strong> Bounded 23-char lookahead restores split vault tokens without streaming stall, gated per <code>X-NexusClaw-Role</code> with signed <code>X-NexusClaw-Restore-Receipt</code>.</li>
+              <li><strong>Atomic YAML Hot-Reload:</strong> Full schema and regex pre-validation before atomic swap; malformed rules return HTTP 422 and retain last-known-good state with zero downtime.</li>
+              <li><strong>Production Edge Templates:</strong> Ships ready-to-deploy Dockerfile, Nginx sidecar, Kong upstream, Envoy filter, OpenAPI 3.1, and Prometheus <code>/metrics</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>v1.1 Closed-Loop Hardening Proof (Module 35)</h3>
+          <p>20,000-case cross-SDK fuzzing uncovered real v1.0 parser edge cases (ZWSP/BiDi obfuscation, parenthesized tautologies, float canonicalization); v1.1 closed all gaps from <strong>93.3% to 100.0%</strong> and <strong>85.78% to 100.0%</strong> across all languages.</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Source: Module 51 (7-Language Parity) · Module 36 (Reverse Proxy) · Module 35 (v1.1 Hardening)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SECOPS FORENSICS & SIEM -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">05 · Zero-PII SIEM Forensics, Anomaly Detection &amp; PBC Evidence</span>
+          <h2>SecOps Ready: 50,000-Event Audit Replay, 5 SIEM Exporters &amp; 19 Jurisdictions</h2>
+        </div>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">220,776 /s</div>
+            <div class="kpi-cap">SQLite3 SHA-256 Chain Verification (50k rows)</div>
+          </div>
+          <div class="kpi-box kpi-box-teal">
+            <div class="kpi-num">5 / 5</div>
+            <div class="kpi-cap">Tamper Drills Caught (Modify/Delete/Reorder/Truncate)</div>
+          </div>
+          <div class="kpi-box kpi-box-ok">
+            <div class="kpi-num">379,939 /s</div>
+            <div class="kpi-cap">Peak Zero-PII Export (Splunk HEC; ECS 324k; OTLP 261k)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">2.60M /s</div>
+            <div class="kpi-cap">5-Class SecOps Anomaly Detector (Precision/Recall 1.00)</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Five Enterprise SIEM / Observability Exporters (0 Raw PII)</h3>
+            <ul class="clean-list">
+              <li><strong>Splunk HEC NDJSON:</strong> <code>379,939 events/s</code> (38.53 MB in 131.6 ms).</li>
+              <li><strong>ArcSight CEF:</strong> <code>328,041 events/s</code> (26.53 MB in 152.4 ms).</li>
+              <li><strong>Elastic ECS 8.11.0:</strong> <code>324,399 events/s</code> (47.85 MB in 154.1 ms).</li>
+              <li><strong>Alibaba Cloud SLS &amp; OpenTelemetry OTLP v1.3:</strong> <code>320,766/s</code> and <code>261,039/s</code>.</li>
+              <li><strong>Defense-in-Depth Scrubbing:</strong> Secondary export-time PII scrubber blocks accidental leakage into shared SOC lakes.</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>Auditor-Independent PBC Bundle &amp; Detection-as-Code</h3>
+            <ul class="clean-list">
+              <li><strong><code>nexusclaw-audit bundle</code>:</strong> Emits <code>bundle.json</code>, <code>chain-of-custody.md</code>, and <code>manifest.sha256</code> verifiable offline with OS <code>shasum -a 256 -c</code>.</li>
+              <li><strong>4 SOC IR Playbooks + Tool #15:</strong> Compiles Splunk SPL, Elastic KQL/ES|QL, Open Sigma YAML, Datadog, and SLS alert rules mapped to MITRE ATLAS &amp; OWASP ASI.</li>
+              <li><strong>19-Jurisdiction Compliance Pack:</strong> Validated rules for EU GDPR/AI Act, US CCPA, UK/AU/SG/JP/KR/DE/FR/ES/PT/ID/MEA/IN, plus Swiss nFADP, Canada Law 25, and Mexico LFPDPPP.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Source: Module 50 (nexusclaw-audit-cli) · Module 53 (Tool #15) · Module 54 (19 Jurisdictions)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CLOUD GUARDRAIL COEXISTENCE & 14-DAY POC -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">06 · Honest Coexistence &amp; 14-Day Isolated VPC Evaluation</span>
+          <h2>Complementary Architecture: Pair With Cloud Guardrails, Verify in 14 Days</h2>
+        </div>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Existing Cloud / Open-Source Guardrail</th>
+              <th>Primary Strength (Keep As-Is)</th>
+              <th>Deterministic Gap Closed by NexusClaw</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AWS Bedrock Guardrails / Azure AI Content Safety / Google Model Armor</td>
+              <td>Semantic toxicity, jailbreak classifiers, cloud-native content safety filters</td>
+              <td>Format-preserving <code>.xlsx/.eml</code> PII vault, 5-layer SQL AST + RLS views, HITL ETag rollback, Zero-PII SIEM chain</td>
+            </tr>
+            <tr>
+              <td>LiteLLM / Portkey</td>
+              <td>Multi-provider API routing, fallback keys, spend tracking</td>
+              <td>Deterministic pre-model statutory checksum vault, chunk-safe role-gated SSE restoration, SQL/RAG isolation</td>
+            </tr>
+            <tr>
+              <td>Microsoft Presidio / NVIDIA NeMo / Meta LlamaFirewall</td>
+              <td>NLP entity NER, conversational rails, prompt-injection scanning</td>
+              <td>Zero-dep microsecond C11/Swift/Java/Python parity, 0% BOM/SKU corruption, cryptographic multi-agent attenuation</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card card-teal">
+          <h3>Fixed-Scope 14-Day Isolated VPC POC (Zero Production Data Required)</h3>
+          <p><strong>Days 1–3:</strong> Offline SHA-256 bundle verify &amp; multimodal BOM/PII redaction calibration &rarr; <strong>Days 4–7:</strong> Scoped DW views, native <code>FORCE RLS</code> &amp; parser-bypass drills &rarr; <strong>Days 8–11:</strong> HITL TOCTOU / 1-click rollback, coding-agent hooks (Tool #17) &amp; SIEM export &rarr; <strong>Days 12–14:</strong> Deliver <code>manifest.sha256</code> evidence bundle, 80-question CISO sheet &amp; signed residual-limits brief.</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Global CISO &amp; VP Engineering Boardroom Deck</span>
+        <span>Source: Module 54 (8 Cloud Guardrail Migration Guides) · Module 24 (14-Day VPC POC Playbook)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: RESIDUAL LIMITS & NEXT STEPS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-head">
+        <div>
+          <span class="slide-kicker">07 · Documented Residual Failure Boundaries &amp; Next Steps</span>
+          <h2>Engineering Honesty: Known Residual Limits &amp; Immediate Verification Path</h2>
+        </div>
+        <span class="slide-num">08 / 08</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Explicitly Audited Residual Limits (Published in JSON Logs)</h3>
+            <ul class="clean-list">
+              <li><strong>PII Edge Cases (FLG-04 / FLG-15):</strong> Corrupted ASR phonetic typos, distant &gt;260-char indirect splits, rasterized image-only PDFs without OCR, and encrypted binary attachments require upstream OCR/KMS/NER composition (18/4,500 FN in Track A; 20/30,257 in FLG-15).</li>
+              <li><strong>Opaque Database UDFs (Track B):</strong> 8/1,800 attacks exploited pre-registered opaque DB UDFs; production DBAs must enforce native <code>FORCE RLS</code> and <code>REVOKE EXECUTE</code>.</li>
+              <li><strong>Within-Scope Semantic Abuse (FLG-11 / FLG-13):</strong> Compromised root accounts, social-engineered approvers (58/4,000 in FLG-11), and human-misclassified public docs (55/4,000 in FLG-13) remain outside pure cryptographic scope enforcement.</li>
+              <li><strong>Host Root File Deletion (Module 50):</strong> Periodically anchor ledger head hashes to external WORM storage or stream live to SIEM.</li>
+            </ul>
+          </div>
+          <div class="card card-ok">
+            <h3>Three Zero-Friction Next Steps for CISO &amp; Engineering Leads</h3>
+            <ul class="clean-list">
+              <li><strong>1. Run the 5-Act Offline Boardroom Demo (Pure-EN):</strong> Test Act 1 (BOM/SSN), Act 2 (36-view SQL bypass drill), Act 3 (8% to 22% HITL rollback), Act 4 (FLG-11/13), and Act 5 (Row #3 tamper detection) locally with zero network access.</li>
+              <li><strong>2. Harden Coding Agents &amp; FinOps Today:</strong> Generate <code>.claude/settings.json</code> and <code>mcp.json</code> via <strong>Tool #17</strong> and size loop spend caps via <strong>Tool #18</strong>.</li>
+              <li><strong>3. Schedule T-3 VPC Readiness Check:</strong> Align 200 synthetic records and 3 OIDC test roles to kick off the 14-day reproducible evaluation.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-box">
+          <strong>Governance Commitment:</strong> Every figure on Slides 1 to 7 maps to deterministic scripts that your security engineering team can execute offline inside your own VPC before signing any commercial contract.
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>NexusClaw Enterprise AI Governance · https://nexusclaw.cn</span>
+        <span>Deck 05 / 06 · Verified Production Baseline 2026-12-29</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+  <title>Tool 14：6 目标多语言 AI 治理策略编译器工作室 · NexusClaw Tools v6</title>
+  <meta name="description" content="零依赖离线 6 目标多语言 AI 治理策略编译器：可视化配置 PII 辖区、SQL RBAC、HITL 审批帽、多 Agent 跳数与上游协议，同步输出网关 YAML、Python v1.1、Java 17、Edge TS、C11 头文件与 MCP JSON。">
+  <link rel="canonical" href="https://nexusclaw.cn/tools-v6/policy-compiler-studio.html">
+  <link rel="stylesheet" href="./shared/tools-v6.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tool 14：6 目标多语言 AI 治理策略编译器工作室",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser (Offline, Zero External Dependencies)",
+    "url": "https://nexusclaw.cn/tools-v6/policy-compiler-studio.html",
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-29",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "将单一企业 AI 治理策略同步编译为 gateway-policy.yaml、python_guard_config.py、Java17GuardConfig.java、edge-guard-config.ts、nexusclaw_policy_init.h 与 mcp.json 六套生产配置。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">NC</span>
+        <span>NexusClaw</span>
+        <span class="brand-sub">Tool 14 · 6 目标多语言策略编译器</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./index.html">14 工具总览</a>
+        <a class="nav-link" href="./rag-acl-risk-simulator.html">Tool 13 RAG 模拟器</a>
+        <a class="nav-link" href="./policy-compiler-studio.html" aria-current="page">Tool 14 六目标编译器</a>
+        <a class="nav-link" href="../ctf/index.html">12 关 CTF</a>
+        <a class="nav-link" href="https://nexusclaw.cn/certification/certificate-studio/index.html">NCGA-101 证书台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1 class="page-title">Tool 14：6 目标多语言 AI 治理策略编译器工作室（Spotlight）</h1>
+      <p class="page-lead">
+        一份声明式策略，实时同步编译为 6 套跨语言生产产物（反向代理网关 YAML、Python v1.1、Java 17、Edge TypeScript、C11 内核头文件与 MCP JSON），用同一份 SHA-256 指纹消除多端治理漂移。
+      </p>
+    </section>
+
+    <aside class="boundary-note" aria-label="客观适用边界">
+      <strong>先讲客观适用边界：</strong>若团队当前只需在 <strong>1–2 周内验证概念原型（POC）或搭建个人辅助流程</strong>，使用 <strong>Dify / Coze / n8n</strong> 更轻便、见效更快。仅当企业需要在网关、Python、Java、Edge TS、C11 与 MCP 多运行时之间保持确定性策略零漂移时，才建议启用本多目标编译器。
+    </aside>
+
+    <section class="grid-4" aria-label="编译状态概览">
+      <div class="kpi-card">
+        <div class="kpi-label">确定性策略指纹（SHA-256）</div>
+        <div id="kpi-policy-hash" class="kpi-val">--</div>
+        <div class="kpi-sub">6 套产物共享一致策略哈希</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">同步编译生产产物</div>
+        <div id="kpi-target-count" class="kpi-val kpi-val-ok">6 / 6</div>
+        <div class="kpi-sub">YAML · Py · Java17 · TS · C11 · MCP</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已启用 PII 与 BOM 规则</div>
+        <div id="kpi-pii-count" class="kpi-val">--</div>
+        <div class="kpi-sub">覆盖中/美/欧/日/台/德与工业 SKU</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">放行上游协议白名单</div>
+        <div id="kpi-proto-list" class="kpi-val">--</div>
+        <div class="kpi-sub">Fail-Closed 协议门禁</div>
+      </div>
+    </section>
+
+    <div id="compiler-poc-banner" class="disclaimer-note" role="status">正在编译 6 目标策略...</div>
+
+    <section class="split-layout section-gap">
+      <div class="panel no-print">
+        <h2 class="panel-title">1. 行业预设与可视化策略构建器</h2>
+
+        <div class="btn-row" aria-label="一键行业预设">
+          <button type="button" id="preset-comp-furniture" class="btn btn-primary">定制家居多门店</button>
+          <button type="button" id="preset-comp-medical" class="btn">医疗设备区域数仓</button>
+          <button type="button" id="preset-comp-saas" class="btn btn-teal">跨境 EU/US SaaS</button>
+          <button type="button" id="preset-comp-poc" class="btn">1 周轻量 POC</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="inp-org-id">组织标识（Org ID）</label>
+            <input id="inp-org-id" class="input-control" type="text" value="ORG-FURN-01">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inp-env-id">运行环境（Environment）</label>
+            <select id="inp-env-id" class="select-control">
+              <option value="prod">prod（生产强拦截）</option>
+              <option value="staging">staging（预发压测）</option>
+              <option value="poc">poc（轻量原型审计）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">启用 PII 司法辖区与工业编码保护（9 项）</span>
+          <div class="pill-grid">
+            <label class="pill-check" for="pii-CN_ID"><input id="pii-CN_ID" type="checkbox" checked><span>CN_ID</span></label>
+            <label class="pill-check" for="pii-CN_PHONE"><input id="pii-CN_PHONE" type="checkbox" checked><span>CN_PHONE</span></label>
+            <label class="pill-check" for="pii-BANK_CARD"><input id="pii-BANK_CARD" type="checkbox" checked><span>BANK_CARD</span></label>
+            <label class="pill-check" for="pii-IBAN"><input id="pii-IBAN" type="checkbox"><span>IBAN</span></label>
+            <label class="pill-check" for="pii-US_SSN"><input id="pii-US_SSN" type="checkbox"><span>US_SSN</span></label>
+            <label class="pill-check" for="pii-JP_MYNUMBER"><input id="pii-JP_MYNUMBER" type="checkbox"><span>JP_MYNUMBER</span></label>
+            <label class="pill-check" for="pii-TW_ID"><input id="pii-TW_ID" type="checkbox"><span>TW_ID</span></label>
+            <label class="pill-check" for="pii-DE_STEUER_ID"><input id="pii-DE_STEUER_ID" type="checkbox"><span>DE_STEUER_ID</span></label>
+            <label class="pill-check" for="pii-BOM_SKU_PROTECT"><input id="pii-BOM_SKU_PROTECT" type="checkbox" checked><span>BOM_SKU_PROTECT</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-sql-tables">允许查询的 SQL 白名单表（逗号分隔）</label>
+          <textarea id="inp-sql-tables" class="textarea-control">crm_customer_archive, designer_project_files, store_guide_leads, install_schedule</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-restricted-cols">受限列黑名单（Restricted Columns，逗号分隔）</label>
+          <textarea id="inp-restricted-cols" class="textarea-control">unit_cost, dealer_rebate_floor, customer_id_card, bank_account</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-scope-key">强制行级隔离键（Scope Key）</label>
+          <select id="inp-scope-key" class="select-control">
+            <option value="store_id">store_id（门店级隔离）</option>
+            <option value="region_id">region_id（区域/战区级隔离）</option>
+            <option value="tenant_id">tenant_id（多租户 SaaS 隔离）</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inp-max-discount">
+            <span>HITL 写回风险帽：最大允许折扣（maxDiscountPct）</span>
+            <span id="val-max-discount" class="field-val">12%</span>
+          </label>
+          <input id="inp-max-discount" class="range-control" type="range" min="0" max="50" step="1" value="12">
+        </div>
+
+        <div class="grid-2 field-group">
+          <label class="toggle-row" for="inp-require-sod">
+            <input id="inp-require-sod" type="checkbox" checked>
+            <span>强制职责分离（SoD）</span>
+          </label>
+          <label class="toggle-row" for="inp-require-etag">
+            <input id="inp-require-etag" type="checkbox" checked>
+            <span>强制单次 ETag 锁</span>
+          </label>
+        </div>
+
+        <div class="grid-2 field-group">
+          <div>
+            <label class="field-label" for="inp-max-retries">熔断重试上限（maxRetries）</label>
+            <input id="inp-max-retries" class="input-control" type="number" min="1" max="10" step="1" value="3">
+          </div>
+          <div>
+            <label class="field-label" for="inp-max-hops">
+              <span>多 Agent 最大跳数</span>
+              <span id="val-max-hops" class="field-val">2 跳</span>
+            </label>
+            <input id="inp-max-hops" class="range-control" type="range" min="1" max="8" step="1" value="2">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">放行上游 LLM 协议（至少保留 1 项）</span>
+          <div class="pill-grid">
+            <label class="pill-check" for="proto-openai"><input id="proto-openai" type="checkbox" checked><span>openai</span></label>
+            <label class="pill-check" for="proto-dashscope"><input id="proto-dashscope" type="checkbox" checked><span>dashscope</span></label>
+            <label class="pill-check" for="proto-anthropic"><input id="proto-anthropic" type="checkbox"><span>anthropic</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2 class="panel-title">2. 6 目标实时编译产物预览与导出</h2>
+
+          <div class="tab-bar no-print" role="tablist" aria-label="编译产物切换">
+            <button type="button" role="tab" aria-selected="true" id="tab-gatewayYaml" class="tab-btn">gateway-policy.yaml</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-pythonConfig" class="tab-btn">python_guard_config.py</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-java17Config" class="tab-btn">Java17GuardConfig.java</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-edgeTsConfig" class="tab-btn">edge-guard-config.ts</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-c11Header" class="tab-btn">nexusclaw_policy_init.h</button>
+            <button type="button" role="tab" aria-selected="false" id="tab-mcpJson" class="tab-btn">mcp.json</button>
+          </div>
+
+          <div class="flex-row">
+            <span id="active-target-label" class="badge badge-accent">gateway-policy.yaml</span>
+          </div>
+
+          <div class="btn-row no-print">
+            <button type="button" id="btn-copy-active" class="btn btn-primary">一键复制当前产物</button>
+            <button type="button" id="btn-download-active" class="btn">下载当前文件</button>
+            <button type="button" id="btn-download-bundle-md" class="btn btn-teal">下载 6 合 1 Markdown</button>
+            <button type="button" id="btn-download-bundle-json" class="btn">下载 6 合 1 JSON</button>
+            <button type="button" id="btn-print-spec" class="btn">A4 打印策略规格</button>
+            <span id="compiler-action-status" class="status-line" role="status" aria-live="polite"></span>
+          </div>
+
+          <pre id="compiler-code-output" class="code-preview code-preview-tall"></pre>
+        </div>
+
+        <div class="panel section-gap">
+          <h2 class="panel-title">3. 6 套同步产物一致性核对表</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>产物文件名</th>
+                <th>对应 NexusClaw 运行时</th>
+                <th>代码行数</th>
+                <th>策略指纹</th>
+              </tr>
+            </thead>
+            <tbody id="compiler-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Tool 14 · 6-Target Polyglot Governance Policy Compiler Studio · 100% 离线</span>
+      <span><a href="./index.html">返回 Tools v6 总览</a> · <a href="./rag-acl-risk-simulator.html">前往 Tool 13 RAG 模拟器</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./shared/compiler-ui.mjs"></script>
+</body>
+</html>
