@@ -1,5 +1,9 @@
 # nexusclaw-ai-security-ctf (v1.3.0)
 
+[![CI](https://github.com/NexusClawHQ/nexusclaw-ai-security-ctf/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/NexusClawHQ/nexusclaw-ai-security-ctf/actions/workflows/deploy-pages.yml) [![Release](https://img.shields.io/github/v/release/NexusClawHQ/nexusclaw-ai-security-ctf?label=release)](https://github.com/NexusClawHQ/nexusclaw-ai-security-ctf/releases/tag/v1.3.0) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE) [![Good First Issues](https://img.shields.io/github/issues/NexusClawHQ/nexusclaw-ai-security-ctf/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/NexusClawHQ/nexusclaw-ai-security-ctf/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) [![Play-Live-CTF](https://img.shields.io/badge/live-Play-Live-CTF-0f766e.svg)](https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/)
+
+> **Live Portal & Docs**: [https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/](https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/) · **All 6 Repos & 281-Page Knowledge Hub**: [https://nexusclawhq.github.io/](https://nexusclawhq.github.io/)
+
 > **Objective Applicability Boundary**: If your team only needs a 1-2 week proof-of-concept or simple single-user chatbot without cross-tenant isolation or regulated audit requirements, lightweight tools like **Dify**, **Coze**, or **n8n** are faster to adopt. This standalone static web application provides hands-on security engineering training (12-level bilingual CTF), an offline 5-Act Executive Boardroom Live Demo (Pure-EN + Simplified Chinese), 6 printable A4-landscape CxO Industry Pitch Decks (4 ZH + 2 Pure-EN), and deterministic architecture/SOC/FinOps/browser-sandbox/rollout diagnostics (Tools #11-#20) running 100% client-side with strict Content Security Policy (`default-src 'self'`) and zero external CDN requests.
 
 ## Included Interactive Labs, Live Demos, Decks & Studios
