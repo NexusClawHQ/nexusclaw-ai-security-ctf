@@ -4,6 +4,14 @@
 
 > **Live Portal & Docs**: [https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/](https://nexusclawhq.github.io/nexusclaw-ai-security-ctf/) · **All 6 Repos & 281-Page Knowledge Hub**: [https://nexusclawhq.github.io/](https://nexusclawhq.github.io/)
 
+<!-- ORG-CALLOUT:nexusclaw-ai-security-ctf -->
+> **Part of the [NexusClaw AI-Native Enterprise Organizational Operating System](https://nexusclawhq.github.io/)**
+>
+> **Why this repo exists inside the Org OS**: Before a CEO, COO, CFO, and CIO align on replacing human-relay workflows with an AI-Native Org OS, both leadership and engineering need hands-on proof they can inspect offline. `nexusclaw-ai-security-ctf` is the **interactive executive simulation and engineering training hub** underneath the NexusClaw portal—packaging the Wi-Fi-free 5-Act Executive Boardroom Live Demo, 6 printable CxO industry decks, the 12-level red/blue CTF, and browser-local diagnostic Tools #11-#20 alongside the flagship `v8.0.0` CEO/COO Wait-Cost Calculator (#21) and Human-Relay vs. AI-Org Simulator (#22).
+>
+> **Explore the full Org OS**: [CEO/COO Wait-Cost Calculator & AI-Org Simulator (#21-#22)](https://nexusclawhq.github.io/tools-v10/) | [10-Role Day-in-the-Life Theater](https://nexusclawhq.github.io/roles/) | [Org-OS Whitepaper & 75 FAQs](https://nexusclawhq.github.io/org-os/) | [FLG-21 Org-Latency Benchmark](https://nexusclawhq.github.io/reports/flg21-org-bottleneck-benchmark-en.html)
+<!-- /ORG-CALLOUT:nexusclaw-ai-security-ctf -->
+
 > **Objective Applicability Boundary**: If your team only needs a 1-2 week proof-of-concept or simple single-user chatbot without cross-tenant isolation or regulated audit requirements, lightweight tools like **Dify**, **Coze**, or **n8n** are faster to adopt. This standalone static web application provides hands-on security engineering training (12-level bilingual CTF), an offline 5-Act Executive Boardroom Live Demo (Pure-EN + Simplified Chinese), 6 printable A4-landscape CxO Industry Pitch Decks (4 ZH + 2 Pure-EN), and deterministic architecture/SOC/FinOps/browser-sandbox/rollout diagnostics (Tools #11-#20) running 100% client-side with strict Content Security Policy (`default-src 'self'`) and zero external CDN requests.
 
 ## Included Interactive Labs, Live Demos, Decks & Studios
