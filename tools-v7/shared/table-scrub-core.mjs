@@ -200,6 +200,7 @@ export function parseRfc4180Csv(text) {
   let row = [];
   let field = '';
   let inQuotes = false;
+  let fieldWasQuoted = false;
   let i = 0;
 
   while (i < text.length) {
@@ -212,6 +213,7 @@ export function parseRfc4180Csv(text) {
           continue;
         }
         inQuotes = false;
+        fieldWasQuoted = true;
         i += 1;
         continue;
       }
@@ -228,6 +230,7 @@ export function parseRfc4180Csv(text) {
     if (ch === ',') {
       row.push(field);
       field = '';
+      fieldWasQuoted = false;
       i += 1;
       continue;
     }
@@ -236,6 +239,7 @@ export function parseRfc4180Csv(text) {
       rows.push(row);
       row = [];
       field = '';
+      fieldWasQuoted = false;
       i += 2;
       continue;
     }
@@ -244,6 +248,7 @@ export function parseRfc4180Csv(text) {
       rows.push(row);
       row = [];
       field = '';
+      fieldWasQuoted = false;
       i += 1;
       continue;
     }
@@ -251,7 +256,7 @@ export function parseRfc4180Csv(text) {
     i += 1;
   }
 
-  if (field.length > 0 || row.length > 0) {
+  if (field.length > 0 || row.length > 0 || fieldWasQuoted) {
     row.push(field);
     rows.push(row);
   }
@@ -264,7 +269,7 @@ export function serializeRfc4180Csv(rows) {
       row
         .map((cell) => {
           const str = String(cell ?? '');
-          if (/[",\r\n]/.test(str)) {
+          if (/[",\r\n]/.test(str) || (row.length === 1 && str === '')) {
             return `"${str.replace(/"/g, '""')}"`;
           }
           return str;

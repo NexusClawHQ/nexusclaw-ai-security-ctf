@@ -388,6 +388,111 @@ test('10. Tool #16 Browser CSV/JSON/EML/OCR PII Scrubber preserves structure & B
   assert.equal(detectFormat(SCRUB_PRESETS.furniture_bom_csv.content), 'csv');
 });
 
+// All contact values below are synthetic, using the existing project phone
+// fixture and a reserved example.com address.
+test('10a. Tool #16 RFC 4180 CSV fixtures preserve every cell after redaction', async (t) => {
+  const phone = '13912345678';
+  const email = 'fixture@example.com';
+  const salt = 'rfc4180-fixture';
+  const token = (entity, value) =>
+    `[${entity}_${crypto.createHash('sha256').update(`${salt}:${entity}:${value}`).digest('hex').slice(0, 8)}]`;
+  const phoneToken = token('CN_PHONE', phone);
+  const emailToken = token('EMAIL', email);
+  const header = ['bom_code', 'sku_code', 'note', 'quantity'];
+  const bom = 'BOM-13800138000';
+  const sku = 'SKU-13912345678';
+  const fixtures = [
+    {
+      name: 'quoted comma',
+      csv: `${bom},${sku},"Ship to test depot, call ${phone}",1\r\n`,
+      original: [[bom, sku, `Ship to test depot, call ${phone}`, '1']],
+      expected: [[bom, sku, `Ship to test depot, call ${phoneToken}`, '1']],
+      phones: 1, emails: 0,
+    },
+    {
+      name: 'doubled quotes',
+      csv: `${bom},${sku},"Label ""sample"", email ${email}",2`,
+      original: [[bom, sku, `Label "sample", email ${email}`, '2']],
+      expected: [[bom, sku, `Label "sample", email ${emailToken}`, '2']],
+      phones: 0, emails: 1,
+    },
+    {
+      name: 'embedded CRLF',
+      csv: `${bom},${sku},"First line\r\nPhone: ${phone}",3\r\n`,
+      original: [[bom, sku, `First line\r\nPhone: ${phone}`, '3']],
+      expected: [[bom, sku, `First line\r\nPhone: ${phoneToken}`, '3']],
+      phones: 1, emails: 0,
+    },
+    {
+      name: 'combined comma, quotes, CRLF and multiple records',
+      csv: `${bom},${sku},"Test depot, ""west""\r\nCall ${phone}, email ${email}",4\r\n`
+        + `${bom},${sku},"Follow-up: ${email}",5`,
+      original: [
+        [bom, sku, `Test depot, "west"\r\nCall ${phone}, email ${email}`, '4'],
+        [bom, sku, `Follow-up: ${email}`, '5'],
+      ],
+      expected: [
+        [bom, sku, `Test depot, "west"\r\nCall ${phoneToken}, email ${emailToken}`, '4'],
+        [bom, sku, `Follow-up: ${emailToken}`, '5'],
+      ],
+      phones: 1, emails: 2,
+    },
+    {
+      name: 'empty quoted note and trailing empty cell',
+      csv: `${bom},${sku},"",\r\n${bom},${sku},"Email ${email}",`,
+      original: [[bom, sku, '', ''], [bom, sku, `Email ${email}`, '']],
+      expected: [[bom, sku, '', ''], [bom, sku, `Email ${emailToken}`, '']],
+      phones: 0, emails: 1,
+    },
+    {
+      name: 'embedded blank line and terminal escaped quote',
+      csv: `${bom},${sku},"\r\n\r\nEmail ${email} ""done""",6\r\n`,
+      original: [[bom, sku, `\r\n\r\nEmail ${email} "done"`, '6']],
+      expected: [[bom, sku, `\r\n\r\nEmail ${emailToken} "done"`, '6']],
+      phones: 0, emails: 1,
+    },
+  ];
+
+  for (const fixture of fixtures) {
+    await t.test(fixture.name, () => {
+      const input = `${header.join(',')}\r\n${fixture.csv}`;
+      assert.deepEqual(parseRfc4180Csv(input), [header, ...fixture.original]);
+
+      for (const format of ['csv', 'auto']) {
+        const result = scrubDocument(input, { format, sessionSalt: salt });
+        assert.equal(result.format, 'csv');
+        assert.equal(result.validityBadge, 'VALID_CSV');
+        assert.equal(result.structureValid, true);
+        assert.deepEqual(parseRfc4180Csv(result.output), [header, ...fixture.expected]);
+        assert.equal(result.entityCounts.CN_PHONE, fixture.phones);
+        assert.equal(result.entityCounts.EMAIL, fixture.emails);
+        assert.equal(result.totalRedacted, fixture.phones + fixture.emails);
+        assert.equal(result.uniqueTokens, Number(fixture.phones > 0) + Number(fixture.emails > 0));
+        assert.ok(result.preservedIndustrialCodes.includes(bom));
+        assert.ok(result.preservedIndustrialCodes.includes(sku));
+      }
+    });
+  }
+});
+
+test('10b. Tool #16 CSV preserves a quoted empty single-column record at EOF', () => {
+  const fixtures = [
+    { input: '""', rows: [['']] },
+    { input: 'note\r\n""', rows: [['note'], ['']] },
+    { input: 'note\r\n""\r\n""\r\n', rows: [['note'], [''], ['']] },
+  ];
+  for (const { input, rows } of fixtures) {
+    // Auto-detection intentionally requires multiple columns; select CSV explicitly.
+    assert.deepEqual(parseRfc4180Csv(input), rows);
+    const result = scrubDocument(input, { format: 'csv' });
+    assert.equal(result.validityBadge, 'VALID_CSV');
+    assert.equal(result.structureValid, true);
+    assert.deepEqual(parseRfc4180Csv(result.output), rows);
+    assert.equal(result.totalRedacted, 0);
+  }
+  assert.deepEqual(parseRfc4180Csv(''), []);
+});
+
 test('11. Tool #17 Coding-Agent Shell Hook Builder compiles all 4 presets & enforces live simulator policy', () => {
   assert.equal(Object.keys(HOOK_PRESETS).length, 4);
   for (const presetId of Object.keys(HOOK_PRESETS)) {
